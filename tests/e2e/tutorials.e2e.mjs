@@ -1048,12 +1048,10 @@ await record(
     await tap(page, pay(page, "Card"));
     await page.say("Press Split: take part in cash, and the rest by card.");
     await tap(page, page.getByTestId("pay-split"));
+    // The first payment is by card; the last, in cash, takes what is left.
     const rows = page.getByTestId("split-row");
-    await choose(page, rows.nth(0).locator("select"), "cash");
-    await type(page, rows.nth(0).locator("input").first(), "1000");
-    if ((await rows.count()) < 2) await tap(page, page.getByTestId("split-add"));
-    await choose(page, rows.nth(1).locator("select"), "card");
-    await type(page, rows.nth(1).locator("input").first(), "3000");
+    await type(page, rows.nth(0).locator("input").first(), "3000");
+    await wait(page, 1200);
     await page.say("The payments add up to the total: confirm.");
     await tap(page, page.locator(".pay-confirm"));
     await recorded(page);
