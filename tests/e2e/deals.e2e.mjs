@@ -78,6 +78,7 @@ console.log("▸ the owner makes a deal, and a price by the hour");
       "the margin is red only when below the target",
     );
   }
+  await form.getByTestId("deal-save").click();
   await deals
     .locator('[data-testid="deal-row"][data-deal="Two waters"]')
     .waitFor({ timeout: 15000 });
