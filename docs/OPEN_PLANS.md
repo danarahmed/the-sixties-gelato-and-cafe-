@@ -1343,6 +1343,41 @@ is.
      - The items are chosen on Talabat's own menu, with Talabat's prices.
      - The till shows the bill's total beside its own. If they differ, the
        cashier sees it before saving.
+   - **The bill read from a photo (recommended, 29 November).**
+     - The cashier photographs the tablet's printed bill with the till's
+       camera (or a phone). The system reads it with Claude, Anthropic's AI,
+       and fills in the sale:
+       - the Order Id;
+       - the items and their prices;
+       - the subtotal, the fees and the discount;
+       - the total, and cash or card.
+     - The cashier checks it and saves: one photo and one tap, instead of
+       typing.
+     - **What is read is checked before it is shown:**
+       - the lines add up to the subtotal;
+       - the subtotal, plus the fees, less the discount, is the total;
+       - the Order Id is ten digits and not used before.
+       - If anything does not add up, the cashier is shown what and fixes it.
+     - **Talabat's item names are matched to the menu once.** The first time an
+       item is seen, the cashier chooses which product and size it is; after
+       that it is matched by itself.
+     - **The photo is not kept.** The customer's name on it is not stored;
+       only the order is.
+     - **Needs:**
+       - an Anthropic API key, the owner's, in the system's settings, never in
+         the code;
+       - a camera on the till's device;
+       - the internet (offline, the cashier types as before).
+     - **Cost:** about 2 to 3 US cents a bill with Claude Opus 5.5, the model
+       Anthropic recommends, at low effort. At October's pace (about 13 orders
+       a day), about $8 to $10 a month. A smaller model (Claude Haiku 5.5) costs
+       a fraction of a cent a bill, if the owner chooses it after trying both
+       on real bills.
+     - **Not chosen:**
+       - Catching what the tablet sends to its printer: it depends on how each
+         tablet is set up, and breaks when Talabat changes it.
+       - Reading Talabat's partner portal by a robot: against Talabat's terms.
+       - Talabat's own API: only for the till makers it approves.
    - **Nothing is lost if a step is missed.** The month's file (steps 1 and 2)
      puts right a missing or wrong discount, and lists any Talabat order the
      till has no sale for, for the manager to add.
