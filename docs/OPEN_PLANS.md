@@ -1330,6 +1330,10 @@ is.
      the order really brings, from the day it is made, not only at the month's
      end.
    - The delivery and service fees are not the café's, and are not entered.
+   - **Only until plan 15 (UrbanPiper) is live.** With it, each order arrives
+     on the till by itself, with its Order Id, its items and its discount, and
+     the cashier only accepts it. Steps 1 to 6 stay either way: the commission,
+     the payout and the disputes come only from Talabat's monthly file.
 1. **Read Talabat's Detailed report as it comes.**
    - Its order table is found by its headings, beside the summary table.
    - Each column goes to its place on the order (`platform_order`, its columns
