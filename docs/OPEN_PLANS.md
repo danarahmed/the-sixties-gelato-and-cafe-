@@ -1303,8 +1303,33 @@ Talabat at full price: about 1,053,200 more than was earned in October.** The
 Detailed report, two tables side by side and 53 columns, cannot be read as it
 is.
 
+**The tablet's printed bill (seen 29 November, order #510):**
+
+- The bill prints **Talabat's short number (#510)** at the top, and under the
+  date **the ten-digit Order Id (4754409587)**, the same number as the Detailed
+  report's "Order Id" column.
+- It also prints:
+  - the items and their prices;
+  - the subtotal (38,500);
+  - the delivery fee (500) and the service fee (1,000), which are the
+    customer's and go to Talabat;
+  - **the discount (−7,700)**;
+  - the total the customer pays (32,300);
+  - cash or card;
+  - the pick-up time.
+- It does not say who pays the discount, the café or Talabat: only the
+  Detailed report does.
+
 **To build, in the order to do them:**
 
+0. **At the till, from today's bill (before the file arrives).**
+   - A Talabat sale asks for the ten-digit Order Id, printed under the date. It
+     refuses the short #510 with a clear message, so every sale matches its
+     line in the month's file.
+   - The cashier types the bill's discount (−7,700). The sale is kept at what
+     the order really brings, from the day it is made, not only at the month's
+     end.
+   - The delivery and service fees are not the café's, and are not entered.
 1. **Read Talabat's Detailed report as it comes.**
    - Its order table is found by its headings, beside the summary table.
    - Each column goes to its place on the order (`platform_order`, its columns
