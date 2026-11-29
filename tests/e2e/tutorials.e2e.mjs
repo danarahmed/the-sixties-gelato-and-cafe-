@@ -473,7 +473,10 @@ await record("table_bill", "cashier", "/pos", async (page) => {
   await tap(page, tile(page, "Croissant"));
   await page.say("Save: the bill waits on its table.");
   await tap(page, button(page, "Save"));
-  await page.getByText(Lre("{table} — saved")).first().waitFor({ timeout: 15000 });
+  await page
+    .getByText(new RegExp(`— (?:${said("saved").map(escape).join("|")})`))
+    .first()
+    .waitFor({ timeout: 15000 });
   await wait(page, 1200);
   await page.say("When they are ready to pay, tap the table again.");
   await tap(page, table);
@@ -875,7 +878,10 @@ await record(
     await tap(page, tile(page, "Espresso"));
     await page.say("Save the bill: what is new goes to the kitchen's screen by itself.");
     await tap(page, button(page, "Save"));
-    await page.getByText(Lre("{table} — saved")).first().waitFor({ timeout: 15000 });
+    await page
+      .getByText(new RegExp(`— (?:${said("saved").map(escape).join("|")})`))
+      .first()
+      .waitFor({ timeout: 15000 });
     await wait(page, 1200);
     await page.goto(`${BASE}/kitchen`);
     await page.waitForLoadState("networkidle");
