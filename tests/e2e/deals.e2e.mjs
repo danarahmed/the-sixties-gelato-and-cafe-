@@ -37,7 +37,47 @@ console.log("▸ the owner makes a deal, and a price by the hour");
   await places.nth(0).selectOption(`v:${WATER}`);
   await places.nth(1).selectOption(`v:${WATER}`);
   await form.getByTestId("deal-price-dine_in").fill("1500");
-  await form.getByTestId("deal-save").click();
+  // What the deal costs and gives away, as it is made (plan 13, item 1).
+  const [price, cost] = last(
+    `select test.act_as('owner@example.com');
+     select trim_scale(price) || ' ' || coalesce(trim_scale(unit_cost)::text, '') from menu_costing()
+      where variant_id = '${WATER}' and channel = 'dine_in'`,
+  )
+    .split(" ")
+    .map(Number);
+  const iqd = (n) => `${Math.round(n).toLocaleString("en")} IQD`;
+  const figures = form.getByTestId("deal-figures-dine_in");
+  await figures.waitFor({ timeout: 10000 });
+  check(
+    ((await figures.getByTestId("deal-full").textContent()) ?? "").includes(iqd(2 * price)),
+    `the deal shows what its things cost apart: ${iqd(2 * price)}`,
+  );
+  check(
+    ((await figures.getByTestId("deal-cost").textContent()) ?? "").includes(iqd(2 * cost)),
+    `and what they cost to make: ${iqd(2 * cost)}`,
+  );
+  check(
+    ((await figures.getByTestId("deal-given").textContent()) ?? "").includes(iqd(2 * price - 1500)),
+    `and what it gives away: ${iqd(2 * price - 1500)}`,
+  );
+  const margin = Math.round(((1500 - 2 * cost) / 1500) * 1000) / 10;
+  check(
+    ((await figures.getByTestId("deal-margin").textContent()) ?? "").includes(`${margin}%`),
+    `and the margin left at 1,500: ${margin}%`,
+  );
+  // The lowest price that keeps the café's 70% (no target of its own), up to the next 250.
+  const suggested = Math.ceil((2 * cost) / 0.3 / 250) * 250;
+  if (suggested < 2 * price) {
+    check(
+      ((await figures.getByTestId("deal-suggested").textContent()) ?? "").includes(iqd(suggested)),
+      `and suggests ${iqd(suggested)}, the lowest that keeps 70%`,
+    );
+    check(
+      margin < 70 ===
+        (await figures.getByTestId("deal-margin").getAttribute("class")).includes("red"),
+      "the margin is red only when below the target",
+    );
+  }
   await deals
     .locator('[data-testid="deal-row"][data-deal="Two waters"]')
     .waitFor({ timeout: 15000 });

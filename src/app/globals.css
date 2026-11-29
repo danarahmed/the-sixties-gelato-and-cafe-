@@ -7827,6 +7827,26 @@ details.page-intro > p {
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 8px;
 }
+/* What a deal being made costs and gives away, under each price (plan 13, item 1). */
+.deal-price-field {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+.deal-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.deal-figures-warn {
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--err) 7%, transparent);
+}
 .deal-places,
 .deal-prices {
   border: 1px solid var(--rule);

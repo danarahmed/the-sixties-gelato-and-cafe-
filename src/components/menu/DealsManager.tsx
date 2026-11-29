@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { saveDealAction } from "@/lib/actions/deals";
 import { WEEKDAYS, type Deal } from "@/lib/deals";
+import { dealFigures, type DealFigures, type DealSizeCost, type Range } from "@/lib/dealCost";
 import { isPlatformChannel } from "@/lib/channels";
 import { fmtIQD } from "@/lib/format";
 import { useT } from "@/lib/i18n/I18nProvider";
@@ -76,10 +77,13 @@ export function DealsManager({
   deals,
   sizes,
   categories,
+  costs = [],
 }: {
   deals: Deal[];
   sizes: DealSize[];
   categories: { id: string; name: string }[];
+  /** Each size's price, cost and target margin on each way of selling (plan 13, item 1). */
+  costs?: DealSizeCost[];
 }) {
   const { t } = useT();
   const { set, name: channelName } = useChannels();
@@ -304,19 +308,35 @@ export function DealsManager({
           <fieldset className="deal-prices">
             <legend>{t("Its price")}</legend>
             {channels.map((c) => (
-              <label key={c}>
-                <span className="muted">{channelName(c)}</span>
-                <input
-                  style={inputStyle}
-                  inputMode="decimal"
-                  value={draft.prices[c] ?? ""}
-                  placeholder={t("Not sold this way")}
-                  onChange={(e) =>
-                    setDraft({ ...draft, prices: { ...draft.prices, [c]: e.target.value } })
-                  }
-                  data-testid={`deal-price-${c}`}
-                />
-              </label>
+              <div key={c} className="deal-price-field">
+                <label>
+                  <span className="muted">{channelName(c)}</span>
+                  <input
+                    style={inputStyle}
+                    inputMode="decimal"
+                    value={draft.prices[c] ?? ""}
+                    placeholder={t("Not sold this way")}
+                    onChange={(e) =>
+                      setDraft({ ...draft, prices: { ...draft.prices, [c]: e.target.value } })
+                    }
+                    data-testid={`deal-price-${c}`}
+                  />
+                </label>
+                {costs.length > 0 && (
+                  <DealFigureLine
+                    channel={c}
+                    figures={dealFigures(
+                      draft.places.map((p) => p.pick),
+                      costs,
+                      c,
+                      draft.prices[c] ?? "",
+                    )}
+                    onUse={(price) =>
+                      setDraft({ ...draft, prices: { ...draft.prices, [c]: String(price) } })
+                    }
+                  />
+                )}
+              </div>
             ))}
           </fieldset>
           <DaysAndHours
@@ -351,6 +371,100 @@ export function DealsManager({
         </div>
       )}
     </details>
+  );
+}
+
+const amount = (r: Range) =>
+  r.min === r.max ? fmtIQD(r.min) : `${fmtIQD(r.min)} – ${fmtIQD(r.max)}`;
+const percent = (r: Range) => (r.min === r.max ? `${r.min}%` : `${r.min}% – ${r.max}%`);
+
+/**
+ * Under a way of selling's price, while a deal is made (plan 13, item 1): what
+ * is in it costs apart and to make, what the deal gives away, the margin left
+ * at the price typed, and the lowest price that keeps the target margin.
+ */
+function DealFigureLine({
+  channel,
+  figures: f,
+  onUse,
+}: {
+  channel: string;
+  figures: DealFigures;
+  onUse: (price: number) => void;
+}) {
+  const { t } = useT();
+  if (f.kind === "empty") return null;
+  if (f.kind === "not_sold")
+    return (
+      <p className="muted deal-figures" data-testid={`deal-figures-${channel}`}>
+        {t("Thing {n} is not sold this way", { n: f.place + 1 })}
+      </p>
+    );
+  const at = f.atPrice;
+  const warn = at && (at.belowCost || at.belowTarget || at.dearerThanApart);
+  return (
+    <div
+      className={`deal-figures${warn ? " deal-figures-warn" : ""}`}
+      data-testid={`deal-figures-${channel}`}
+    >
+      <span data-testid="deal-full">{t("Apart: {amount}", { amount: amount(f.full) })}</span>
+      {f.cost ? (
+        <span data-testid="deal-cost">
+          {t("Costs {amount} to make", { amount: amount(f.cost) })}
+        </span>
+      ) : (
+        <span className="muted">{t("Something in it has no cost yet")}</span>
+      )}
+      {at && (
+        <span data-testid="deal-given">
+          {t("Gives away {amount}", { amount: amount(at.given) })}
+          {f.full.max > 0 && at.given.min >= 0 && (
+            <>
+              {" "}
+              (
+              {percent({
+                min: Math.round((at.given.min / f.full.min) * 1000) / 10,
+                max: Math.round((at.given.max / f.full.max) * 1000) / 10,
+              })}
+              )
+            </>
+          )}
+        </span>
+      )}
+      {at?.margin && (
+        <span data-testid="deal-margin" className={at.belowTarget ? "red" : "pos-val"}>
+          {t("Margin left {percent}", { percent: percent(at.margin) })} ·{" "}
+          {t("target {percent}", { percent: `${f.target}%` })}
+        </span>
+      )}
+      {at?.belowCost && (
+        <strong className="red" data-testid="deal-below-cost">
+          {t("Below what it costs to make")}
+        </strong>
+      )}
+      {at?.dearerThanApart && (
+        <strong className="red" data-testid="deal-dearer">
+          {t("Dearer than its things bought apart")}
+        </strong>
+      )}
+      {f.suggested !== null &&
+        (f.suggestedIsDeal ? (
+          <span data-testid="deal-suggested">
+            {t("Suggested: {amount}", { amount: fmtIQD(f.suggested) })}{" "}
+            {at?.price !== f.suggested && (
+              <button type="button" className="linklike" onClick={() => onUse(f.suggested!)}>
+                {t("Use it")}
+              </button>
+            )}
+          </span>
+        ) : (
+          <span className="muted" data-testid="deal-no-room">
+            {t("No price below {amount} keeps the target margin", {
+              amount: fmtIQD(f.full.min),
+            })}
+          </span>
+        ))}
+    </div>
   );
 }
 

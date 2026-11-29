@@ -39,6 +39,7 @@ import type { PanelTab } from "@/components/SidePanel";
 import { EmptyState } from "@/components/ui";
 import { namesMatch, SEARCH_MAX, searchText } from "@/lib/find";
 import { DealsManager } from "@/components/menu/DealsManager";
+import type { DealSizeCost } from "@/lib/dealCost";
 import { TimePricesManager } from "@/components/menu/TimePricesManager";
 import { getDeals, getTimePrices } from "@/lib/db/deals";
 import { getProductTargets } from "@/lib/db/targets";
@@ -382,6 +383,23 @@ export default async function ProductsPage({
       label: (sizeCount.get(v.productId) ?? 0) > 1 ? `${v.label} — ${v.variant}` : v.label,
     }))
     .sort((a, b) => a.label.localeCompare(b.label));
+  // Each size's price, cost and target on every way it is sold: what a deal
+  // being made costs and gives away (plan 13, item 1).
+  const productCategory = new Map(products.map((p) => [p.id, p.categoryId ?? null]));
+  const dealCosts = new Map<string, DealSizeCost>();
+  for (const m of menu) {
+    const d = dealCosts.get(m.variantId) ?? {
+      id: m.variantId,
+      productId: m.productId,
+      categoryId: productCategory.get(m.productId) ?? null,
+      prices: {},
+      costs: {},
+      target: targets.get(m.productId)?.target ?? CAFE_TARGET,
+    };
+    d.prices[m.channel] = m.price;
+    d.costs[m.channel] = m.unitCost;
+    dealCosts.set(m.variantId, d);
+  }
   const counts = new Map<string, number>();
   for (const p of products)
     if (p.categoryId) counts.set(p.categoryId, (counts.get(p.categoryId) ?? 0) + 1);
@@ -654,6 +672,7 @@ export default async function ProductsPage({
           <DealsManager
             deals={deals}
             sizes={dealSizes}
+            costs={[...dealCosts.values()]}
             categories={categories
               .filter((c) => c.isActive)
               .map((c) => ({ id: c.id, name: c.name }))}
