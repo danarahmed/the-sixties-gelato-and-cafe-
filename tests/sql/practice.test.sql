@@ -39,7 +39,8 @@ select test.act_as('cashier@example.com');
 select pg_temp.practise(false);
 select test.eq(practice_tasks() ->> 'started', 'false', 'not begun');
 select test.eq((select string_agg(t ->> 'task', ',') from jsonb_array_elements(practice_tasks() -> 'tasks') t),
-  'open_drawer,sell_card,sell_cash,discount,table_bill,close_drawer', 'a cashier''s six tasks, in the order they are learnt');
+  'open_drawer,sell_card,sell_cash,split_pay,dollars,loyalty,service_tip,discount,table_bill,join_bills,preorder,close_drawer,customer_screen',
+  'a cashier''s thirteen tasks (0125: the till''s tutorials, each where the café uses it), in the order they are learnt');
 select pg_temp.practise(true);
 select test.eq(current_business_id(), null::uuid, 'practising with no practice café is no one');
 select test.throws($$select record_sale(gen_random_uuid(), 'dine_in', 'card',
@@ -104,7 +105,7 @@ select test.eq((select (p ->> 'done')::int from jsonb_array_elements(pg_temp.r('
   2, 'the owner sees the cashier''s two done');
 select test.eq((select (p ->> 'tasks')::int from jsonb_array_elements(pg_temp.r('team')) p
                  where p ->> 'name' = pg_temp.r('cashier') #>> '{}'),
-  6, 'of six');
+  13, 'of thirteen');
 select test.ok(not exists (select 1 from jsonb_array_elements(pg_temp.r('team')) p where p ->> 'name' like '%(practice)'),
   'practice colleagues are not the café''s people');
 

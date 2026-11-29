@@ -35,7 +35,7 @@ select test.eq(business_local_date('00000000-0000-0000-0000-0000000000b1', '2026
   'the café''s day is its own: half past ten at night in London is tomorrow in Sulaymaniyah');
 select test.eq(phone_order_phone('0770 123 4567'), '+9647701234567', 'a phone number is kept one way');
 select test.eq(practice_task_part('kitchen_send'), 'kitchen', 'a practice task knows its part');
-select test.eq((select count(*)::int from practice_task_list()), 22, 'the practice tasks are all listed');
+select test.eq((select count(*)::int from practice_task_list()), 32, 'the practice tasks are all listed');
 select test.ok(not practicing(), 'nobody is practising here');
 select test.ok(default_location('00000000-0000-0000-0000-0000000000b1') is not null, 'the café has its first place');
 select test.ok(not period_is_locked(gen_random_uuid()), 'a month that does not exist is not locked');

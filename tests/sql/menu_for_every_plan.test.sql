@@ -34,9 +34,7 @@ select test.throws($$select create_product('Starter latte', '{"dine_in": 4000}',
 select test.throws($$select set_target_margin(null, null, 70)$$,
   'That part is off for this business: Recipes and costing, production and use-by', 'so does a target margin');
 select test.eq(pg_temp.tasks('owner@example.com') like '%price%', true, 'the owner practises changing a price');
-select test.eq(position('batch' in pg_temp.tasks('owner@example.com')) = 0
-               and position('order' in pg_temp.tasks('owner@example.com')) = 0
-               and position('transfer' in pg_temp.tasks('owner@example.com')) = 0, true,
+select test.eq(string_to_array(pg_temp.tasks('owner@example.com'), ',') && array['batch', 'order', 'transfer'], false,
   'and no batch, order or transfer: those parts are off');
 
 -- ------------------------------------------------------------ a supplier
