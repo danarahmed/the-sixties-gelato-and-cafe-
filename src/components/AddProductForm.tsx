@@ -46,7 +46,10 @@ export function AddProductForm({
   categories = [],
   money: rules,
   inPanel = false,
+  recipes = true,
 }: {
+  /** The recipes part is on (0124): without it, a product takes no stock and has no recipe. */
+  recipes?: boolean;
   /** In its own panel (Products & Recipes, round thirteen): open, with no button to hide it. */
   inPanel?: boolean;
   items: ItemOpt[];
@@ -96,8 +99,8 @@ export function AddProductForm({
       });
       return;
     }
-    const noRecipe = filledLines(lines, set).length === 0;
-    if (noRecipe && !noStock.trim()) {
+    const noRecipe = !recipes || filledLines(lines, set).length === 0;
+    if (recipes && noRecipe && !noStock.trim()) {
       setMsg({
         ok: false,
         text: t("List what one serving uses, or say why it uses no stock (a service charge, say)."),
@@ -115,8 +118,8 @@ export function AddProductForm({
             prices: Object.fromEntries(
               set.inUse.map((c) => [c, (prices[c] ?? "").trim()]).filter(([, p]) => p !== ""),
             ),
-            recipe: filledLines(lines, set),
-            noStockReason: noRecipe ? noStock : null,
+            recipe: recipes ? filledLines(lines, set) : [],
+            noStockReason: recipes && noRecipe ? noStock : null,
           },
           key,
         ),
@@ -134,7 +137,7 @@ export function AddProductForm({
     });
   }
 
-  if (items.length === 0) {
+  if (recipes && items.length === 0) {
     return (
       <div className={inPanel ? undefined : "card"} id="add-product">
         <strong>{t("Add a menu product")}</strong>
@@ -217,44 +220,46 @@ export function AddProductForm({
             </div>
           </section>
 
-          <section className="pf-step">
-            <h3 className="pf-h">
-              <span className="pf-n">2</span> {t("Recipe: what goes into one serving")}
-            </h3>
-            <p className="pf-hint">
-              {t(
-                "Costs are today's, from what the stock cost. Cups, lids and bags are used for takeaway and delivery only.",
+          {recipes && (
+            <section className="pf-step">
+              <h3 className="pf-h">
+                <span className="pf-n">2</span> {t("Recipe: what goes into one serving")}
+              </h3>
+              <p className="pf-hint">
+                {t(
+                  "Costs are today's, from what the stock cost. Cups, lids and bags are used for takeaway and delivery only.",
+                )}
+              </p>
+              <RecipeLinesEditor
+                items={items}
+                lines={lines}
+                onChange={setLines}
+                decimals={rules.decimals}
+                channels
+              />
+              <ServingCost lines={lines} items={items} decimals={rules.decimals} />
+              <NoCostYet lines={lines} items={items} />
+              {filledLines(lines, set).length === 0 && (
+                <label style={{ display: "block", marginBlockStart: 8 }}>
+                  <div className="pf-hint" style={{ marginBlockEnd: 4 }}>
+                    {t("No ingredients? Then it sells at no cost: say why it uses no stock.")}
+                  </div>
+                  <input
+                    aria-label={t("Why it uses no stock")}
+                    value={noStock}
+                    onChange={(e) => setNoStock(e.target.value)}
+                    placeholder={t("A service charge")}
+                    maxLength={200}
+                    style={{ width: "100%", maxWidth: 360 }}
+                  />
+                </label>
               )}
-            </p>
-            <RecipeLinesEditor
-              items={items}
-              lines={lines}
-              onChange={setLines}
-              decimals={rules.decimals}
-              channels
-            />
-            <ServingCost lines={lines} items={items} decimals={rules.decimals} />
-            <NoCostYet lines={lines} items={items} />
-            {filledLines(lines, set).length === 0 && (
-              <label style={{ display: "block", marginBlockStart: 8 }}>
-                <div className="pf-hint" style={{ marginBlockEnd: 4 }}>
-                  {t("No ingredients? Then it sells at no cost: say why it uses no stock.")}
-                </div>
-                <input
-                  aria-label={t("Why it uses no stock")}
-                  value={noStock}
-                  onChange={(e) => setNoStock(e.target.value)}
-                  placeholder={t("A service charge")}
-                  maxLength={200}
-                  style={{ width: "100%", maxWidth: 360 }}
-                />
-              </label>
-            )}
-          </section>
+            </section>
+          )}
 
           <section className="pf-step">
             <h3 className="pf-h">
-              <span className="pf-n">3</span> {t("Prices (IQD)")}
+              <span className="pf-n">{recipes ? 3 : 2}</span> {t("Prices (IQD)")}
             </h3>
             <p className="pf-hint">
               <Rich
@@ -313,7 +318,7 @@ export function AddProductForm({
                         {m.percent && ` (${m.percent.toFixed(1)}%)`}
                       </div>
                     )}
-                    {suggested && !(price && price.eq(suggested)) && (
+                    {recipes && suggested && !(price && price.eq(suggested)) && (
                       <button
                         type="button"
                         className="pf-suggest"

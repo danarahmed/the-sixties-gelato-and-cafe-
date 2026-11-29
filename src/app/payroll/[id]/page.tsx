@@ -3,7 +3,7 @@ import { PrintButton } from "@/components/PrintButton";
 import { PrintHead } from "@/components/PrintHead";
 import { notFound } from "next/navigation";
 import { getT } from "@/lib/i18n/server";
-import { has, requirePermission } from "@/lib/auth/session";
+import { has, requirePart, requirePermission } from "@/lib/auth/session";
 import { getPayroll } from "@/lib/db/staff";
 import { getCashOnHand } from "@/lib/db/books";
 import { PayrollRun } from "@/components/payroll/PayrollRun";
@@ -13,6 +13,7 @@ export const dynamic = "force-dynamic";
 /** One month's payroll (0049): its lines, its approval and what has been paid from it. */
 export default async function PayrollRunPage({ params }: { params: Promise<{ id: string }> }) {
   const profile = await requirePermission("payroll.view");
+  requirePart(profile, "staff");
   const t = await getT();
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();

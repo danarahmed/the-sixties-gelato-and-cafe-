@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getT } from "@/lib/i18n/server";
 import { Rich } from "@/lib/i18n/Rich";
-import { has, requirePermission } from "@/lib/auth/session";
+import { has, requirePart, requirePermission } from "@/lib/auth/session";
 import { getItems } from "@/lib/db/read";
 import { getStockByPlace, getTransfers } from "@/lib/db/transfers";
 import { getCafePlaces, placeChoice } from "@/lib/place";
@@ -23,6 +23,7 @@ export const dynamic = "force-dynamic";
  */
 export default async function TransfersPage() {
   const profile = await requirePermission("cost.view", "stock.transfer");
+  requirePart(profile, "branches");
   const t = await getT();
   const canSend = has(profile, "stock.transfer");
   const [{ places, place }, cafe, transfers, items, stock] = await Promise.all([

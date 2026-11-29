@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getT } from "@/lib/i18n/server";
 import type { T } from "@/lib/i18n/core";
 import { has, requirePermission } from "@/lib/auth/session";
+import { partOn } from "@/lib/auth/routes";
 import { getItems } from "@/lib/db/read";
 import { getAddonSetup, getMenuSetup, type MenuProduct } from "@/lib/db/menu";
 import {
@@ -297,6 +298,8 @@ export default async function ProductsPage({
   const find = typeof sp.q === "string" ? (searchText(sp.q) ?? "") : "";
   const today = businessToday(profile.timezone);
   const canEdit = has(profile, "recipe.edit");
+  // Recipes and costing (0124): a Starter café edits its products and prices without them.
+  const recipesOn = partOn(profile.permissions, "recipes");
   const [
     menu,
     lines,
@@ -422,7 +425,7 @@ export default async function ProductsPage({
   // The groups of add-ons each product offers.
   const offeredGroups = (p: MenuProduct) =>
     new Set(addons.offers.filter((o) => o.productId === p.id).map((o) => o.groupId)).size;
-  const editor = canEdit ? { items: itemOpts, decimals } : null;
+  const editor = canEdit && recipesOn ? { items: itemOpts, decimals } : null;
   const priceStep = profile.discountRoundTo;
 
   /** A product as a tile, and each part of its panel. */
@@ -484,7 +487,13 @@ export default async function ProductsPage({
               label: t("Sizes & prices"),
               content: (
                 <div className="grid" style={{ gap: 16 }}>
-                  <SizesPanel product={p} items={itemOpts} decimals={decimals} canEdit={canEdit} />
+                  <SizesPanel
+                    product={p}
+                    items={itemOpts}
+                    decimals={decimals}
+                    canEdit={canEdit}
+                    recipes={recipesOn}
+                  />
                   {weighed && sizes.length > 0 && (
                     <WeighedSizes
                       sizes={sizes.map((v) => ({
@@ -526,7 +535,7 @@ export default async function ProductsPage({
                       target={targets.get(p.id)?.target ?? CAFE_TARGET}
                     />
                   ))}
-                  {sizes.length > 0 && targetsOn && (
+                  {sizes.length > 0 && targetsOn && recipesOn && (
                     <TargetMargin
                       productId={p.id}
                       own={targets.get(p.id)?.own ?? null}
@@ -552,7 +561,7 @@ export default async function ProductsPage({
             },
           ]
         : []),
-    ];
+    ].filter((tab) => recipesOn || tab.id !== "recipe");
     return {
       id: p.id,
       name: p.name,
@@ -642,6 +651,7 @@ export default async function ProductsPage({
             canEdit ? (
               <AddProductForm
                 inPanel
+                recipes={recipesOn}
                 items={itemOpts}
                 categories={categories
                   .filter((c) => c.isActive)
