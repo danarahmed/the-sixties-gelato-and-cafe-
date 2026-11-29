@@ -1255,24 +1255,34 @@ await record(
   async () => twoBills("cashier"),
 );
 
-await record("preorder", "cashier", "/pos", async (page) => {
-  await espressoAndCroissant(page);
-  await page.say("Press Pre-orders, and add a new one.");
-  await tap(page, button(page, "Pre-orders"));
-  await tap(page, page.getByTestId("preorder-new"));
-  await page.say("The customer's name, what they want, and when they collect it.");
-  await type(
-    page,
-    page.getByTestId("preorder-name"),
-    T({ en: "Shilan", ar: "شيلان", ckb: "شیلان" }),
-  );
-  await page.getByTestId("preorder-day").hover().catch(() => {});
-  await wait(page, 1200);
-  await page.say("Take the deposit: the rest is paid when they collect it.");
-  await type(page, page.getByTestId("preorder-deposit"), "2000");
-  await tap(page, page.getByTestId("preorder-take"));
-  await page.getByTestId("preorder-row").first().waitFor({ timeout: 15000 });
-});
+await record(
+  "preorder",
+  "cashier",
+  "/pos",
+  async (page) => {
+    await espressoAndCroissant(page);
+    await page.say("Press Pre-orders, and add a new one.");
+    await tap(page, button(page, "Pre-orders"));
+    // With something on the bill, the dialog opens on a new pre-order.
+    await page.getByTestId("preorder-form").waitFor({ timeout: 10000 });
+    await page.say("The customer's name, what they want, and when they collect it.");
+    await type(
+      page,
+      page.getByLabel(L("Whose order is it?")).first(),
+      T({ en: "Shilan", ar: "شيلان", ckb: "شیلان" }),
+    );
+    await page
+      .getByTestId("preorder-day")
+      .hover()
+      .catch(() => {});
+    await wait(page, 1200);
+    await page.say("Take the deposit: the rest is paid when they collect it.");
+    await type(page, page.getByTestId("preorder-deposit"), "2000");
+    await tap(page, page.getByTestId("preorder-take"));
+    await page.getByTestId("preorder-row").first().waitFor({ timeout: 15000 });
+  },
+  async () => openDrawer("cashier"),
+);
 
 await record("customer_screen", "cashier", "/pos", async (page) => {
   await page.say("From the till's menu, open the customer's screen.");
