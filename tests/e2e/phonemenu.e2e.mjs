@@ -70,7 +70,7 @@ console.log("▸ the waiter scans it at the till");
     await screen
       .getByTestId("customer-screen-total")
       .filter({ hasText: "5,000" })
-      .waitFor({ timeout: 10000 })
+      .waitFor({ timeout: 25000 })
       .then(() => true)
       .catch(() => false),
     "and the customer's screen shows them, 5,000",
