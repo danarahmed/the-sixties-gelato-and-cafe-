@@ -24,6 +24,70 @@ Roles are written short: CA cashier, BA barista, IC inventory counter, PU purcha
 
 ---
 
+## Progress
+
+Approved by the owner on 29 November 2026, with the recommendations:
+- Starter gets products and prices (`0124`).
+- The videos are kept in the app.
+- The till is recorded first.
+
+**Recorded in English, Arabic and Kurdish: 32.** Each has captions timed to the screen, with the "goes wrong" cases.
+- **The till:**
+  - open the drawer (1)
+  - sell by card (2)
+  - sell for cash (3)
+  - split a payment (4)
+  - paid in dollars (5)
+  - discount (6)
+  - a table's bill (7)
+  - join bills (8)
+  - a customer and their points (9)
+  - tips (10)
+  - pre-orders (12)
+  - meal deals at the till (13)
+  - close the drawer (20)
+  - the customer's screen (18)
+- **The restaurant:**
+  - send to the kitchen (22)
+  - the kitchen screen (23)
+  - courses and seats (24)
+  - reservations (25)
+- **Managers at the till:**
+  - refund (27)
+  - void (28)
+- **Stock:**
+  - record a loss (31)
+  - count (32)
+  - approve a count (33)
+- **Production and menu:**
+  - record a batch (37)
+  - change a price (40)
+- **Buying:**
+  - order (44)
+  - receive (45)
+  - send stock to a branch (49)
+- **Money:**
+  - expense (50)
+  - reports (56)
+- **Customers on account:**
+  - quote to invoice (74)
+  - delivery notes (75)
+
+**Still to build and record: 67.** They are taken in the approved order:
+- the rest of the till (11, 13a, 14, 15, 16, 17, 19, 21, 26, 29, 30);
+- stock and production (34–36, 38, 39, 41–43);
+- buying (46–48);
+- money and the day (51–55, 57, 58);
+- staff (59–64);
+- accounting (65–70);
+- customers on account (71–73);
+- settings (76–91);
+- everyone's (92–95).
+
+The tasks of the practice café are named in `practice_task_list` (`0125`); each
+tutorial's captions are in `src/lib/help/tutorials.ts`, recorded by
+`tests/e2e/tutorials.e2e.mjs`.
+
 ## 1. Role by role
 
 The numbers point to the tables in section 2.
