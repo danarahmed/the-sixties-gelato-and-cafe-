@@ -21,6 +21,7 @@ Checked so far: plan 7, plan 1 (7 November), plan 11, plan 3, plan 8 (8 November
 **Plan 12** (running it every day, 17 November) is new and not yet checked: given when the owner asks for "the running plan".
 **Plan 13** (what the owner finds while checking) is open: things are added as the owner says them, and none is started until the owner says "start".
 **Plan 14** (marketing and the brand, 17 November) is new and not yet checked: given when the owner asks for "the marketing plan".
+**Plan 15** (Talabat through UrbanPiper, 29 November) is kept for later: not started until the owner says so, and its first step is the owner's question to UrbanPiper.
 
 The steps across the plans, in the order they are done (the owner, 8 November:
 the technical side and the system's logic first; what is not technical is kept
@@ -48,7 +49,7 @@ apart, for before selling):
    business, so every part after it plugs in (with the selling plan's section
    on plans for small and big cafés).
 10. **Plan 9, the rest of running many cafés:** one shared system, the owner's
-   admin console, "report a problem", support access with permission.
+    admin console, "report a problem", support access with permission.
 11. **Plan 10, the restaurant parts, then the supplier parts,** each tried by a
     friendly business while it is built.
 12. **Plan 6, the important items** (payroll deductions and payslips, points as
@@ -62,6 +63,7 @@ apart, for before selling):
 16. **Plan 8, step 5:** a closer region, only if the measurements show it.
 
 **Kept apart, for before selling (the owner's word):**
+
 - Plan 7, items 1–5: the second step for everyone; the password and PIN (keep
   reminding); the accounts' second step; backups; the Supabase sign-in
   settings; and the outside penetration test.
@@ -81,6 +83,7 @@ The owner decides when (the owner, 7 November: "before selling I will upgrade
 Supabase"). See docs/guides/backup-restore.md.
 
 **Today (both on free plans):**
+
 - Supabase Free: **no backups at all**; the project sleeps after a week without
   use; a small shared computer (the spikes of 3–5 seconds, plan 8); 500 MB of
   database (28 MB used).
@@ -88,6 +91,7 @@ Supabase"). See docs/guides/backup-restore.md.
   first pages after a quiet while.
 
 **The choices:**
+
 - A. Stay free: fine while everything is a test; real records with no backup
   could all be lost at once.
 - B. **Supabase Pro** (about $25 a month): a backup every day, kept 7 days; no
@@ -144,6 +148,7 @@ markdowns suggested. Two gaps:
    required on recipes, and give a delivery's lines an optional use-by.
 
 **The owner's decisions (8 November 2026), with plan 5 B:**
+
 1. **Expired stock never reaches the cashier: it is caught before.**
    - Warnings ahead of time, on Today for those at the counter and in the
      kitchen, on the Dashboard and the phone: "goes off tomorrow", "goes off
@@ -163,9 +168,9 @@ markdowns suggested. Two gaps:
      it;
    - **the exact date on each delivery**: the receiving person must type the
      date printed on the pack.
-   The use-by of a delivered lot can be **edited afterwards** (the pack read
-   again, a date mistyped), by those allowed, with a reason, on the audit trail,
-   so a date is never pushed back quietly.
+     The use-by of a delivered lot can be **edited afterwards** (the pack read
+     again, a date mistyped), by those allowed, with a reason, on the audit trail,
+     so a date is never pushed back quietly.
 
 ## 4. The practice videos in each language (4 November 2026)
 
@@ -248,6 +253,7 @@ discounts, and drawer over or short. Ranked fairly: per hour worked and against
 the same hours of the day, since a Friday evening sells more than a Tuesday morning.
 
 **The owner's decisions (12 November 2026):**
+
 - **A:** agreed: books in dinars; every dollar line keeps its dollar amount and
   rate beside the dinars; a supplier's balance and statement in two columns
   (USD and IQD), the dollar debt followed in dollars, a dollar debt payable in
@@ -290,6 +296,7 @@ deposits, customer and supplier accounts, and "Do the books tie?"). What is
 lacking, in the order it matters:
 
 **Blockers (before the system is guaranteed to a customer):**
+
 1. **Never run with real money.** Every record is a test. Run the café on it for
    2–3 real months, close each month, and have an outside accountant check the
    trial balance and balance sheet against the bank statement, the safe and a full
@@ -307,36 +314,24 @@ lacking, in the order it matters:
    or VAT on sales, tax on purchases where it is claimed back, the rate set by the
    owner, a tax report for each period).
 
-**Important (a customer can start without them):**
-6. **Payroll:** no deductions the law asks for (social security and the like)
-   worked out; no payslip; no leave, holidays or sick days; overtime only by the
-   day.
-7. **Loyalty points** are a discount when taken, not a liability while held.
-   Plan: book points as owed as they are earned (optional, per café).
-8. **Cards and platforms typed by hand:** totals come from the terminal's report,
-   the bank's file or the platform's statement; nothing from the bank or the
-   platform itself (Talabat needs a partner account).
-9. **Reports:** no comparison with last month or last year, no budget against
-   actual, no cash flow by the indirect method, no notes; a year of dates at most
-   for the cash flow and the analysis.
-10. **No monitoring:** no error alerts or uptime checks, and no channel for alerts
-    or the daily brief (WhatsApp and email chosen, not set up).
-11. **Smaller gaps:**
-    - a supplier's refund in cash needs a journal by hand;
-    - no back-dated supplier credits; a bill is dated no earlier than its delivery;
-    - one dollar only, at a rate typed by a manager; dollars are not revalued at
-      month end;
-    - money moved through the till or the safe is dated the day it moves;
-    - a prepaid expense is changed only by cancelling it and recording it again;
-      a month's share is a whole month, released by a press, not by itself;
-    - a payroll is shared between places by where people work, not their hours;
-    - an approval limit on purchase orders by total only, with no second approver.
+**Important (a customer can start without them):** 6. **Payroll:** no deductions the law asks for (social security and the like)
+worked out; no payslip; no leave, holidays or sick days; overtime only by the
+day. 7. **Loyalty points** are a discount when taken, not a liability while held.
+Plan: book points as owed as they are earned (optional, per café). 8. **Cards and platforms typed by hand:** totals come from the terminal's report,
+the bank's file or the platform's statement; nothing from the bank or the
+platform itself (Talabat needs a partner account). 9. **Reports:** no comparison with last month or last year, no budget against
+actual, no cash flow by the indirect method, no notes; a year of dates at most
+for the cash flow and the analysis. 10. **No monitoring:** no error alerts or uptime checks, and no channel for alerts
+or the daily brief (WhatsApp and email chosen, not set up). 11. **Smaller gaps:** - a supplier's refund in cash needs a journal by hand; - no back-dated supplier credits; a bill is dated no earlier than its delivery; - one dollar only, at a rate typed by a manager; dollars are not revalued at
+month end; - money moved through the till or the safe is dated the day it moves; - a prepaid expense is changed only by cancelling it and recording it again;
+a month's share is a whole month, released by a press, not by itself; - a payroll is shared between places by where people work, not their hours; - an approval limit on purchase orders by total only, with no second approver.
 
 **Before selling:** do not promise a "guarantee" in absolute words. Promise what is
 true (every record double-entry, balanced, locked and traceable), back it with
 support, and have a lawyer write the terms (with plan 2).
 
 **The owner's decisions (8 November 2026):**
+
 1. **Tax:** not known yet; the system must be able to take it later: tax built
    in, switched off, its kind and rates set by the café when the time comes.
 2. **Payroll, social insurance (optional per café, on or off):** two parts,
@@ -352,25 +347,25 @@ support, and have a lawyer write the terms (with plan 2).
    editable before the first is posted; payroll shared between places by the
    hours clocked at each); social insurance also on or off **per person** (a
    trial period); **not done: g** (purchase order limits by supplier or month,
-   a second approver). *d* and *c* decided (12 November), below.
-   - *d, as it is:* the drawer closed yesterday 20,000 short (posted to 6300);
+   a second approver). _d_ and _c_ decided (12 November), below.
+   - _d, as it is:_ the drawer closed yesterday 20,000 short (posted to 6300);
      the ice paid from it yesterday, recorded today, lowers what today's drawer
      should hold, so today's count is 20,000 over (6300 again). The month is
      right (6300 nets to nothing, the ice is a cost) but each day's drawer
-     shows one short and one over. *Proposed:* when the day it was paid is
+     shows one short and one over. _Proposed:_ when the day it was paid is
      closed with a short, the late payment explains that short: the cost is
      dated that day, the short cleared (Dr the cost, Cr 6300), today's drawer
      untouched; a payment larger than the short, or a day with none, is
      recorded today as now.
-   - *c, a live rate:* public rate services give the Central Bank's official
+   - _c, a live rate:_ public rate services give the Central Bank's official
      rate, not the market rate cafés take dollars at; the market rate is posted
      daily by exchange sites and channels with no steady service to read it
-     from. *Proposed:* each morning the system fetches a reference rate and
+     from. _Proposed:_ each morning the system fetches a reference rate and
      shows it beside the manager's; one tap takes it, or the manager types the
      market rate; a warning when the two differ by more than a set percentage.
      A market-rate source added later if a reliable one is found.
-   - **Decided (12 November):** *d* **to be fixed as proposed** (the late payment
-     explains that day's short, up to its amount, on the audit trail). *c*:
+   - **Decided (12 November):** _d_ **to be fixed as proposed** (the late payment
+     explains that day's short, up to its amount, on the audit trail). _c_:
      **no daily rate**: the rate changes by the minute, so **every record that
      needs it takes its own rate, typed at the time** (a dollar payment at the
      till, an exchange, a bill or a payment in dollars); the last rate used is
@@ -405,48 +400,40 @@ image service and a Server Actions crash), sharp 0.35.5, PostCSS 8.5.32 (made
 the version Next uses), source-map-js 1.2.2.
 
 **Urgent (the owner's own hands):**
+
 1. Turn on the second step for the owner and every manager: none of the 6
    users has one (checked 6 November).
 2. Change the owner's password and the approval PIN 4096: both have been
    written in chats.
 
-**High:**
-3. A second step and strong passwords on the Supabase, Vercel, GitHub and email
-   accounts: each one opens everything, outside the app's controls.
-4. Backups (with plan 1): nothing can be restored today.
-5. Leaked-password protection is off (Supabase Auth; may need the paid plan).
-   Open sign-up off; passwords of 10 characters or more (Supabase settings, not
-   readable from here).
-6. Zod 3 can be made to use up memory by a huge input (fixed in 4.6.6, a major
-   version: every form's checks are retested).
+**High:** 3. A second step and strong passwords on the Supabase, Vercel, GitHub and email
+accounts: each one opens everything, outside the app's controls. 4. Backups (with plan 1): nothing can be restored today. 5. Leaked-password protection is off (Supabase Auth; may need the paid plan).
+Open sign-up off; passwords of 10 characters or more (Supabase settings, not
+readable from here). 6. Zod 3 can be made to use up memory by a huge input (fixed in 4.6.6, a major
+version: every form's checks are retested).
 
-**Medium:**
-7. The page policy (CSP) limits framing and plug-ins but not scripts: add
-   `script-src` with a nonce for the two inline scripts, and `connect-src` to
-   the café's Supabase address.
-8. Phone clock-in can be relayed: a colleague at the shop sends the six-digit
-   code to someone at home. Add a check that the phone is on the shop's Wi-Fi
-   or near the shop (the owner chooses), and flag clock-ins far apart in time
-   from the screen's code being shown.
-9. No alerts: no error monitoring, no uptime checks, no warning of many failed
-   sign-ins or of a sign-in from a new country.
-10. Shared tills stay signed in: an idle lock that asks the cashier's PIN after
-    a few minutes, so a sale is never rung up under someone else's name.
+**Medium:** 7. The page policy (CSP) limits framing and plug-ins but not scripts: add
+`script-src` with a nonce for the two inline scripts, and `connect-src` to
+the café's Supabase address. 8. Phone clock-in can be relayed: a colleague at the shop sends the six-digit
+code to someone at home. Add a check that the phone is on the shop's Wi-Fi
+or near the shop (the owner chooses), and flag clock-ins far apart in time
+from the screen's code being shown. 9. No alerts: no error monitoring, no uptime checks, no warning of many failed
+sign-ins or of a sign-in from a new country. 10. Shared tills stay signed in: an idle lock that asks the cashier's PIN after
+a few minutes, so a sale is never rung up under someone else's name.
 
-**Low (tidying):**
-11. 43 helper functions without a fixed `search_path` (none runs with raised
-    rights); `citext` in the public schema. **Done:** `0099` fixed the rarely
-    called ones; `0122` the last 24 (measured: 1 to 4 millionths of a second a
-    call, so the earlier worry that it would slow every sale did not hold);
-    `0123` moves `citext` to `extensions`.
-12. Sales kept offline stay in that browser until sent.
+**Low (tidying):** 11. 43 helper functions without a fixed `search_path` (none runs with raised
+rights); `citext` in the public schema. **Done:** `0099` fixed the rarely
+called ones; `0122` the last 24 (measured: 1 to 4 millionths of a second a
+call, so the earlier worry that it would slow every sale did not hold);
+`0123` moves `citext` to `extensions`. 12. Sales kept offline stay in that browser until sent.
 
 **Before selling:** an outside penetration test by a security firm, and its
 report kept for customers' IT people.
 
 **The owner's decisions (7 November 2026):**
+
 - 1. The second step: set up when everything is finished and the system is
-  ready to sell.
+     ready to sell.
 - 2. The password and PIN: the owner changes them later; keep reminding.
 - 3. The accounts' second step: at selling time.
 - 4. Backups: with the Supabase upgrade before selling.
@@ -456,14 +443,14 @@ report kept for customers' IT people.
   fresh already; a fixed search_path and moving citext change no speed);
   **to be fixed** (the owner, 7 November).
 - 12. Sales kept offline: **to be fixed** (the till shows how many wait to be
-  sent and warns before signing out or closing; the manager is told when a till
-  has kept sales too long; what is kept is encrypted on the device).
+      sent and warns before signing out or closing; the manager is told when a till
+      has kept sales too long; what is kept is encrypted on the device).
 - 8. Phone clock-in: the phone must be **near the shop or inside it** (its
-  location, within a distance the owner sets); **not** tied to the shop's Wi-Fi.
+     location, within a distance the owner sets); **not** tied to the shop's Wi-Fi.
 - 9. Alerts: **to be fixed** (error monitoring, uptime checks, many failed
-  sign-ins, a sign-in from a new country).
+     sign-ins, a sign-in from a new country).
 - 10. The idle lock on shared tills: **optional, switched on or off** in
-  Settings (with the minutes).
+      Settings (with the minutes).
 
 ## 8. Speed: as fast as possible, staying on Supabase and Vercel (6 November 2026)
 
@@ -472,6 +459,7 @@ café, but brings power cuts, a disk with no backup, no access from home or the
 phone, branches that cannot see each other, and an IT job at every café sold to.
 
 **What was measured (live, read-only, 6 November):**
+
 - The database (Supabase, eu-central-1) and the app (Vercel, fra1) are both in
   Frankfurt: a few milliseconds apart. Iraq to Frankfurt adds about 0.1–0.2 s a
   request.
@@ -492,6 +480,7 @@ phone, branches that cannot see each other, and an IT job at every café sold to
     time.
 
 **The plan, in order:**
+
 1. **Measure from the café.** A small Speed page: the trip from the device to
    the app, the app to the database, and each function's time on the page just
    opened (Server-Timing), saved so the owner can send it. The owner says which
@@ -523,19 +512,20 @@ phone, branches that cannot see each other, and an IT job at every café sold to
 
 **Why the cloud, not a server in the café (recommended 6 November 2026):**
 
-| | Supabase + Vercel (paid) | A server in the café |
-|---|---|---|
-| The cashier's speed | Fast once the till works offline (step 4) | Very fast inside the café |
-| From home or a phone | The same everywhere | Slow or impossible unless opened to the internet (a risk) |
-| Power cuts | Not affected | Down with the power; needs a UPS and generator; data can be damaged |
-| Backups | Daily, by themselves (Supabase Pro) | Someone does them and tests them, every day |
-| A broken machine | Theirs, replaced in minutes | Ours: days without the system |
-| Security updates | Done for us | We patch the server, the database and the network |
-| Branches | All see the same books at once | Each still reaches the server over the internet |
-| Selling to other cafés | Set up in minutes; one update reaches all | A server to install, visit and repair at each |
-| Cost | About $45 a month ($25 Supabase Pro + $20 Vercel Pro) | About $800–2,000 at first (PC, UPS, backup disk), then time and repairs |
+|                        | Supabase + Vercel (paid)                              | A server in the café                                                    |
+| ---------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------- |
+| The cashier's speed    | Fast once the till works offline (step 4)             | Very fast inside the café                                               |
+| From home or a phone   | The same everywhere                                   | Slow or impossible unless opened to the internet (a risk)               |
+| Power cuts             | Not affected                                          | Down with the power; needs a UPS and generator; data can be damaged     |
+| Backups                | Daily, by themselves (Supabase Pro)                   | Someone does them and tests them, every day                             |
+| A broken machine       | Theirs, replaced in minutes                           | Ours: days without the system                                           |
+| Security updates       | Done for us                                           | We patch the server, the database and the network                       |
+| Branches               | All see the same books at once                        | Each still reaches the server over the internet                         |
+| Selling to other cafés | Set up in minutes; one update reaches all             | A server to install, visit and repair at each                           |
+| Cost                   | About $45 a month ($25 Supabase Pro + $20 Vercel Pro) | About $800–2,000 at first (PC, UPS, backup disk), then time and repairs |
 
 **What staying on the cloud needs, in order:**
+
 1. Supabase Pro: its own computer (no spikes of seconds), no sleeping, daily
    backups (which plan 7 needs anyway).
 2. Vercel Pro: far fewer cold first pages, and logs kept longer for finding
@@ -556,18 +546,19 @@ backup line explained (below).
 
 **The 4G backup line:** a second internet line from a mobile network, so the
 café stays online when the main line drops.
-- *How:* a router that takes two lines (the main line and a 4G SIM) and switches
+
+- _How:_ a router that takes two lines (the main line and a 4G SIM) and switches
   to the 4G one by itself within seconds when the main one fails, and back when
   it returns (a "dual-WAN" or "failover" router); or, simpler and cheaper, a
   separate 4G router the devices are moved to by hand.
-- *Cost:* about $80–200 for a two-line router, or $40–80 for a plain 4G router;
+- _Cost:_ about $80–200 for a two-line router, or $40–80 for a plain 4G router;
   a data plan of about $10–20 a month.
-- *Data:* the app uses little once loaded (a sale is a few kilobytes); about
+- _Data:_ the app uses little once loaded (a sale is a few kilobytes); about
   1–3 GB a month for a till.
-- *Rules:* a different company from the main line (one fault takes down one, not
+- _Rules:_ a different company from the main line (one fault takes down one, not
   both); the router and modem on the UPS; the router near a window for signal;
   tried once a month by unplugging the main line.
-- *With the offline till:* the offline till covers short drops for selling;
+- _With the offline till:_ the offline till covers short drops for selling;
   the 4G line keeps everything else online (the other screens, Talabat's tablet,
   the phones' warnings). Card terminals usually have their own SIM.
 - It is hardware, not software: the café's purchase; a good part of the
@@ -589,34 +580,35 @@ small retainer). Later, people are hired, mostly from cafés, not engineers.
 
 **The kinds of work, and who does each:**
 
-| Work | How often | Who |
-|---|---|---|
-| Selling and setting up a café | Each new one | The owner, with a setup wizard (details, menu imported from Excel, staff invited); practice mode, help and videos already exist |
-| Training staff | Each new one | The app (practice, ? help, videos) and the owner's one-hour visit or call |
-| "How do I…?" | Daily at first | The owner with the help pages; later a support person |
-| The café's own mistakes | Weekly | The café, in the app (every correction exists); the owner guides |
-| A real bug | Sometimes | Claude: the owner sends a screenshot and what happened; fixed, tested, sent; every café gets it at once |
-| Supabase or Vercel down | Rare | No one can fix it; wait; the offline till sells (plan 8); the owner tells the cafés |
-| Printers, tablets, drawers, internet | Often | A local hardware technician as a partner; a list of tested devices |
-| Accounting questions | Monthly | A partner accountant |
-| A security problem | Rare | Claude and the backup developer, with a written playbook |
+| Work                                 | How often      | Who                                                                                                                             |
+| ------------------------------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Selling and setting up a café        | Each new one   | The owner, with a setup wizard (details, menu imported from Excel, staff invited); practice mode, help and videos already exist |
+| Training staff                       | Each new one   | The app (practice, ? help, videos) and the owner's one-hour visit or call                                                       |
+| "How do I…?"                         | Daily at first | The owner with the help pages; later a support person                                                                           |
+| The café's own mistakes              | Weekly         | The café, in the app (every correction exists); the owner guides                                                                |
+| A real bug                           | Sometimes      | Claude: the owner sends a screenshot and what happened; fixed, tested, sent; every café gets it at once                         |
+| Supabase or Vercel down              | Rare           | No one can fix it; wait; the offline till sells (plan 8); the owner tells the cafés                                             |
+| Printers, tablets, drawers, internet | Often          | A local hardware technician as a partner; a list of tested devices                                                              |
+| Accounting questions                 | Monthly        | A partner accountant                                                                                                            |
+| A security problem                   | Rare           | Claude and the backup developer, with a written playbook                                                                        |
 
 **What could go wrong, and how it is handled:**
 
-| Problem | What is done |
-|---|---|
-| A till cannot sell | It sells offline (plan 8); answered within 15 minutes; system or their internet checked |
-| An update breaks something | Every change through the full tests and a test copy first; Vercel rolls back in one click (the owner can) |
-| A café spoils its data | Nothing is truly deleted; corrections by reversal; daily backups (Pro) |
-| Someone's account hacked | Deactivated in People; two-step and the audit trail show what they did |
-| The owner's Supabase or Vercel account locked or hacked | Two-step on everything; a second trusted person with emergency access |
-| The owner sick or away | The support person and the backup developer have written steps and access |
-| Claude makes a mistake in code | Tests catch most; nothing untested is pasted; rollback undoes the rest |
-| A café disputes a figure | "Do the books tie?" and the audit trail show who did what, when |
-| A café wants its own feature | If every café gains, built for all (behind a switch); if not, no, or charged for |
-| A café stops paying | Read-only, then closed; they can export their data |
+| Problem                                                 | What is done                                                                                              |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| A till cannot sell                                      | It sells offline (plan 8); answered within 15 minutes; system or their internet checked                   |
+| An update breaks something                              | Every change through the full tests and a test copy first; Vercel rolls back in one click (the owner can) |
+| A café spoils its data                                  | Nothing is truly deleted; corrections by reversal; daily backups (Pro)                                    |
+| Someone's account hacked                                | Deactivated in People; two-step and the audit trail show what they did                                    |
+| The owner's Supabase or Vercel account locked or hacked | Two-step on everything; a second trusted person with emergency access                                     |
+| The owner sick or away                                  | The support person and the backup developer have written steps and access                                 |
+| Claude makes a mistake in code                          | Tests catch most; nothing untested is pasted; rollback undoes the rest                                    |
+| A café disputes a figure                                | "Do the books tie?" and the audit trail show who did what, when                                           |
+| A café wants its own feature                            | If every café gains, built for all (behind a switch); if not, no, or charged for                          |
+| A café stops paying                                     | Read-only, then closed; they can export their data                                                        |
 
 **What to build before selling, so it stays manageable:**
+
 1. One shared system for all cafés (below).
 2. Database changes applied automatically, not pasted by hand into each.
 3. A test copy of the system: every change tried there first.
@@ -648,7 +640,7 @@ emergency access.
 
 **The four questions answered (6 November):**
 
-1. *Separate systems per café, or one shared?*
+1. _Separate systems per café, or one shared?_
    - Separate: one café can differ, a problem cannot spread, data is easy to hand
      over; but every update is done once per café, the copies drift apart, each
      bug is fixed several times, it costs more, and someone must remember who
@@ -660,12 +652,12 @@ emergency access.
      sells), a very large café could slow others (a bigger plan, or moved out),
      and one café's data is removed by a script.
    - **Recommended: shared.**
-2. *In a shared system, can one café be changed and not the others?* Yes, as
+2. _In a shared system, can one café be changed and not the others?_ Yes, as
    settings, not separate code: settings per café (most differences already are);
    feature switches per café (built for all, on only where asked); and a pilot
    group that gets a new version a few days before the rest. Not code for one café
    alone: make it a switch, or charge for it.
-3. *Paid once or per café?* Shared: once, growing with use, not with the number
+3. _Paid once or per café?_ Shared: once, growing with use, not with the number
    of cafés. Supabase Pro about $25 a month (a small database computer, 8 GB of
    database, 100 GB of files, daily backups), its computer raised as cafés grow
    (Small about $15 more, Medium about $60 more); Vercel Pro about $20 a month per
@@ -674,7 +666,7 @@ emergency access.
    café per month more for each Supabase project. About $45–60 a month up to ten
    cafés, $60–110 for 10–30, $110–200 for 30–60 (prices to be checked on the
    pricing pages before deciding).
-4. *Will they run out of space?* No, for years. The live database is 28 MB today,
+4. _Will they run out of space?_ No, for years. The live database is 28 MB today,
    mostly the system itself. A sale with everything it records is about 5–10 KB:
    a busy café (300 bills a day) about 0.5–1 GB a year; 20 busy cafés 10–20 GB a
    year (8 GB included, then about $0.125 a GB a month). Photos and documents are
@@ -700,6 +692,7 @@ restaurants and suppliers, made complete for all of them; at selling time,
 parts are only switched on or off. Configure, never customise.
 
 **It does not spoil what is built, by these rules:**
+
 1. New parts are new (tables, functions, screens beside the old); nothing
    existing is rewritten for them, as with every migration so far.
 2. Everything new starts switched off: The Sixty's keeps working as today.
@@ -725,6 +718,7 @@ wholesale customers on account with limits, terms, invoices and payments
 (0077), full books).
 
 **Missing for a full-service restaurant:**
+
 - a kitchen screen, or printers per station (grill, cold kitchen, bar): today
   one ticket prints on the till's own printer;
 - waiters ordering on their phones at the table;
@@ -734,6 +728,7 @@ wholesale customers on account with limits, terms, invoices and payments
 - a menu engineering report (what sells well and earns well) as one report.
 
 **Missing for a supplier or a business with inventory only:**
+
 - selling stock items directly (today all that is sold is a menu product);
 - a price list per customer (today only a percentage off the menu);
 - quotes and sales orders before the invoice;
@@ -745,6 +740,7 @@ wholesale customers on account with limits, terms, invoices and payments
 - tax on invoices (plan 6).
 
 **How they fit the plans:** two choices for each business, by the same switches:
+
 1. The type of business, chosen at setup, deciding what is shown by default:
    Café (as today); Bakery (café, production, wholesale on account);
    Restaurant (café, kitchen screens, waiter phones, courses, reservations);
@@ -752,9 +748,10 @@ wholesale customers on account with limits, terms, invoices and payments
    no till, tables or menu screens).
 2. The size of plan (Starter, Complete, Business: the selling plan), deciding
    how much of that type, and how many branches or warehouses.
-The books, the security and the updates are the same for all.
+   The books, the security and the updates are the same for all.
 
 **The order to build it:**
+
 1. The foundation: plans, switches and the type of business.
 2. The base every business needs: plans 3, 5, 6, 7, 8 and 9.
 3. The restaurant parts.
@@ -777,7 +774,7 @@ scans: **added** (with plan 11, item 4, below).
    - a date: a quiet day at the start of a month, so the first month's books are
      clean;
    - the test records cleared, keeping the set-up (`supabase/remediation/
-     start-fresh.sql`);
+start-fresh.sql`);
    - opening balances on day one: the till's and the safe's cash, the bank, a
      full opening count of every item (or the first sales are costed at
      nothing), what is owed to suppliers, the equipment;
@@ -814,10 +811,10 @@ scans: **added** (with plan 11, item 4, below).
      the bar.
    - **B (optional): straight to the till**, as an order waiting for staff to
      accept.
-   A scan reads whole or not at all, never half or wrong. Prices always come
-   from the system, never from the QR (a forged code changes no price); what
-   changed since the customer chose (sold out, a new price) is shown to the
-   waiter before confirming. Customers without a smartphone order as before.
+     A scan reads whole or not at all, never half or wrong. Prices always come
+     from the system, never from the QR (a forged code changes no price); what
+     changed since the customer chose (sold out, a new price) is shown to the
+     waiter before confirming. Customers without a smartphone order as before.
 5. **A tested hardware kit:** a short list of devices tried with the system
    (receipt printer, cash drawer, barcode scanner, label printer for batches and
    use-by, tablet, kitchen printer), sold as a kit with setup at a margin; a
@@ -1051,6 +1048,96 @@ owner. Made-up screens are never shown as the system.
 **What it costs, as far as known:** the domain (about $10 a year), one month
 of Higgsfield when wanted ($39), and the designer's fee. The rest is Claude's
 work and the owner's time.
+
+## 15. Talabat orders straight into the till, through UrbanPiper (29 November 2026)
+
+**Kept for later, at the owner's word (29 November): not started until the owner
+says so.**
+
+**Today:**
+
+- Talabat is a delivery platform in the system: its own prices, packaging,
+  button on the till, order numbers and statements.
+- An order still arrives on Talabat's tablet. The cashier types it into the
+  till with its Talabat number, and the payout is matched to the sale by that
+  number (Delivery platforms).
+- So the books are right, but each order is typed twice, and a slip is possible.
+
+**UrbanPiper** sits between delivery apps (Talabat among them) and a till: it
+passes each order into the till, the order's status back to Talabat, and keeps
+Talabat's menu, prices and what is sold out the same as the till's. Foodics
+and Odoo reach Talabat this way.
+
+**In the order to do them:**
+
+1. **The owner asks UrbanPiper (before anything is paid or built).**
+   - Whether they serve Talabat in Iraq, in Sulaymaniyah. A third party says
+     their connector lists Talabat Iraq; this is not confirmed by UrbanPiper.
+   - Their price for one café, and for more branches later.
+   - Whether they take a new till system (ours) for certification, and how
+     long it takes. Their contact for tills: pos.support@urbanpiper.com.
+   - That the café's Talabat account can be linked to UrbanPiper.
+2. **Access for the build.** UrbanPiper's test (staging) keys, and their
+   developer pages (api-docs.urbanpiper.com) reachable from Claude's working
+   environment (the network setting; it could not be read on 29 November).
+3. **Built (Claude), each part tested before the next:**
+   1. **The places and the menu sent to UrbanPiper:**
+      - each branch as an UrbanPiper store;
+      - categories, products, sizes, add-ons with their groups;
+      - Talabat's own prices, already kept apart in the system.
+      - Sent again when the menu or a price changes, and on demand.
+   2. **Orders received:**
+      - A web address for UrbanPiper's order message, checked to be
+        UrbanPiper's (its signature or key), never trusted otherwise.
+      - Each order becomes a Talabat sale: its Talabat number, its lines and
+        add-ons, Talabat's packaging, paid through the platform, as typed today.
+      - Kept once only: the same order sent twice is the same sale (the keyed
+        writes already do this).
+      - An order for something not on the menu is held for the cashier, not
+        guessed.
+   3. **The order's status sent back:** accepted (or refused, with the
+      reason), ready, out; a cancellation from Talabat voids the sale with
+      its reason. The till shows a new Talabat order the way it shows orders
+      from phones (`0119`): accept or decline, with a sound.
+   4. **Sold out:** an item or a size marked off in the system goes off on
+      Talabat, and on again; the store paused when the café is closed.
+   5. **When it fails:**
+      - UrbanPiper sends an order again when the till did not answer.
+      - The till asks for missed orders (their "retry" request).
+      - A manager is warned of an order not handled in a few minutes.
+      - The Talabat tablet stays at hand as the fallback.
+4. **Certification (UrbanPiper's).** Their test orders, menu and status checks
+   on staging, then the switch to the live keys.
+5. **Tutorials.** "A Talabat order on the till" added to the list
+   (docs/TUTORIALS.md), in the three languages; and the settings card, the
+   owner's: the keys, the stores, on or off.
+
+**The payout:** unchanged. Talabat's statement is still matched on Delivery
+platforms; with the orders arriving by themselves, every one has its number,
+so the matching only gets better. Talabat's commission is the same either way.
+
+**What it costs, as far as known:**
+
+- UrbanPiper's subscription: not known; asked in step 1.
+- Claude's work: a few days for step 3, then UrbanPiper's certification time.
+
+**Good:**
+
+- No order typed twice, so no slip.
+- Accepted faster.
+- Talabat's menu, prices and what is sold out always the same as the till's.
+
+**Against:**
+
+- A monthly cost.
+- One more company to depend on.
+- UrbanPiper's time to approve.
+
+**Other ways, if UrbanPiper says no or costs too much:**
+
+- Deliverect, which sits between apps and tills the same way.
+- Talabat's own connection for tills: Talabat approves till makers, which is
+  harder for a single café's system.
 
 **Beyond the plans:** `docs/LIMITATIONS.md` lists many small "what it does
 not do" points for each part (most minor; the large ones are in plans 6, 7 and
