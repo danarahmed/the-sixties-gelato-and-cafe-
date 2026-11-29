@@ -258,6 +258,158 @@ const phrases: PhraseBook = {
     ar: "كل تقرير يفتح بأحدث الأرقام. اختر تواريخ أخرى في الأعلى.",
     ckb: "هەر یەکێک بە نوێترین ژمارەکان دەکرێتەوە. لە سەرەوە ڕێکەوتی تر هەڵبژێرە.",
   },
+  // Send to the kitchen.
+  "Save the bill: what is new goes to the kitchen's screen by itself.": {
+    ar: "احفظ الفاتورة: ما هو جديد يذهب إلى شاشة المطبخ تلقائيًا.",
+    ckb: "پسوولەکە پاشەکەوت بکە: ئەوەی نوێیە خۆی دەچێتە سەر شاشەی چێشتخانە.",
+  },
+  "On the kitchen's screen, it waits to be made.": {
+    ar: "على شاشة المطبخ، ينتظر أن يُحضَّر.",
+    ckb: "لەسەر شاشەی چێشتخانە، چاوەڕێ دەکات دروست بکرێت.",
+  },
+
+  // A reservation.
+  "A party, and no table free: type the name, and how many they are.": {
+    ar: "مجموعة ولا طاولة فارغة: اكتب الاسم، وعددهم.",
+    ckb: "گرووپێک و هیچ مێزێک بەتاڵ نییە: ناوەکە بنووسە، و چەند کەسن.",
+  },
+  "Add them to the waiting list, or book them for a time later.": {
+    ar: "أضفهم إلى قائمة الانتظار، أو احجز لهم وقتًا لاحقًا.",
+    ckb: "بیانخە لیستی چاوەڕێ، یان بۆ کاتێکی دواتر حجزیان بۆ بکە.",
+  },
+  "When a table is free, seat them.": {
+    ar: "عندما تفرغ طاولة، أجلسهم.",
+    ckb: "کاتێک مێزێک بەتاڵ بوو، دایانبنێ.",
+  },
+
+  // A quote.
+  "Choose the customer on account, and what they want.": {
+    ar: "اختر زبون الحساب، وما يريده.",
+    ckb: "کڕیاری قەرز هەڵبژێرە، و ئەوەی دەیەوێت.",
+  },
+  "Save the quote, then mark it accepted when they agree.": {
+    ar: "احفظ عرض السعر، ثم علّمه مقبولًا عندما يوافقون.",
+    ckb: "نرخپێدانەکە پاشەکەوت بکە، پاشان کاتێک ڕازی بوون وەک قبوڵکراو نیشانەی بکە.",
+  },
+  "Invoice it: they owe it at the prices quoted.": {
+    ar: "حوّله إلى فاتورة: يدينون به بالأسعار المعروضة.",
+    ckb: "بیکە بە پسوولە: بە ئەو نرخانەی پێیان درا قەرزدارن.",
+  },
+
+  // A delivery note.
+  "Choose the invoice, and who drives it.": {
+    ar: "اختر الفاتورة، ومن يوصلها.",
+    ckb: "پسوولەکە هەڵبژێرە، و کێ دەیگەیەنێت.",
+  },
+  "Make the delivery note, and mark it out with the driver.": {
+    ar: "أنشئ إذن التسليم، وعلّمه خارجًا مع السائق.",
+    ckb: "پسوولەی گەیاندن دروست بکە، و وەک لەگەڵ شۆفێر دەرچوو نیشانەی بکە.",
+  },
+  "When it arrives, type who signed for it: it is delivered.": {
+    ar: "عند وصوله، اكتب من وقّع على استلامه: تم التسليم.",
+    ckb: "کاتێک گەیشت، بنووسە کێ واژووی وەرگرتنی کرد: گەیەندرا.",
+  },
+  // The till, more (plan 13).
+  "Add what they are buying, and open the pay screen.": {
+    ar: "أضف ما يشترونه، وافتح شاشة الدفع.",
+    ckb: "ئەوەی دەیکڕن زیاد بکە، و شاشەی پارەدان بکەرەوە.",
+  },
+  "Press Split: take part in cash, and the rest by card.": {
+    ar: "اضغط تقسيم: خذ جزءًا نقدًا، والباقي بالبطاقة.",
+    ckb: "دابەشکردن دابگرە: بەشێک بە نەختینە وەربگرە، و ئەوەی تر بە کارت.",
+  },
+  "The payments add up to the total: confirm.": {
+    ar: "مجموع الدفعات يساوي الإجمالي: أكّد.",
+    ckb: "کۆی پارەدانەکان یەکسانە بە کۆی گشتی: پشتڕاستی بکەرەوە.",
+  },
+  "Press Dollars, and type today's rate and the dollars handed over.": {
+    ar: "اضغط دولار، واكتب سعر اليوم والدولارات المسلَّمة.",
+    ckb: "دۆلار دابگرە، و نرخی ئەمڕۆ و ئەو دۆلارانەی دران بنووسە.",
+  },
+  "A rate far from the manager's needs a manager's approval.": {
+    ar: "السعر البعيد عن سعر المدير يحتاج موافقة المدير.",
+    ckb: "نرخێک کە دوور بێت لە نرخی بەڕێوەبەر، ڕەزامەندیی بەڕێوەبەری پێویستە.",
+  },
+  "Confirm, and give the change in dinars.": {
+    ar: "أكّد، وأعطِ الباقي بالدينار.",
+    ckb: "پشتڕاستی بکەرەوە، و باقییەکە بە دینار بدەرەوە.",
+  },
+  "Press Customer, and find them by name or phone.": {
+    ar: "اضغط زبون، وابحث عنه بالاسم أو الهاتف.",
+    ckb: "کڕیار دابگرە، و بە ناو یان ژمارەی مۆبایل بیدۆزەرەوە.",
+  },
+  "Sell as usual: the points are added to them.": {
+    ar: "بِع كالمعتاد: تُضاف النقاط إليه.",
+    ckb: "وەک هەمیشە بفرۆشە: خاڵەکان بۆی زیاد دەکرێن.",
+  },
+  "On the pay screen, type the tip the customer leaves.": {
+    ar: "في شاشة الدفع، اكتب الإكرامية التي يتركها الزبون.",
+    ckb: "لە شاشەی پارەدان، ئەو بەخشیشە بنووسە کە کڕیار جێی دەهێڵێت.",
+  },
+  "Confirm. The tips are shared out with the pay.": {
+    ar: "أكّد. تُوزَّع الإكراميات مع الرواتب.",
+    ckb: "پشتڕاستی بکەرەوە. بەخشیشەکان لەگەڵ مووچە دابەش دەکرێن.",
+  },
+  "Tap the deal, and choose what goes in each place.": {
+    ar: "اختر العرض، وحدّد ما يوضع في كل خانة.",
+    ckb: "ئۆفەرەکە هەڵبژێرە، و دیاری بکە چی دەچێتە هەر شوێنێکی.",
+  },
+  "It is one line at the deal's price: take payment.": {
+    ar: "إنه سطر واحد بسعر العرض: خذ الدفع.",
+    ckb: "یەک دێڕە بە نرخی ئۆفەرەکە: پارە وەربگرە.",
+  },
+  "New orders come in at the top, station by station.": {
+    ar: "الطلبات الجديدة تظهر في الأعلى، محطةً محطة.",
+    ckb: "داواکارییە نوێیەکان لە سەرەوە دێن، بەش بە بەش.",
+  },
+  "Made: mark it ready. Gone out: mark it done.": {
+    ar: "تمّ تحضيره: علّمه جاهزًا. خرج: علّمه منتهيًا.",
+    ckb: "دروست کرا: وەک ئامادە نیشانەی بکە. دەرچوو: وەک تەواو نیشانەی بکە.",
+  },
+  "Give each line its course and seat.": {
+    ar: "حدّد لكل سطر طبقه ومقعده.",
+    ckb: "بۆ هەر دێڕێک قۆناغ و کورسییەکەی دیاری بکە.",
+  },
+  "Send course 1: only the starters go to the kitchen.": {
+    ar: "أرسل الطبق 1: المقبلات فقط تذهب إلى المطبخ.",
+    ckb: "قۆناغی 1 بنێرە: تەنها پێشخواردنەکان دەچنە چێشتخانە.",
+  },
+  "When they are ready, send course 2.": {
+    ar: "عندما يكونون مستعدين، أرسل الطبق 2.",
+    ckb: "کاتێک ئامادە بوون، قۆناغی 2 بنێرە.",
+  },
+  "Open the table's bill, and press Join another bill.": {
+    ar: "افتح فاتورة الطاولة، واضغط ادمج فاتورة أخرى.",
+    ckb: "پسوولەی مێزەکە بکەرەوە، و یەکخستنی پسوولەیەکی تر دابگرە.",
+  },
+  "Choose the other bill: it all becomes one bill.": {
+    ar: "اختر الفاتورة الأخرى: تصبح كلها فاتورة واحدة.",
+    ckb: "پسوولەکەی تر هەڵبژێرە: هەمووی دەبێتە یەک پسوولە.",
+  },
+  "A bill already printed is not joined: the customer has its total.": {
+    ar: "الفاتورة المطبوعة لا تُدمج: لدى الزبون مجموعها.",
+    ckb: "پسوولەیەک کە چاپ کراوە یەک ناخرێت: کۆی گشتییەکەی لای کڕیارە.",
+  },
+  "Press Pre-orders, and add a new one.": {
+    ar: "اضغط الطلبات المسبقة، وأضف واحدًا جديدًا.",
+    ckb: "داواکارییە پێشوەختەکان دابگرە، و یەکێکی نوێ زیاد بکە.",
+  },
+  "The customer's name, what they want, and when they collect it.": {
+    ar: "اسم الزبون، وما يريده، ومتى يستلمه.",
+    ckb: "ناوی کڕیار، ئەوەی دەیەوێت، و کەی وەریدەگرێت.",
+  },
+  "Take the deposit: the rest is paid when they collect it.": {
+    ar: "خذ العربون: يُدفع الباقي عند الاستلام.",
+    ckb: "پێشەکییەکە وەربگرە: ئەوەی ماوە لە کاتی وەرگرتندا دەدرێت.",
+  },
+  "From the till's menu, open the customer's screen.": {
+    ar: "من قائمة الصندوق، افتح شاشة الزبون.",
+    ckb: "لە لیستی تیل، شاشەی کڕیار بکەرەوە.",
+  },
+  "On the second display, the customer sees what they are buying, and the total.": {
+    ar: "على الشاشة الثانية، يرى الزبون ما يشتريه، والإجمالي.",
+    ckb: "لەسەر شاشەی دووەم، کڕیار دەبینێت چی دەکڕێت، و کۆی گشتی.",
+  },
 };
 
 export default phrases;

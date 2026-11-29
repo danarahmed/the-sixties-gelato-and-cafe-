@@ -141,6 +141,57 @@ export const PRACTICE_TASKS: Record<string, PracticeTaskInfo> = {
     how: "On Wholesale, make a delivery note for an invoice, with the driver, and mark it out.",
     href: "/wholesale",
   },
+  // More of the till (plan 13, docs/TUTORIALS.md): each where the café uses it.
+  split_pay: {
+    title: "Split a payment: part cash, part card",
+    how: "On the pay screen, press Split, take part in cash and the rest by card.",
+    href: "/pos",
+  },
+  dollars: {
+    title: "Take payment in dollars",
+    how: "On the pay screen, press Dollars, type today's rate and the dollars handed over; the change is in dinars.",
+    href: "/pos",
+  },
+  loyalty: {
+    title: "Give a customer their points",
+    how: "On the till, press Customer, find or add them, then sell: they earn points, and take a reward when they have enough.",
+    href: "/pos",
+  },
+  service_tip: {
+    title: "Add a tip to a sale",
+    how: "On the pay screen, type the tip the customer leaves, then take payment.",
+    href: "/pos",
+  },
+  deal_sale: {
+    title: "Sell a meal deal",
+    how: "On the till, tap the deal, choose what goes in it, and take payment.",
+    href: "/pos",
+  },
+  kitchen_screen: {
+    title: "Mark an order ready, then done",
+    how: "On Kitchen, mark a ticket ready when it is made, and done when it has gone out.",
+    href: "/kitchen",
+  },
+  courses: {
+    title: "Send a table's mains after the starters",
+    how: "On a table's bill, give each line its course and seat; send course 1 now, and course 2 when they are ready for it.",
+    href: "/pos",
+  },
+  join_bills: {
+    title: "Join two bills",
+    how: "On a table's bill, press Join another bill and choose the other one: it all becomes one bill.",
+    href: "/pos",
+  },
+  preorder: {
+    title: "Take a pre-order with a deposit",
+    how: "On the till, press Pre-orders: the customer's name, what they want, when they collect it and the deposit.",
+    href: "/pos",
+  },
+  customer_screen: {
+    title: "Show the customer their own screen",
+    how: "From the till's menu, open the customer's screen on the second display: they see what they are buying.",
+    href: "/pos",
+  },
 };
 
 export interface PracticeTask {

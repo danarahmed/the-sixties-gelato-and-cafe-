@@ -234,6 +234,77 @@ const phrases: PhraseBook = {
     ar: "في الجملة، اعمل إشعار تسليم لفاتورة مع السائق، وعلّمه كمُرسَل.",
     ckb: "لە کۆفرۆشی، پسوولەی گەیاندن بۆ فاکتورێک دروست بکە، لەگەڵ شۆفێرەکە، و بە نێردراو نیشانی بدە.",
   },
+  // More of the till (plan 13).
+  "Split a payment: part cash, part card": {
+    ar: "قسّم الدفع: جزء نقدًا وجزء بالبطاقة",
+    ckb: "پارەدان دابەش بکە: بەشێک نەختینە، بەشێک کارت",
+  },
+  "On the pay screen, press Split, take part in cash and the rest by card.": {
+    ar: "في شاشة الدفع، اضغط تقسيم، وخذ جزءًا نقدًا والباقي بالبطاقة.",
+    ckb: "لە شاشەی پارەدان، دابەشکردن دابگرە، بەشێک بە نەختینە و ئەوەی تر بە کارت وەربگرە.",
+  },
+  "Take payment in dollars": { ar: "خذ الدفع بالدولار", ckb: "پارە بە دۆلار وەربگرە" },
+  "On the pay screen, press Dollars, type today's rate and the dollars handed over; the change is in dinars.":
+    {
+      ar: "في شاشة الدفع، اضغط دولار، واكتب سعر اليوم والدولارات المسلَّمة؛ الباقي بالدينار.",
+      ckb: "لە شاشەی پارەدان، دۆلار دابگرە، نرخی ئەمڕۆ و ئەو دۆلارانەی دران بنووسە؛ باقییەکە بە دینارە.",
+    },
+  "Give a customer their points": { ar: "امنح الزبون نقاطه", ckb: "خاڵەکانی کڕیار بدە" },
+  "On the till, press Customer, find or add them, then sell: they earn points, and take a reward when they have enough.":
+    {
+      ar: "على الصندوق، اضغط زبون، ابحث عنه أو أضفه، ثم بِع: يكسب نقاطًا، ويأخذ مكافأة عندما تكفي.",
+      ckb: "لەسەر تیل، کڕیار دابگرە، بیدۆزەرەوە یان زیادی بکە، پاشان بفرۆشە: خاڵ کۆ دەکاتەوە، و کاتێک بەس بوو خەڵاتێک وەردەگرێت.",
+    },
+  "Add a tip to a sale": { ar: "أضف إكرامية إلى البيع", ckb: "بەخشیش بخە سەر فرۆشتن" },
+  "On the pay screen, type the tip the customer leaves, then take payment.": {
+    ar: "في شاشة الدفع، اكتب الإكرامية التي يتركها الزبون، ثم خذ الدفع.",
+    ckb: "لە شاشەی پارەدان، ئەو بەخشیشە بنووسە کە کڕیار جێی دەهێڵێت، پاشان پارە وەربگرە.",
+  },
+  "Sell a meal deal": { ar: "بِع وجبة عرض", ckb: "ئۆفەرێک بفرۆشە" },
+  "On the till, tap the deal, choose what goes in it, and take payment.": {
+    ar: "على الصندوق، اختر العرض، واختر ما فيه، وخذ الدفع.",
+    ckb: "لەسەر تیل، ئۆفەرەکە هەڵبژێرە، ئەوەی تێیدایە دیاری بکە، و پارە وەربگرە.",
+  },
+  "Mark an order ready, then done": {
+    ar: "علّم الطلب جاهزًا، ثم منتهيًا",
+    ckb: "داواکارییەک وەک ئامادە، پاشان وەک تەواو نیشانە بکە",
+  },
+  "On Kitchen, mark a ticket ready when it is made, and done when it has gone out.": {
+    ar: "في المطبخ، علّم البطاقة جاهزة عند تحضيرها، ومنتهية عندما تخرج.",
+    ckb: "لە چێشتخانە، کاتێک دروست کرا پسوولەکە وەک ئامادە نیشانە بکە، و کاتێک دەرچوو وەک تەواو.",
+  },
+  "Send a table's mains after the starters": {
+    ar: "أرسل الأطباق الرئيسية للطاولة بعد المقبلات",
+    ckb: "خواردنی سەرەکیی مێزێک دوای پێشخواردن بنێرە",
+  },
+  "On a table's bill, give each line its course and seat; send course 1 now, and course 2 when they are ready for it.":
+    {
+      ar: "في فاتورة الطاولة، حدّد لكل سطر طبقه ومقعده؛ أرسل الطبق 1 الآن، والطبق 2 عندما يكونون مستعدين له.",
+      ckb: "لە پسوولەی مێزێکدا، بۆ هەر دێڕێک قۆناغ و کورسییەکەی دیاری بکە؛ قۆناغی 1 ئێستا بنێرە، و قۆناغی 2 کاتێک ئامادەن.",
+    },
+  "Join two bills": { ar: "ادمج فاتورتين", ckb: "دوو پسوولە یەک بخە" },
+  "On a table's bill, press Join another bill and choose the other one: it all becomes one bill.": {
+    ar: "في فاتورة الطاولة، اضغط ادمج فاتورة أخرى واختر الأخرى: تصبح كلها فاتورة واحدة.",
+    ckb: "لە پسوولەی مێزێکدا، یەکخستنی پسوولەیەکی تر دابگرە و ئەوی تر هەڵبژێرە: هەمووی دەبێتە یەک پسوولە.",
+  },
+  "Take a pre-order with a deposit": {
+    ar: "خذ طلبًا مسبقًا مع عربون",
+    ckb: "داواکارییەکی پێشوەختە لەگەڵ پێشەکی وەربگرە",
+  },
+  "On the till, press Pre-orders: the customer's name, what they want, when they collect it and the deposit.":
+    {
+      ar: "على الصندوق، اضغط الطلبات المسبقة: اسم الزبون، وما يريده، ومتى يستلمه، والعربون.",
+      ckb: "لەسەر تیل، داواکارییە پێشوەختەکان دابگرە: ناوی کڕیار، ئەوەی دەیەوێت، کەی وەریدەگرێت، و پێشەکییەکە.",
+    },
+  "Show the customer their own screen": {
+    ar: "اعرض للزبون شاشته الخاصة",
+    ckb: "شاشەی تایبەتی کڕیار پیشانی بدە",
+  },
+  "From the till's menu, open the customer's screen on the second display: they see what they are buying.":
+    {
+      ar: "من قائمة الصندوق، افتح شاشة الزبون على الشاشة الثانية: يرى ما يشتريه.",
+      ckb: "لە لیستی تیل، شاشەی کڕیار لەسەر شاشەی دووەم بکەرەوە: دەبینێت چی دەکڕێت.",
+    },
 };
 
 export default phrases;

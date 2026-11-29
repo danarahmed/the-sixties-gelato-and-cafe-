@@ -2054,6 +2054,23 @@ enough to apply in one call). No table changes, and nothing recorded changes.
   hour of it: an hourly rate as it is, a day's over its hours, a month's over
   30 days of them).
 
+### The practice café for the tutorials (`0125`)
+
+- `practice_seed` (the earlier one kept as `practice_seed_0124`) adds to a new
+  practice café a customer on account (`Hotel Lana (practice)`), a USD
+  `fx_rate` of 1,500, and a deal (`Coffee and croissant`: an espresso and a
+  croissant, 3,500 on both ways of selling).
+- `practice_screen_seen (app_user_id, path, seen_at)`: a screen opened while
+  practising, written by `practice_seen(path)` (the app shell calls it on
+  each screen while practising); RLS on, no policy: only the function writes.
+- `practice_task_list` gains `split_pay`, `dollars`, `loyalty`,
+  `service_tip`, `deal_sale`, `kitchen_screen`, `courses`, `join_bills`,
+  `preorder`, `customer_screen`; `practice_task_met` (the earlier one kept as
+  `practice_task_met_0124`) ticks each from what the practice café holds
+  (two tenders on a sale, a tender in USD, a loyalty entry, a tip, a deal's
+  line, a ticket done, a line with a course, a bill moved, a pre-order, the
+  customer's screen seen).
+
 ### Products and prices in every plan (`0124`)
 
 - `permission_part('recipe.edit')` is `menu`, a part of no plan of its own:

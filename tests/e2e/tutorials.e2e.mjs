@@ -39,32 +39,54 @@ const { words: WORDS, cues: CUES } = JSON.parse(
 );
 /** The language being recorded. */
 let LANG = "en";
-/** A screen's words in the language being recorded. */
-function L(english) {
-  if (LANG === "en") return english;
+/** Every way the screen says an English text, in the language being recorded. */
+function said(english) {
+  if (LANG === "en") return [english];
   const w = WORDS[LANG]?.[english];
-  if (w === undefined) throw new Error(`no ${LANG} words for "${english}"`);
+  if (!w?.length) throw new Error(`no ${LANG} words for "${english}"`);
   return w;
 }
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-/** A screen's words with {placeholders}, as a pattern, in the language being recorded. */
+/** A screen's words, the first way they are said (to type, or to begin a label with). */
+const Ls = (english) => said(english)[0];
+/** A screen's words, any way they are said: a string when there is one. */
+const L = (english) => {
+  const all = said(english);
+  return all.length === 1 ? all[0] : new RegExp(`(?:${all.map(escape).join("|")})`);
+};
+/** A screen's words, exactly, any way they are said. */
+const Lx = (english) => new RegExp(`^\\s*(?:${said(english).map(escape).join("|")})\\s*$`);
+/** A screen's words with {placeholders}, as a pattern, any way they are said. */
 const Lre = (english, flags = "") =>
   new RegExp(
-    L(english)
-      .split(/\{[a-zA-Z]+\}/)
-      .map(escape)
-      .join(".+?"),
+    said(english)
+      .map((w) =>
+        w
+          .split(/\{[a-zA-Z]+\}/)
+          .map(escape)
+          .join(".+?"),
+      )
+      .map((x) => `(?:${x})`)
+      .join("|"),
     flags,
   );
-/** Something typed, as someone working in that language would type it. */
-const T = (by) => by[LANG] ?? by.en;
 /** The longest a caption is in any language: how long it stays at the least. */
 const cueSeconds = (english) =>
   Math.max(
     2.4,
-    0.065 * Math.max(english.length, ...Object.values(WORDS).map((w) => (w[english] ?? "").length)),
+    0.065 *
+      Math.max(
+        english.length,
+        ...Object.values(WORDS).map((w) => Math.max(0, ...(w[english] ?? []).map((x) => x.length))),
+      ),
   );
-
+/** A name kept in three languages (a place, an item), as the screen shows it. */
+const named = (table, english) =>
+  LANG === "en"
+    ? english
+    : last(`select coalesce(name_${LANG}, name) from ${table} where name = '${english}' limit 1`);
+/** Something typed, as someone working in that language would type it. */
+const T = (by) => by[LANG] ?? by.en;
 // -------------------------------------------------------------- the practice café
 /** The practice café of a fixture person, and its places. */
 function cafe(who) {
@@ -211,7 +233,7 @@ async function practice(who) {
 function noTours() {
   const get = Storage.prototype.getItem;
   Storage.prototype.getItem = function (k) {
-    return typeof k === "string" && k.startsWith("sixties:tour-seen") ? "no" : get.call(this, k);
+    return typeof k === "string" && k.startsWith("sixties.tour.") ? "no" : get.call(this, k);
   };
 }
 
@@ -228,8 +250,17 @@ const timings = (() => {
  * video), recorded from the screen it begins on, its captions said on the
  * way, cut to begin there, shrunk, and its task checked ticked.
  */
-async function record(task, who, path, steps, prep = async () => {}) {
+async function record(task, who, path, steps, prep = async () => {}, around = {}) {
   if (only.length && !only.includes(task)) return;
+  around.before?.();
+  try {
+    await recordEach(task, who, path, steps, prep);
+  } finally {
+    around.after?.();
+  }
+}
+
+async function recordEach(task, who, path, steps, prep) {
   const want = CUES[task];
   if (!want) {
     check(false, `${task}: no captions in src/lib/help/tutorials.ts`);
@@ -316,11 +347,11 @@ async function record(task, who, path, steps, prep = async () => {}) {
 }
 
 /** The till's parts, found the same way in every language. */
-const tab = (page, english) => page.getByRole("tab", { name: L(english), exact: true });
+const tab = (page, english) => page.getByRole("tab", { name: Lx(english) });
 const tile = (page, name) => page.locator(`.product-tile[data-name="${name}"]`);
 const size = (page, name) => page.locator(`.variant-btn[data-size="${name}"]`);
 const button = (scope, english, exact = false) =>
-  scope.getByRole("button", { name: exact ? L(english) : Lre(english), exact });
+  scope.getByRole("button", { name: exact ? Lx(english) : Lre(english) });
 const pay = (page, how) => page.getByRole("button", { name: Lre(how) }).first();
 const recorded = (page) => page.getByText(L("Sale recorded")).first().waitFor({ timeout: 15000 });
 /** A size chosen, then added if the sheet asks for it. */
@@ -370,7 +401,7 @@ await record("sell_card", "cashier", "/pos", async (page) => {
   await tap(page, tile(page, "Latte"));
   await addSize(page, "Large");
   await page.say("Tapped the wrong size? Take the line off with −.");
-  await tap(page, page.locator(`button[aria-label^="${L("One less")} "]`).first());
+  await tap(page, page.locator(`button[aria-label^="${Ls("One less")} "]`).first());
   await page.say("Choose Small, twice: two small lattes.");
   for (let i = 0; i < 2; i++) {
     await tap(page, tile(page, "Latte"));
@@ -408,7 +439,12 @@ await record("discount", "cashier", "/pos", async (page) => {
   await tap(page, tile(page, "Espresso"));
   await tap(page, tile(page, "Croissant"));
   await tap(page, tile(page, "Water"));
-  await tap(page, page.getByRole("button", { name: `＋ ${L("Discount")}` }));
+  await tap(
+    page,
+    page.getByRole("button", {
+      name: new RegExp(`^＋\\s*(?:${said("Discount").map(escape).join("|")})`),
+    }),
+  );
   await type(page, page.getByLabel(L("Discount as a percentage")), "20");
   await choose(page, page.getByLabel(L("Why?")), "regular");
   const ask = page.getByTestId("discount-needs-approval");
@@ -525,7 +561,7 @@ await record("count", "counter", "/count", async (page) => {
   await page.say("Every item counted: submit it. A manager reviews it.");
   await tap(page, button(page, "Submit count", true));
   await page
-    .locator("tbody tr", { hasText: "Practice branch" })
+    .locator("tbody tr", { hasText: named("location", "Practice branch") })
     .filter({ hasText: L("Waiting for review") })
     .waitFor({ timeout: 15000 });
 });
@@ -608,7 +644,7 @@ await record("approve_count", "manager", "/count", async (page) => {
     .waitFor({ timeout: 15000 });
   await wait(page, 800);
   await page.say("Check what is short or over.");
-  const short = page.locator("tr", { hasText: L("Coffee beans") }).first();
+  const short = page.locator("tr", { hasText: named("item", "Coffee beans") }).first();
   await short.scrollIntoViewIfNeeded().catch(() => {});
   await short.hover().catch(() => {});
   await wait(page, 1500);
@@ -801,13 +837,402 @@ await record("price", "owner", "/products", async (page) => {
   for (const channel of ["dine_in", "takeaway"]) {
     await choose(
       page,
-      panel.locator("label", { hasText: new RegExp(`^${escape(L("Channel"))}`) }).locator("select"),
+      panel.locator("label", { hasText: Lre("Channel") }).locator("select"),
       channel,
     );
     await type(page, panel.locator("label", { hasText: L("New price") }).locator("input"), "2500");
     await tap(page, button(panel, "Set price", true), 1200);
   }
   await page.say("The new price is on the till at once.");
+});
+
+// -------------------------------------------------------------- a restaurant, a supplier
+/** As the owner of the real café: a part on or off, or its type (around a recording). */
+const asOwner = (q) => last(`select test.act_as('owner@example.com'); ${q}`);
+const restaurant = {
+  before: () =>
+    asOwner(`select set_business_part('kitchen', true, 'The tutorials are recorded');
+             select set_business_part('reservations', true, 'The tutorials are recorded')`),
+  after: () =>
+    asOwner(`select set_business_part('kitchen', false, 'The tutorials are recorded');
+             select set_business_part('reservations', false, 'The tutorials are recorded')`),
+};
+const supplier = {
+  before: () => asOwner(`select set_business_type('bakery', 'The tutorials are recorded')`),
+  after: () => asOwner(`select set_business_type('cafe', 'The tutorials are recorded')`),
+};
+
+await record(
+  "kitchen_send",
+  "cashier",
+  "/pos",
+  async (page) => {
+    await page.say("Tap the table, and add what they ordered.");
+    const table = page.locator(".table-tile", { hasText: "Table 2" });
+    await tap(page, table);
+    await tap(page, tile(page, "Croissant"));
+    await tap(page, tile(page, "Espresso"));
+    await page.say("Save the bill: what is new goes to the kitchen's screen by itself.");
+    await tap(page, button(page, "Save"));
+    await page.getByText(Lre("{table} — saved")).first().waitFor({ timeout: 15000 });
+    await wait(page, 1200);
+    await page.goto(`${BASE}/kitchen`);
+    await page.waitForLoadState("networkidle");
+    const ticket = page.locator('[data-testid="kitchen-ticket"]').first();
+    await ticket.waitFor({ timeout: 15000 });
+    await ticket.hover();
+    await page.say("On the kitchen's screen, it waits to be made.");
+  },
+  undefined,
+  restaurant,
+);
+
+await record(
+  "reservation",
+  "cashier",
+  "/reservations",
+  async (page) => {
+    await page.say("A party, and no table free: type the name, and how many they are.");
+    await type(page, page.getByTestId("booking-name"), T({ en: "Lana", ar: "لانا", ckb: "لانە" }));
+    await type(page, page.getByTestId("booking-party"), "3");
+    await page.say("Add them to the waiting list, or book them for a time later.");
+    await tap(page, page.getByTestId("booking-wait"));
+    const row = page.locator('[data-testid="booking-row"]').first();
+    await row.waitFor({ timeout: 10000 });
+    await page.say("When a table is free, seat them.");
+    await tap(page, row.getByTestId("booking-seat"));
+    await wait(page, 1200);
+  },
+  undefined,
+  restaurant,
+);
+
+/** A choice of a list made by the words of an option. */
+async function pick(page, sel, text) {
+  const v = await sel.locator("option", { hasText: text }).first().getAttribute("value");
+  await choose(page, sel, v);
+}
+
+await record(
+  "quote",
+  "manager",
+  "/wholesale",
+  async (page) => {
+    await page.say("Choose the customer on account, and what they want.");
+    await pick(page, page.getByTestId("quote-customer").first(), "Hotel Lana");
+    const { biz } = cafe("manager");
+    await choose(page, page.getByTestId("quote-size").first(), variant(biz, "Croissant", "Each"));
+    await type(page, page.getByTestId("quote-qty").first(), "20");
+    await page.say("Save the quote, then mark it accepted when they agree.");
+    await tap(page, page.getByTestId("quote-save"));
+    const row = page.locator('[data-testid="quote-row"]').first();
+    await row.waitFor({ timeout: 10000 });
+    await tap(page, row.getByTestId("quote-accept"));
+    await wait(page, 1000);
+    await page.say("Invoice it: they owe it at the prices quoted.");
+    await tap(page, page.locator('[data-testid="quote-row"]').first().getByTestId("quote-invoice"));
+    await wait(page, 1500);
+  },
+  undefined,
+  supplier,
+);
+
+/** An invoice for the hotel, from a quote (prep, not filmed). */
+function hotelInvoice() {
+  const { biz } = cafe("manager");
+  const cust = last(
+    `select id from customer where business_id = '${biz}' and full_name = 'Hotel Lana (practice)'`,
+  );
+  const lines = JSON.stringify([{ variant_id: variant(biz, "Croissant", "Each"), qty: 20 }]);
+  const q = practising("manager", `select save_quote(null, '${cust}', '${lines}') ->> 'quote_id'`);
+  practising(
+    "manager",
+    `select set_quote_status('${q}', 'accepted'); select quote_to_invoice('${q}')`,
+  );
+}
+
+await record(
+  "delivery_note",
+  "manager",
+  "/wholesale",
+  async (page) => {
+    await page.say("Choose the invoice, and who drives it.");
+    await pick(page, page.getByTestId("delivery-invoice").first(), "Hotel Lana");
+    await type(
+      page,
+      page.getByTestId("delivery-driver"),
+      T({ en: "Hama", ar: "حمه", ckb: "حەمە" }),
+    );
+    await page.say("Make the delivery note, and mark it out with the driver.");
+    await tap(page, page.getByTestId("delivery-make"));
+    const dn = page.locator('[data-testid="delivery-row"]').first();
+    await dn.waitFor({ timeout: 10000 });
+    await tap(page, dn.getByTestId("delivery-out"));
+    await wait(page, 1200);
+    await page.say("When it arrives, type who signed for it: it is delivered.");
+    const row = page.locator('[data-testid="delivery-row"]').first();
+    await type(
+      page,
+      row.getByTestId("delivery-signer"),
+      T({ en: "Reception", ar: "الاستقبال", ckb: "پێشوازی" }),
+    );
+    await tap(page, row.getByTestId("delivery-done"));
+    await wait(page, 1500);
+  },
+  async () => hotelInvoice(),
+  supplier,
+);
+
+// -------------------------------------------------------------- more of the till (0125)
+/** What the customer is buying, on the quick sale. */
+async function espressoAndCroissant(page) {
+  await tap(page, tab(page, "Menu"));
+  await tap(page, tile(page, "Espresso"));
+  await tap(page, tile(page, "Croissant"));
+}
+const payModal = (page) => page.locator(".pay-modal");
+
+await record(
+  "split_pay",
+  "cashier",
+  "/pos",
+  async (page) => {
+    await page.say("Add what they are buying, and open the pay screen.");
+    await espressoAndCroissant(page);
+    await tap(page, pay(page, "Card"));
+    await page.say("Press Split: take part in cash, and the rest by card.");
+    await tap(page, page.getByTestId("pay-split"));
+    const rows = page.getByTestId("split-row");
+    await choose(page, rows.nth(0).locator("select"), "cash");
+    await type(page, rows.nth(0).locator("input").first(), "1000");
+    if ((await rows.count()) < 2) await tap(page, page.getByTestId("split-add"));
+    await choose(page, rows.nth(1).locator("select"), "card");
+    await type(page, rows.nth(1).locator("input").first(), "3000");
+    await page.say("The payments add up to the total: confirm.");
+    await tap(page, page.locator(".pay-confirm"));
+    await recorded(page);
+  },
+  async () => openDrawer("cashier"),
+);
+
+await record(
+  "dollars",
+  "cashier",
+  "/pos",
+  async (page) => {
+    await page.say("Add what they are buying, and open the pay screen.");
+    await espressoAndCroissant(page);
+    await tap(page, pay(page, "Cash"));
+    await page.say("Press Dollars, and type today's rate and the dollars handed over.");
+    await tap(page, page.getByTestId("pay-usd"));
+    await type(page, page.locator("#usd-rate"), "1700");
+    await page.getByTestId("usd-rate-far").waitFor({ timeout: 10000 });
+    await page.getByTestId("usd-rate-far").hover();
+    await page.say("A rate far from the manager's needs a manager's approval.");
+    await wait(page, 1500);
+    await type(page, page.locator("#usd-rate"), "1500");
+    await type(page, page.locator("#usd-received"), "5");
+    await page.getByTestId("usd-change").waitFor({ timeout: 10000 });
+    await page.say("Confirm, and give the change in dinars.");
+    await tap(page, page.locator(".pay-confirm"));
+    await recorded(page);
+  },
+  async () => openDrawer("cashier"),
+);
+
+await record("loyalty", "cashier", "/pos", async (page) => {
+  await page.say("Press Customer, and find them by name or phone.");
+  await tap(page, button(page, "Customer", true));
+  const dialog = page.getByTestId("customer-dialog");
+  await type(page, dialog.getByTestId("customer-phone"), "07500000000");
+  await tap(page, dialog.getByTestId("customer-find"));
+  await dialog.getByTestId("customer-found").waitFor({ timeout: 10000 });
+  await tap(page, dialog.getByTestId("customer-choose"));
+  await page.say("Sell as usual: the points are added to them.");
+  await espressoAndCroissant(page);
+  await tap(page, pay(page, "Card"));
+  await tap(page, page.locator(".pay-confirm"));
+  await recorded(page);
+});
+
+await record("service_tip", "cashier", "/pos", async (page) => {
+  await espressoAndCroissant(page);
+  await tap(page, pay(page, "Card"));
+  await page.say("On the pay screen, type the tip the customer leaves.");
+  await type(page, page.getByTestId("pay-tip"), "1000");
+  await page.say("Confirm. The tips are shared out with the pay.");
+  await tap(page, page.locator(".pay-confirm"));
+  await recorded(page);
+});
+
+/** The café uses a meal deal, so the tutorial is shown (around a recording). */
+const withDeal = {
+  before: () =>
+    sql(`insert into deal (id, business_id, name, is_active)
+         values ('d0000000-0000-0000-0000-00000000dea1', '00000000-0000-0000-0000-0000000000b1',
+                 'Tutorial deal', true) on conflict do nothing`),
+  after: () => sql(`delete from deal where id = 'd0000000-0000-0000-0000-00000000dea1'`),
+};
+
+await record(
+  "deal_sale",
+  "cashier",
+  "/pos",
+  async (page) => {
+    await page.say("Tap the deal, and choose what goes in each place.");
+    await tap(page, tab(page, "Menu"));
+    const deal = page.locator(".product-tile, .deal-tile", {
+      hasText: named("deal", "Coffee and croissant"),
+    });
+    await tap(page, deal.first());
+    const sheet = page.locator(".modal, .options-sheet").last();
+    for (const b of await sheet.locator(".variant-btn").all()) await tap(page, b);
+    const add = sheet.locator("button.btn-primary");
+    if (
+      await add
+        .first()
+        .isVisible()
+        .catch(() => false)
+    )
+      await tap(page, add.first());
+    await page.say("It is one line at the deal's price: take payment.");
+    await tap(page, pay(page, "Card"));
+    await tap(page, page.locator(".pay-confirm"));
+    await recorded(page);
+  },
+  undefined,
+  withDeal,
+);
+
+const restaurantCourses = {
+  before: () =>
+    asOwner(`select set_business_part('kitchen', true, 'The tutorials are recorded');
+             select set_business_part('courses', true, 'The tutorials are recorded')`),
+  after: () =>
+    asOwner(`select set_business_part('kitchen', false, 'The tutorials are recorded');
+             select set_business_part('courses', false, 'The tutorials are recorded')`),
+};
+
+/** A table's order sent to the practice kitchen (prep, not filmed). */
+function kitchenOrder(who) {
+  const { biz, branch } = cafe(who);
+  const table = last(
+    `select id from dining_table where business_id = '${biz}' order by name limit 1`,
+  );
+  const lines = JSON.stringify([{ variant_id: variant(biz, "Croissant", "Each"), qty: 2 }]);
+  const tabId = practising(
+    who,
+    `select open_tab('dine_in', '${table}', null, '${branch}', '${lines}') ->> 'tab_id'`,
+  );
+  practising(who, `select send_tab_to_kitchen('${tabId}')`);
+}
+
+await record(
+  "kitchen_screen",
+  "cashier",
+  "/kitchen",
+  async (page) => {
+    const ticket = page.locator('[data-testid="kitchen-ticket"]').first();
+    await ticket.waitFor({ timeout: 15000 });
+    await ticket.hover();
+    await page.say("New orders come in at the top, station by station.");
+    await wait(page, 1200);
+    await page.say("Made: mark it ready. Gone out: mark it done.");
+    await tap(page, ticket.getByTestId("ticket-ready"));
+    const ready = page.locator('[data-testid="kitchen-ticket"][data-status="ready"]').first();
+    await ready.waitFor({ timeout: 10000 });
+    await tap(page, ready.getByTestId("ticket-done"));
+    await wait(page, 1200);
+  },
+  async () => kitchenOrder("cashier"),
+  restaurantCourses,
+);
+
+await record(
+  "courses",
+  "cashier",
+  "/pos",
+  async (page) => {
+    await page.say("Give each line its course and seat.");
+    await tap(page, page.locator(".table-tile", { hasText: "Table 1" }));
+    await tap(page, tile(page, "Croissant"));
+    await tap(page, tile(page, "Espresso"));
+    const courses = page.getByLabel(L("Course"));
+    await choose(page, courses.nth(0), "1");
+    await choose(page, courses.nth(1), "2");
+    const seats = page.getByLabel(L("Seat"));
+    await choose(page, seats.nth(0), "1");
+    await choose(page, seats.nth(1), "1");
+    await page.say("Send course 1: only the starters go to the kitchen.");
+    await tap(page, page.getByRole("button", { name: Lre("Send course {n}") }).first());
+    await wait(page, 1500);
+    await page.say("When they are ready, send course 2.");
+    await tap(page, page.getByRole("button", { name: Lre("Send course {n}") }).first());
+    await wait(page, 1500);
+  },
+  undefined,
+  restaurantCourses,
+);
+
+/** Two tables with a bill each (prep, not filmed). */
+function twoBills(who) {
+  const { biz, branch } = cafe(who);
+  for (const [name, product, size] of [
+    ["Table 1", "Latte", "Small"],
+    ["Table 2", "Croissant", "Each"],
+  ]) {
+    const table = last(
+      `select id from dining_table where business_id = '${biz}' and name = '${name}'`,
+    );
+    const lines = JSON.stringify([{ variant_id: variant(biz, product, size), qty: 1 }]);
+    practising(who, `select open_tab('dine_in', '${table}', null, '${branch}', '${lines}')`);
+  }
+}
+
+await record(
+  "join_bills",
+  "cashier",
+  "/pos",
+  async (page) => {
+    await page.say("Open the table's bill, and press Join another bill.");
+    await tap(page, page.locator(".table-tile", { hasText: "Table 1" }));
+    await tap(page, button(page, "Join another bill"));
+    const dialog = page.getByTestId("join-dialog");
+    await dialog.waitFor({ timeout: 10000 });
+    await page.say("Choose the other bill: it all becomes one bill.");
+    await tap(page, dialog.getByTestId("join-choice").first());
+    await wait(page, 1800);
+    await page.say("A bill already printed is not joined: the customer has its total.");
+  },
+  async () => twoBills("cashier"),
+);
+
+await record("preorder", "cashier", "/pos", async (page) => {
+  await espressoAndCroissant(page);
+  await page.say("Press Pre-orders, and add a new one.");
+  await tap(page, button(page, "Pre-orders"));
+  await tap(page, page.getByTestId("preorder-new"));
+  await page.say("The customer's name, what they want, and when they collect it.");
+  await type(
+    page,
+    page.getByTestId("preorder-name"),
+    T({ en: "Shilan", ar: "شيلان", ckb: "شیلان" }),
+  );
+  await type(page, page.getByTestId("preorder-time"), "1730");
+  await page.say("Take the deposit: the rest is paid when they collect it.");
+  await type(page, page.getByTestId("preorder-deposit"), "2000");
+  await tap(page, page.getByTestId("preorder-take"));
+  await page.getByTestId("preorder-row").first().waitFor({ timeout: 15000 });
+});
+
+await record("customer_screen", "cashier", "/pos", async (page) => {
+  await page.say("From the till's menu, open the customer's screen.");
+  await espressoAndCroissant(page);
+  await wait(page, 800);
+  await page.goto(`${BASE}/pos/customer`);
+  await page.waitForLoadState("networkidle");
+  await page.say("On the second display, the customer sees what they are buying, and the total.");
+  await wait(page, 2000);
 });
 
 await browser.close();

@@ -101,4 +101,70 @@ export const TUTORIAL_CUES: Record<string, string[]> = {
     "Reports: the sales, the week, the month.",
     "Each opens with the latest figures. Choose other dates at the top.",
   ],
+  kitchen_send: [
+    "Tap the table, and add what they ordered.",
+    "Save the bill: what is new goes to the kitchen's screen by itself.",
+    "On the kitchen's screen, it waits to be made.",
+  ],
+  reservation: [
+    "A party, and no table free: type the name, and how many they are.",
+    "Add them to the waiting list, or book them for a time later.",
+    "When a table is free, seat them.",
+  ],
+  quote: [
+    "Choose the customer on account, and what they want.",
+    "Save the quote, then mark it accepted when they agree.",
+    "Invoice it: they owe it at the prices quoted.",
+  ],
+  delivery_note: [
+    "Choose the invoice, and who drives it.",
+    "Make the delivery note, and mark it out with the driver.",
+    "When it arrives, type who signed for it: it is delivered.",
+  ],
+  split_pay: [
+    "Add what they are buying, and open the pay screen.",
+    "Press Split: take part in cash, and the rest by card.",
+    "The payments add up to the total: confirm.",
+  ],
+  dollars: [
+    "Add what they are buying, and open the pay screen.",
+    "Press Dollars, and type today's rate and the dollars handed over.",
+    "A rate far from the manager's needs a manager's approval.",
+    "Confirm, and give the change in dinars.",
+  ],
+  loyalty: [
+    "Press Customer, and find them by name or phone.",
+    "Sell as usual: the points are added to them.",
+  ],
+  service_tip: [
+    "On the pay screen, type the tip the customer leaves.",
+    "Confirm. The tips are shared out with the pay.",
+  ],
+  deal_sale: [
+    "Tap the deal, and choose what goes in each place.",
+    "It is one line at the deal's price: take payment.",
+  ],
+  kitchen_screen: [
+    "New orders come in at the top, station by station.",
+    "Made: mark it ready. Gone out: mark it done.",
+  ],
+  courses: [
+    "Give each line its course and seat.",
+    "Send course 1: only the starters go to the kitchen.",
+    "When they are ready, send course 2.",
+  ],
+  join_bills: [
+    "Open the table's bill, and press Join another bill.",
+    "Choose the other bill: it all becomes one bill.",
+    "A bill already printed is not joined: the customer has its total.",
+  ],
+  preorder: [
+    "Press Pre-orders, and add a new one.",
+    "The customer's name, what they want, and when they collect it.",
+    "Take the deposit: the rest is paid when they collect it.",
+  ],
+  customer_screen: [
+    "From the till's menu, open the customer's screen.",
+    "On the second display, the customer sees what they are buying, and the total.",
+  ],
 };

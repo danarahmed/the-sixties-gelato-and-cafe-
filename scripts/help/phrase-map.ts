@@ -10,14 +10,20 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { phrasesIn } from "@/lib/i18n/phrases";
 import { TUTORIAL_CUES } from "@/lib/help/tutorials";
 
-const map: Record<string, Record<string, string>> = {};
+// Every way each English text is said: a word can have more than one, from
+// the phrase books and from the dotted keys (a button and a heading, say).
+const map: Record<string, Record<string, string[]>> = {};
 const en = getDictionary("en") as Record<string, string>;
 for (const locale of ["ar", "ckb"]) {
-  const words: Record<string, string> = { ...phrasesIn(locale) };
+  const words: Record<string, string[]> = {};
+  const add = (english: string, said: string | undefined) => {
+    if (!said) return;
+    const all = (words[english] ??= []);
+    if (!all.includes(said)) all.push(said);
+  };
+  for (const [english, said] of Object.entries(phrasesIn(locale))) add(english, said);
   const dict = getDictionary(locale) as Record<string, string>;
-  // A dotted key's English text, to the same key's words (the first such key wins).
-  for (const [key, text] of Object.entries(en))
-    if (dict[key] && words[text] === undefined) words[text] = dict[key];
+  for (const [key, text] of Object.entries(en)) add(text, dict[key]);
   map[locale] = words;
 }
 process.stdout.write(JSON.stringify({ words: map, cues: TUTORIAL_CUES }));

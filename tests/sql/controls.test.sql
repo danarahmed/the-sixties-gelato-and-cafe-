@@ -161,7 +161,7 @@ select test.eq((
   'owner_money,packing_setup,pay_bill,pay_bill_dollars,pay_payroll,pay_salary,pay_social_insurance,payment_methods,payroll_detail,payroll_runs,payslip,'
   'period_close_checklist,phone_order_status,phone_orders,phone_status,phone_warnings,platform_money,pos_addons,pos_catalogue,'
   'pos_deals,pos_menu_next_change,pos_open_bills,pos_use_by,post_control_correction,post_legacy_unposted,'
-  'post_platform_settlement,practice_reset,practice_start,practice_tasks,practice_team,pre_orders,prepaid_expenses,preview_receipt_correction,problem_reports,'
+  'post_platform_settlement,practice_reset,practice_seen,practice_start,practice_tasks,practice_team,pre_orders,prepaid_expenses,preview_receipt_correction,problem_reports,'
   'product_targets,production_batches,production_lots,production_plan,production_recipes,public_menu,public_menu_setup,publish_journal,'
   'purchase_order,purchase_orders,purchase_orders_from_list,push_done,push_take,quote_to_invoice,quotes,receipt_setup,'
   'receive_customer_payment,receive_goods,receive_stock_transfer,recent_invoices,record_advance,record_bill,'
