@@ -70,6 +70,8 @@ const Lre = (english, flags = "") =>
       .join("|"),
     flags,
   );
+/** Any of several screen messages with {placeholders}, any way each is said. */
+const Lany = (...englishes) => new RegExp(englishes.map((e) => `(?:${Lre(e).source})`).join("|"));
 /** The longest a caption is in any language: how long it stays at the least. */
 const cueSeconds = (english) =>
   Math.max(
@@ -525,7 +527,16 @@ await record("waste", "barista", "/inventory", async (page) => {
   );
   await page.say("Record the loss. A big one waits for a manager's approval.");
   await tap(page, button(form, "Record the loss", true));
-  await form.getByText(Lre("Recorded")).first().waitFor({ timeout: 15000 });
+  await form
+    .getByText(
+      Lany(
+        "Recorded, approved by {name} — {value} written off (journal {journal}).",
+        "Recorded — {value} written off (journal {journal}).",
+        "Recorded (journal {journal}).",
+      ),
+    )
+    .first()
+    .waitFor({ timeout: 15000 });
 });
 
 await record("batch", "barista", "/production", async (page) => {
@@ -540,7 +551,12 @@ await record("batch", "barista", "/production", async (page) => {
   await page.say("Record the batch: what it used comes off the stock, and what it made goes in.");
   await tap(page, button(form, "Record batch", true));
   await page
-    .getByText(Lre("Recorded as batch {no}: {qty} of {name} into stock."))
+    .getByText(
+      Lany(
+        "Recorded as batch {no}: {made} of {output} into stock.",
+        "Recorded as batch {no}: {made} of {output} into stock. The ingredients cost {amount}.",
+      ),
+    )
     .first()
     .waitFor({ timeout: 15000 });
 });
@@ -624,7 +640,7 @@ await record(
     await choose(page, fix.getByLabel(L("Why void it?")), "rang_twice");
     await page.say("Confirm: the sale is cancelled, and what it took from stock comes back.");
     await tap(page, button(fix, "Confirm void", true));
-    await page.getByText(Lre("Voided")).first().waitFor({ timeout: 15000 });
+    await page.getByText(Lre("Voided (journal {no}).")).first().waitFor({ timeout: 15000 });
   },
   async (page) => {
     sale = managerSale();
@@ -758,7 +774,12 @@ await record(
     await page.say("Check the quantities and the prices, then receive the goods.");
     await tap(page, button(form, "Receive goods", true));
     const ask = page.getByTestId("price-check");
-    const said = form.getByText(Lre("Receipt {no} —"));
+    const said = form.getByText(
+      Lany(
+        "Receipt {no} — {value} into stock, awaiting its bill.",
+        "Receipt {no} — {value} into stock against order {po}, awaiting its bill.",
+      ),
+    );
     await ask.or(said).first().waitFor({ timeout: 15000 });
     await page.say("A price far from the usual one is checked with you first.");
     if (await ask.isVisible()) {
@@ -788,7 +809,10 @@ await record("transfer", "manager", "/inventory/transfers", async (page) => {
   await choose(page, line.getByLabel(L("Unit")), "kg");
   await page.say("Send it. The other place receives it when it arrives.");
   await tap(page, form.getByTestId("transfer-send"));
-  await form.getByText(Lre("{no} is on its way to {place}")).first().waitFor({ timeout: 15000 });
+  await form
+    .getByText(Lre("Transfer {no} is on its way to {to}: {value}."))
+    .first()
+    .waitFor({ timeout: 15000 });
 });
 
 await record("expense", "manager", "/expenses", async (page) => {
@@ -805,7 +829,10 @@ await record("expense", "manager", "/expenses", async (page) => {
   await wait(page, 1200);
   await page.say("Post the expense.");
   await tap(page, button(page, "Post expense", true));
-  await page.getByText(Lre("Posted to {account}")).first().waitFor({ timeout: 15000 });
+  await page
+    .getByText(Lre("Posted to {account} {name} (journal {no})."))
+    .first()
+    .waitFor({ timeout: 15000 });
 });
 
 await record("reports", "manager", "/reports", async (page) => {
