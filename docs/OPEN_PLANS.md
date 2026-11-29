@@ -22,7 +22,7 @@ Checked so far: plan 7, plan 1 (7 November), plan 11, plan 3, plan 8 (8 November
 **Plan 13** (what the owner finds while checking) is open: things are added as the owner says them, and none is started until the owner says "start".
 **Plan 14** (marketing and the brand, 17 November) is new and not yet checked: given when the owner asks for "the marketing plan".
 **Plan 15** (Talabat through UrbanPiper, 29 November) is kept for later: not started until the owner says so, and its first step is the owner's question to UrbanPiper.
-**Plan 16** (Talabat's monthly statements read in full, 29 November) is kept for later: not started until the owner says so. It needs nothing from UrbanPiper.
+**Plan 16** (Talabat's monthly statements read in full, 29 November) is kept for later: not started until the owner says so. It needs nothing from UrbanPiper, and it is how a café that does not use UrbanPiper works with Talabat.
 
 The steps across the plans, in the order they are done (the owner, 8 November:
 the technical side and the system's logic first; what is not technical is kept
@@ -1330,10 +1330,22 @@ is.
      the order really brings, from the day it is made, not only at the month's
      end.
    - The delivery and service fees are not the café's, and are not entered.
-   - **Only until plan 15 (UrbanPiper) is live.** With it, each order arrives
-     on the till by itself, with its Order Id, its items and its discount, and
-     the cashier only accepts it. Steps 1 to 6 stay either way: the commission,
-     the payout and the disputes come only from Talabat's monthly file.
+   - **For every café that does not use UrbanPiper, this is how its Talabat
+     orders come in, for good** (the owner, 29 November: a café may not want
+     UrbanPiper, and works by itself). Each café chooses, in its settings, by
+     hand or through UrbanPiper (plan 15). A café through UrbanPiper has
+     nothing to type; the rest of this plan is the same for both.
+   - **Typing kept short:**
+     - The Order Id is checked as it is typed: ten digits, not a number
+       already used.
+     - The discount is typed once, as the bill shows it (−7,700). The till
+       works out its percent and shares it over the lines.
+     - The items are chosen on Talabat's own menu, with Talabat's prices.
+     - The till shows the bill's total beside its own. If they differ, the
+       cashier sees it before saving.
+   - **Nothing is lost if a step is missed.** The month's file (steps 1 and 2)
+     puts right a missing or wrong discount, and lists any Talabat order the
+     till has no sale for, for the manager to add.
 1. **Read Talabat's Detailed report as it comes.**
    - Its order table is found by its headings, beside the summary table.
    - Each column goes to its place on the order (`platform_order`, its columns
