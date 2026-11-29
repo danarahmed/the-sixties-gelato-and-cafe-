@@ -327,6 +327,7 @@ async function recordEach(task, who, path, steps, prep) {
     execFileSync("ffmpeg", [
       ...["-y", "-loglevel", "error", "-i", raw, "-ss", from.toFixed(2)],
       ...["-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "40", "-an", "-r", "24"],
+      ...["-deadline", "good", "-cpu-used", "5", "-threads", "4"],
       ...["-vf", "scale=1024:-2", "-row-mt", "1", out],
     ]);
     const seconds =
