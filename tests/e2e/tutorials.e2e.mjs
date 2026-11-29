@@ -1202,7 +1202,10 @@ await record(
     await tap(page, tile(page, "Croissant"));
     await tap(page, tile(page, "Espresso"));
     // Each line's note opens its course and seat.
-    for (const [i, course] of [[0, "1"], [1, "2"]]) {
+    for (const [i, course] of [
+      [0, "1"],
+      [1, "2"],
+    ]) {
       await tap(page, page.getByRole("button", { name: L("Add a note") }).nth(i));
       await choose(page, page.getByLabel(L("Course")).first(), course);
       await choose(page, page.getByLabel(L("Seat")).first(), "1");
