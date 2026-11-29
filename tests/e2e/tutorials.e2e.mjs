@@ -640,7 +640,12 @@ await record(
     await choose(page, fix.getByLabel(L("Why void it?")), "rang_twice");
     await page.say("Confirm: the sale is cancelled, and what it took from stock comes back.");
     await tap(page, button(fix, "Confirm void", true));
-    await page.getByText(Lre("Voided (journal {no}).")).first().waitFor({ timeout: 15000 });
+    // Voided: the message, or the sale's row saying so once the list is fresh.
+    await page
+      .getByText(Lre("Voided (journal {no})."))
+      .or(orderRow(page).getByText(L("Voided")))
+      .first()
+      .waitFor({ timeout: 15000 });
   },
   async (page) => {
     sale = managerSale();
