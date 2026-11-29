@@ -18,6 +18,9 @@ before the next one is given. The order of whole plans: **7** (security),
 **8** (speed), **6** (the books), **5** (the six points), **9** (many cafés),
 **10** (every business), **4** (videos in each language), **2** (selling).
 Checked so far: plan 7, plan 1 (7 November), plan 11, plan 3, plan 8 (8 November), plan 6, plan 5, plan 9, plan 10, plan 4 (12 November); plan 2 kept for before selling. **All plans checked.**
+**Plan 12** (running it every day, 17 November) is new and not yet checked: given when the owner asks for "the running plan".
+**Plan 13** (what the owner finds while checking) is open: things are added as the owner says them, and none is started until the owner says "start".
+**Plan 14** (marketing and the brand, 17 November) is new and not yet checked: given when the owner asks for "the marketing plan".
 
 The steps across the plans, in the order they are done (the owner, 8 November:
 the technical side and the system's logic first; what is not technical is kept
@@ -165,6 +168,9 @@ markdowns suggested. Two gaps:
    so a date is never pushed back quietly.
 
 ## 4. The practice videos in each language (4 November 2026)
+
+**Not done yet** (found on 17 November): only the read-aloud tick was built;
+the three recordings wait in plan 13, item 2.
 
 The videos of the practice tasks were recorded with the app in English; in
 Arabic or Kurdish only the captions change, and the screens in the video stay
@@ -827,7 +833,226 @@ scans: **added** (with plan 11, item 4, below).
 later, before selling, apart from the technical plans; item 6 only its first
 point (the practice café as the demo); items 4 and 6's demo to be worked on.
 
-**Beyond the eleven plans:** `docs/LIMITATIONS.md` lists many small "what it does
+## 12. Running it every day without stopping (17 November 2026)
+
+The system is built; what was missing is what keeps it running. Found on 16 and
+17 November, after `0098` was passed over on the live database (a change pasted
+by hand, with nothing keeping track). Each item says what it is for, who does
+what, and what it costs. **Not yet checked by the owner**: to be brought up
+when the owner asks for "the running plan".
+
+**What it covers, and what it does not.** With A to E done, the worst cannot
+happen unseen: losing the data, a database change skipped or wrong, a broken
+change reaching the café, the system down with nobody told, the project paused.
+What stays: the café's own internet (F), Supabase or Vercel having a bad day
+(wait; nothing is lost with C), a mistake no test catches (K), someone getting
+into an account (I), and nobody to call at night (J).
+
+**In the order to do them:**
+
+- **A. Tests that run by themselves.** Today the tests run only when Claude
+  runs them in a session; there is nothing on GitHub.
+  - GitHub runs types, lint, the unit tests and the database tests on every
+    change, and a change that fails cannot be merged. The browser tests run
+    every night and before a release (they take about an hour).
+  - Claude sets it up. Nothing from the owner. Free (a private repository has
+    2,000 minutes a month free; to be watched).
+- **B. Told when it is down.** The alerts live inside the app: when the app or
+  the database is down, so are they.
+  - A small "is it well?" address that answers only when the app reaches the
+    database (Claude). An outside service asks it every minute and messages the
+    owner's phone when it fails, and again when it is back.
+  - The owner makes a free account with such a service (UptimeRobot or Better
+    Stack) and gives it their phone; Claude gives the address to watch.
+- **C. Backups.** Plan 1: Supabase Pro (about $25 a month), a nightly copy kept
+  outside Supabase, and a restore practised on a copy, then every three months.
+  - **Before the first real sale**, not only before selling.
+  - The outside copy may go to the owner's Google Drive or to Cloudflare's
+    storage (R2, free up to 10 GB); the owner chooses.
+- **D. Database changes that cannot be skipped.**
+  - **D1, now, nothing needed from the owner:** every migration writes its own
+    line in a table as it is applied, and a check lists what the live database
+    is missing, in order. `0098` could not have been passed over.
+  - **D2, with Supabase Pro:** a test copy of the live database; each change is
+    applied to the copy first, then to the live one, in order, by itself. The
+    owner makes a Supabase access token for it (plan 9's safety net).
+- **E. The right plans for a business.** Supabase Pro comes with C. **Vercel
+  Pro** (about $20 a month) before any café pays: the free plan does not allow
+  commercial use and keeps its logs one hour.
+- **F. When the internet or the system stops: a sheet at the counter.** The
+  till keeps quick sales and table bills and sends them later; nothing else
+  works without the internet.
+  - One printed page in English, Kurdish and Arabic: what still works, what to
+    write on paper (deliveries, counts, clocking in), how to enter it
+    afterwards, who to call. Claude writes it; the owner prints it.
+- **G. How a change goes live.** One change at a time; tests (A), the test copy
+  (D2), then the live system **at a quiet hour, never during service**; Claude
+  checks it afterwards and writes one line of what changed.
+  - The app goes back to the version before in one press (Vercel). The
+    database does not: that is what C is for.
+- **H. Looked after on a rhythm.**
+  - Every week, ten minutes: the backups ran, no errors, Supabase's warnings.
+    Claude can do it by itself on a schedule and message the owner only when
+    something is wrong.
+  - Every month: the libraries the system is built on are brought up to date
+    (nothing does this today), through A.
+  - Every three months: the restore practice (C).
+- **I. Security (plan 7, items 1 to 5).** The second step on every account
+  (the app, Supabase, Vercel, GitHub, the email); the owner's password and the
+  approval PIN 4096; leaked-password protection and sign-up off in Supabase; a
+  "not a robot" check (Cloudflare Turnstile, free) on sign-in and on the phone
+  order form; the outside security test before selling.
+- **J. Someone to call.** Claude works only when a session is open. Before
+  other cafés depend on the system: one technical person who can be called in
+  an emergency (the human code review, plan 11, is the time to find them), and
+  plan 9's people part.
+- **K. A month of real trading at The Sixty's**, with the month closed in the
+  books, before selling (plan 11). No new features in its first two weeks.
+- **L. The system's own address.** Before selling: a domain of the brand's
+  (about $10 a year), pointed at Vercel, and `support@` forwarded to the
+  owner's inbox. Cloudflare for the domain, the forwarding, C's storage and
+  I's check; **not** its shield in front of the site (Vercel has its own, and
+  two do not sit well together), unless the system is attacked.
+
+**Who starts what:** A, B's address, D1 and F need nothing from the owner. C,
+D2 and E wait for Supabase Pro and Vercel Pro. B's account, I, J and L are the
+owner's to start.
+
+**Staying on Supabase and Vercel:** weighed on 17 November and kept. The big
+clouds need a full-time engineer; a rented server makes backups and failures
+the owner's own; the system is built deep into Supabase (sign-in, permissions,
+about a thousand functions, files, nightly jobs), so moving is months of work
+for nothing a café would notice. The data is ordinary PostgreSQL and can be
+taken out at any time. To be weighed again if plan 8's measurements are bad,
+if many cafés make the cost grow, or if either changes its prices or rules.
+
+## 13. What the owner finds while checking (opened 17 November 2026)
+
+The owner is going through the system. Each thing found is added here as it is
+said; **nothing is started until the owner says "start"**, and then they are
+worked on together. Given back when the owner asks for "the checking plan".
+
+1. **A meal deal shows what it costs, and suggests a price** (17 November).
+   Making a deal (Products → Meal deals) only asks for a price; what the deal
+   costs and gives away is seen afterwards, in Reports, once it has sold.
+   While the deal is being made, as the price is typed:
+   - the full price of what is in it, and what it costs to make;
+   - what the deal gives away, in dinars and as a percentage;
+   - the margin left at that price, in red below the target margin (`0105`) or
+     below cost;
+   - a suggested price: the lowest that keeps the target margin, rounded to a
+     clean number;
+   - for "any of a category", a range, from the cheapest choice to the dearest.
+
+   Only for those who may see costs (`cost.view`), as elsewhere.
+
+2. **The practice videos with the system itself in each language** (17
+   November; plan 4, agreed on 12 November and **not done**: step 14 only added
+   a tick that reads the captions aloud with the device's own voice).
+   - Today: one recording a task, 18 of them, made on 4 November with the app
+     in English. In Kurdish or Arabic only the captions change.
+   - Each video recorded three times, the app in English, Arabic and Kurdish
+     (right to left for the last two); the one in the person's language is
+     played. `tests/e2e/videos.e2e.mjs` records them; it needs the language set
+     for each run, and `src/lib/help/videos.ts` a file for each language.
+   - Videos for the four tasks that have none (`kitchen_send`, `reservation`,
+     `quote`, `delivery_note`).
+   - The voice: English and Arabic generated. **No Kurdish voice for now**
+     (the owner, 17 November): few devices have a Sorani voice. In Kurdish the
+     video plays with the Kurdish screens and captions, and no voice.
+
+3. **The tutorials follow what is switched on, and there is one for
+   everything** (17 November; the owner's answers that day).
+   - **The rule:** a feature that is off has no tutorial shown, whether it is
+     off because it is not in the plan or because it was switched off; turned
+     on, its tutorial appears with it.
+   - **Which tutorials:** the practice tasks and their videos. The "?" help
+     and the first-time tours stay as they are.
+   - **How far:** a practice task and a video for **each of the 12 parts**,
+     and for **each optional feature a café can switch on** inside them (the
+     menu on customers' phones and orders from phones, loyalty points, social
+     insurance, tax, dollars, meal deals, prices by the hour, sale days,
+     packing, the service charge, price lists, quotes and delivery notes,
+     courses and seats, the kitchen, reservations, customers on account,
+     payroll, budgets, and the rest: the full list is drawn up first and shown
+     to the owner).
+   - **Today:** 22 practice tasks, 18 with a video. Only the four newest
+     (`0120`) follow their part; the other 18 show whatever is switched on
+     (making a batch shows with recipes off). Most optional features have no
+     task at all.
+   - Each new video is recorded in the three languages, as item 2.
+   - **How deep (the owner, 17 November): advanced, not a first look.** For
+     each role, almost every feature and every detail that role may meet in
+     its work: not only the usual way, but what goes wrong and what to do
+     then (a refusal and why, a manager's approval with their PIN, a mistake
+     put right, the internet gone, a price or stock that changed meanwhile).
+     Today's tasks are one short video of the usual way each (8 to 21
+     seconds). Drawn up role by role, so that each person sees their own.
+
+## 14. Marketing and the brand (17 November 2026)
+
+How the system is named, shown and offered to other cafés. **Not started, and
+not yet checked by the owner**: given when the owner asks for "the marketing
+plan". It comes after the month of real trading at The Sixty's (plan 12, K):
+marketing before then promises what has not yet been seen to work.
+
+**What sells it:** proof before polish. The Sixty's running on it every day,
+with real screens and real figures, is the strongest thing to show a café
+owner. Made-up screens are never shown as the system.
+
+**In the order to do them:**
+
+1. **The brand's decision (the owner).** **Decided, 29 November 2026: OVIRA**,
+   the company's name: **O**perations **V**isible, **I**ntelligent **R**outines
+   **A**utomated. A company that automates the work businesses have always done
+   by hand; the café system is its first product ("OVIRA for Cafés", then for
+   bakeries, restaurants, suppliers), each café's own logo on its receipts as
+   now.
+   - **Domains, free that day (not yet bought, the owner's to buy):**
+     **ovira.app**, the main address ($9.99 the first year, then $15), and
+     **ovirahq.com** for email ($6.99, then $12.03); **getovira.com** free too.
+     ovira.com and ovira.io are taken.
+   - **Before it is fixed:** a lawyer's trademark search (a women's health
+     product called Ovira is believed to exist, in another trade), and the
+     Instagram handle.
+2. **The name and the message (Claude; free).** Names to choose from, checked
+   that the domain is free; one sentence of what it is; what it does for each
+   kind of business (café, bakery, restaurant, supplier) and for each role; in
+   English, Kurdish and Arabic.
+3. **The logo and the colours (a designer, ideally local; one fee, not known
+   yet).** A clean file that holds on a receipt and on a signboard. Not
+   generated: generated logos do not hold up, and Kurdish and Arabic letters
+   come out wrong.
+4. **The website (Claude; free, on Vercel, with plan 12 L's domain, about $10
+   a year).** What it does, the three plans and their prices, "book a demo",
+   in the three languages. The demo is the practice café (`docs/guides/demo.md`).
+5. **The real screens (Claude; free).** Screenshots and short demo videos of
+   the system itself in the three languages, recorded as the tutorials are
+   (plan 13, items 2 and 3).
+6. **The Sixty's own story (the owner; free).** Photos and short videos in the
+   café by phone: the till in use, the day closed, the owner reading the
+   figures. What changed since using it, in the owner's words.
+7. **Printed and posted (Canva, connected already; free or its small plan).**
+   A one-page sheet, a price sheet, post templates for Instagram.
+8. **Advertising clips (Higgsfield, with scripts from Claude).** For mood only:
+   a busy café, a phone showing a menu, a barista at a till. Real screens (5)
+   are laid over them, never made-up ones.
+   - The account is on the free plan with no credits (17 November). Plus: $39
+     a month, or $27 a month paid by the year ($324); 1,000 credits a month.
+     Ultra: $79, or $50 by the year ($600); 3,000. Prices of that day, in a
+     sale.
+   - **One month of Plus when the clips are wanted, a batch made, then
+     cancelled**; not a year. Several tries make one good clip, so far fewer
+     finished pieces than the credits suggest.
+9. **Reaching cafés.** The first one or two friendly cafés (plan 2), then by
+   word of mouth, visits with the demo, Instagram and WhatsApp. To be weighed
+   with the owner when 1 to 7 are done.
+
+**What it costs, as far as known:** the domain (about $10 a year), one month
+of Higgsfield when wanted ($39), and the designer's fee. The rest is Claude's
+work and the owner's time.
+
+**Beyond the plans:** `docs/LIMITATIONS.md` lists many small "what it does
 not do" points for each part (most minor; the large ones are in plans 6, 7 and
 10). They are weighed when that part is worked on, and real use after going live
 will add new ones.

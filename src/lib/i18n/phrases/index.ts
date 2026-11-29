@@ -55,6 +55,7 @@ import devices from "./devices";
 import twoStep from "./twoStep";
 import findings from "./findings";
 import practice from "./practice";
+import tutorials from "./tutorials";
 import stuck from "./stuck";
 import useBy from "./useBy";
 import security from "./security";
@@ -159,6 +160,7 @@ export const BOOKS: Record<string, PhraseBook> = {
   dollarRate,
   budgets,
   phoneMenu,
+  tutorials,
 };
 
 const byLocale = new Map<string, Record<string, string>>();

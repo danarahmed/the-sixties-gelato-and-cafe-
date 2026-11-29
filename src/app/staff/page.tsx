@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getT } from "@/lib/i18n/server";
-import { has, requirePermission } from "@/lib/auth/session";
+import { has, requirePart, requirePermission } from "@/lib/auth/session";
 import { getLocations } from "@/lib/db/read";
 import { getAttendance, getLogins, getSchedule, getStaff } from "@/lib/db/staff";
 import { weekDays } from "@/lib/staff";
@@ -31,6 +31,7 @@ export default async function StaffPage({
   searchParams: Promise<{ week?: string; place?: string }>;
 }) {
   const profile = await requirePermission("staff.manage", "attendance.edit", "payroll.view");
+  requirePart(profile, "staff");
   const t = await getT();
   const timezone = profile.timezone;
   const today = businessToday(timezone);

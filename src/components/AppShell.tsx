@@ -1,6 +1,6 @@
 "use client";
 
-import { stopPracticeAction } from "@/lib/actions/practice";
+import { practiceSeenAction, stopPracticeAction } from "@/lib/actions/practice";
 import { leaveSupportAction } from "@/lib/actions/support";
 import { use, useState, useEffect, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
@@ -107,6 +107,11 @@ function StandingBanner({ member }: { member: ShellMember }) {
 /** Practice, said on every screen, with the way back. */
 function PracticeBanner() {
   const { t } = useT();
+  // The screen open now: a task that is only looked at is ticked by it (0125).
+  const path = usePathname();
+  useEffect(() => {
+    void practiceSeenAction(path).catch(() => {});
+  }, [path]);
   return (
     <div className="practice-banner" role="status" data-testid="practice-banner">
       <strong>{t("PRACTICE")}</strong>

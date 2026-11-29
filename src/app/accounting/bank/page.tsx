@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getT } from "@/lib/i18n/server";
-import { has, requirePermission } from "@/lib/auth/session";
+import { has, requirePart, requirePermission } from "@/lib/auth/session";
 import { getBankBook } from "@/lib/db/bank";
 import { businessToday } from "@/lib/dates";
 import { BankReconciliation } from "@/components/books/BankReconciliation";
@@ -14,6 +14,7 @@ export const dynamic = "force-dynamic";
  */
 export default async function BankPage() {
   const profile = await requirePermission("cost.view");
+  requirePart(profile, "accounting");
   const t = await getT();
   const today = businessToday(profile.timezone);
   const book = await getBankBook(today);

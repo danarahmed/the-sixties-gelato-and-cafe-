@@ -124,7 +124,7 @@ export default async function PracticePage() {
                     <details className="practice-video" data-testid="practice-video">
                       <summary>{t("Watch how")}</summary>
                       <TaskVideo
-                        src={videoSrc(x.task)}
+                        src={videoSrc(x.task, locale)}
                         captions={captionsSrc(x.task, locale)}
                         locale={locale}
                       />

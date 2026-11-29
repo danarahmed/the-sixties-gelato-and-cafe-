@@ -193,7 +193,8 @@ select test.eq((select jsonb_array_length(tips_month(test.today()) -> 'sharers')
 -- ------------------------------------------------------------ the pay
 -- Last month: the tips of a day then go into that month's pay.
 select test.as_admin();
-update tip_sharer set from_day = test.today() - 45 where until_day is null;
+update tip_sharer set from_day = least(test.today() - 45, (date_trunc('month', test.today()) - interval '1 month')::date)
+ where until_day is null;
 update attendance set cancelled_at = now(), cancel_reason = 'test' where employee_id = pg_temp.person('Bana');
 -- A sale is never changed; the test moves this one back a month, its guard standing aside.
 alter table sales_order disable trigger user;

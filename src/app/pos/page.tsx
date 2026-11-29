@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { getT } from "@/lib/i18n/server";
-import { has, requirePermission } from "@/lib/auth/session";
+import { has, requirePart, requirePermission } from "@/lib/auth/session";
 import { getOpenBills, getPosAddons, getPosCatalogue, getTables } from "@/lib/db/pos";
 import { getChannels } from "@/lib/db/channels";
 import { getMenuNextChange, getPosDeals } from "@/lib/db/deals";
@@ -29,6 +29,7 @@ export const dynamic = "force-dynamic";
 
 export default async function PosPage() {
   const profile = await requirePermission("sale.create");
+  requirePart(profile, "till");
   const t = await getT();
   // The till sells at its branch (0055): the device's place when it is a
   // branch, the café's only branch when there is one. A device at the central

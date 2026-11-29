@@ -603,6 +603,7 @@ export function ProductPicker({
                   <button
                     key={p.productId}
                     className={`product-tile${n > 0 ? " in-order" : ""}${i === lit ? " kb-on" : ""}`}
+                    data-name={p.item.productName}
                     aria-current={i === lit ? "true" : undefined}
                     onClick={() => pick(p)}
                     disabled={disabled}

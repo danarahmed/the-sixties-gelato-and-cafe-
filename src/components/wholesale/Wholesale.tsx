@@ -41,6 +41,8 @@ export function Wholesale({
   sizes,
   items,
   today,
+  priceLists = true,
+  canSellAsIs = true,
 }: {
   quotes: Quote[];
   notes: DeliveryNote[];
@@ -49,6 +51,10 @@ export function Wholesale({
   sizes: Opt[];
   items: Opt[];
   today: string;
+  /** The price-lists part is on (0111): a customer's own prices. */
+  priceLists?: boolean;
+  /** Who edits the menu (recipe.edit) puts a stock item on it. */
+  canSellAsIs?: boolean;
 }) {
   const { t } = useT();
   const router = useRouter();
@@ -450,112 +456,116 @@ export function Wholesale({
         </div>
       </section>
 
-      <section className="card grid" style={{ gap: 8 }}>
-        <h3 style={{ margin: 0 }}>{t("A customer's own price")}</h3>
-        <div
-          className="grid"
-          style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 8 }}
-        >
-          <Field label={t("Customer")}>
-            {select(pCustomer, setPCustomer, customers, t("Customer"), "price-customer")}
-          </Field>
-          <Field label={t("Product")}>
-            {select(pSize, setPSize, sizes, t("Product"), "price-size")}
-          </Field>
-          <Field label={t("Their price")}>
-            <input
-              style={inputStyle}
-              inputMode="decimal"
-              value={pPrice}
-              onChange={(e) => setPPrice(e.target.value)}
-              data-testid="price-amount"
-            />
-          </Field>
-          <div style={{ alignSelf: "end" }}>
-            <button
-              type="button"
-              className="btn-primary"
-              disabled={busy || !pCustomer || !pSize}
-              data-testid="price-save"
-              onClick={() =>
-                run(() =>
-                  setCustomerPriceAction({
-                    customerId: pCustomer,
-                    variantId: pSize,
-                    price: pPrice.trim() === "" ? null : Number(pPrice.replace(",", ".")),
-                  }),
-                )
-              }
-            >
-              {t("Save")}
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section className="card grid" style={{ gap: 8 }}>
-        <h3 style={{ margin: 0 }}>{t("Sell a stock item as it is")}</h3>
-        <div
-          className="grid"
-          style={{ gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 8 }}
-        >
-          <Field label={t("Stock item")}>
-            {select(sItem, setSItem, items, t("Stock item"), "sell-item")}
-          </Field>
-          <Field label={t("Name on the menu")}>
-            <input
-              style={inputStyle}
-              value={sName}
-              maxLength={120}
-              onChange={(e) => setSName(e.target.value)}
-              data-testid="sell-name"
-            />
-          </Field>
-          <Field label={t("How many in one (a carton's count)")}>
-            <input
-              style={inputStyle}
-              inputMode="decimal"
-              value={sPack}
-              onChange={(e) => setSPack(e.target.value)}
-              data-testid="sell-pack"
-            />
-          </Field>
-          <Field label={t("Price")}>
-            <input
-              style={inputStyle}
-              inputMode="decimal"
-              value={sPrice}
-              onChange={(e) => setSPrice(e.target.value)}
-              data-testid="sell-price"
-            />
-          </Field>
-          <div style={{ alignSelf: "end" }}>
-            <button
-              type="button"
-              className="btn-primary"
-              disabled={busy || !sItem}
-              data-testid="sell-save"
-              onClick={() =>
-                run(
-                  () =>
-                    makeItemSellableAction({
-                      itemId: sItem,
-                      name: sName,
-                      price: Number(sPrice.replace(",", ".")) || 0,
-                      pack: Number(sPack.replace(",", ".")) || 0,
+      {priceLists && (
+        <section className="card grid" style={{ gap: 8 }} data-testid="customer-prices">
+          <h3 style={{ margin: 0 }}>{t("A customer's own price")}</h3>
+          <div
+            className="grid"
+            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 8 }}
+          >
+            <Field label={t("Customer")}>
+              {select(pCustomer, setPCustomer, customers, t("Customer"), "price-customer")}
+            </Field>
+            <Field label={t("Product")}>
+              {select(pSize, setPSize, sizes, t("Product"), "price-size")}
+            </Field>
+            <Field label={t("Their price")}>
+              <input
+                style={inputStyle}
+                inputMode="decimal"
+                value={pPrice}
+                onChange={(e) => setPPrice(e.target.value)}
+                data-testid="price-amount"
+              />
+            </Field>
+            <div style={{ alignSelf: "end" }}>
+              <button
+                type="button"
+                className="btn-primary"
+                disabled={busy || !pCustomer || !pSize}
+                data-testid="price-save"
+                onClick={() =>
+                  run(() =>
+                    setCustomerPriceAction({
+                      customerId: pCustomer,
+                      variantId: pSize,
+                      price: pPrice.trim() === "" ? null : Number(pPrice.replace(",", ".")),
                     }),
-                  () => {
-                    setSName("");
-                    setSPrice("");
-                  },
-                )
-              }
-            >
-              {t("Put it on the menu")}
-            </button>
+                  )
+                }
+              >
+                {t("Save")}
+              </button>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {canSellAsIs && (
+        <section className="card grid" style={{ gap: 8 }}>
+          <h3 style={{ margin: 0 }}>{t("Sell a stock item as it is")}</h3>
+          <div
+            className="grid"
+            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 8 }}
+          >
+            <Field label={t("Stock item")}>
+              {select(sItem, setSItem, items, t("Stock item"), "sell-item")}
+            </Field>
+            <Field label={t("Name on the menu")}>
+              <input
+                style={inputStyle}
+                value={sName}
+                maxLength={120}
+                onChange={(e) => setSName(e.target.value)}
+                data-testid="sell-name"
+              />
+            </Field>
+            <Field label={t("How many in one (a carton's count)")}>
+              <input
+                style={inputStyle}
+                inputMode="decimal"
+                value={sPack}
+                onChange={(e) => setSPack(e.target.value)}
+                data-testid="sell-pack"
+              />
+            </Field>
+            <Field label={t("Price")}>
+              <input
+                style={inputStyle}
+                inputMode="decimal"
+                value={sPrice}
+                onChange={(e) => setSPrice(e.target.value)}
+                data-testid="sell-price"
+              />
+            </Field>
+            <div style={{ alignSelf: "end" }}>
+              <button
+                type="button"
+                className="btn-primary"
+                disabled={busy || !sItem}
+                data-testid="sell-save"
+                onClick={() =>
+                  run(
+                    () =>
+                      makeItemSellableAction({
+                        itemId: sItem,
+                        name: sName,
+                        price: Number(sPrice.replace(",", ".")) || 0,
+                        pack: Number(sPack.replace(",", ".")) || 0,
+                      }),
+                    () => {
+                      setSName("");
+                      setSPrice("");
+                    },
+                  )
+                }
+              >
+                {t("Put it on the menu")}
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

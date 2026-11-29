@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getT } from "@/lib/i18n/server";
 import type { T } from "@/lib/i18n/core";
 import { has, requirePermission } from "@/lib/auth/session";
+import { partOn } from "@/lib/auth/routes";
 import { getItems } from "@/lib/db/read";
 import { getAddonSetup, getMenuSetup, type MenuProduct } from "@/lib/db/menu";
 import {
@@ -39,6 +40,7 @@ import type { PanelTab } from "@/components/SidePanel";
 import { EmptyState } from "@/components/ui";
 import { namesMatch, SEARCH_MAX, searchText } from "@/lib/find";
 import { DealsManager } from "@/components/menu/DealsManager";
+import type { DealSizeCost } from "@/lib/dealCost";
 import { TimePricesManager } from "@/components/menu/TimePricesManager";
 import { getDeals, getTimePrices } from "@/lib/db/deals";
 import { getProductTargets } from "@/lib/db/targets";
@@ -296,6 +298,8 @@ export default async function ProductsPage({
   const find = typeof sp.q === "string" ? (searchText(sp.q) ?? "") : "";
   const today = businessToday(profile.timezone);
   const canEdit = has(profile, "recipe.edit");
+  // Recipes and costing (0124): a Starter café edits its products and prices without them.
+  const recipesOn = partOn(profile.permissions, "recipes");
   const [
     menu,
     lines,
@@ -382,6 +386,23 @@ export default async function ProductsPage({
       label: (sizeCount.get(v.productId) ?? 0) > 1 ? `${v.label} — ${v.variant}` : v.label,
     }))
     .sort((a, b) => a.label.localeCompare(b.label));
+  // Each size's price, cost and target on every way it is sold: what a deal
+  // being made costs and gives away (plan 13, item 1).
+  const productCategory = new Map(products.map((p) => [p.id, p.categoryId ?? null]));
+  const dealCosts = new Map<string, DealSizeCost>();
+  for (const m of menu) {
+    const d = dealCosts.get(m.variantId) ?? {
+      id: m.variantId,
+      productId: m.productId,
+      categoryId: productCategory.get(m.productId) ?? null,
+      prices: {},
+      costs: {},
+      target: targets.get(m.productId)?.target ?? CAFE_TARGET,
+    };
+    d.prices[m.channel] = m.price;
+    d.costs[m.channel] = m.unitCost;
+    dealCosts.set(m.variantId, d);
+  }
   const counts = new Map<string, number>();
   for (const p of products)
     if (p.categoryId) counts.set(p.categoryId, (counts.get(p.categoryId) ?? 0) + 1);
@@ -404,7 +425,7 @@ export default async function ProductsPage({
   // The groups of add-ons each product offers.
   const offeredGroups = (p: MenuProduct) =>
     new Set(addons.offers.filter((o) => o.productId === p.id).map((o) => o.groupId)).size;
-  const editor = canEdit ? { items: itemOpts, decimals } : null;
+  const editor = canEdit && recipesOn ? { items: itemOpts, decimals } : null;
   const priceStep = profile.discountRoundTo;
 
   /** A product as a tile, and each part of its panel. */
@@ -466,7 +487,13 @@ export default async function ProductsPage({
               label: t("Sizes & prices"),
               content: (
                 <div className="grid" style={{ gap: 16 }}>
-                  <SizesPanel product={p} items={itemOpts} decimals={decimals} canEdit={canEdit} />
+                  <SizesPanel
+                    product={p}
+                    items={itemOpts}
+                    decimals={decimals}
+                    canEdit={canEdit}
+                    recipes={recipesOn}
+                  />
                   {weighed && sizes.length > 0 && (
                     <WeighedSizes
                       sizes={sizes.map((v) => ({
@@ -508,7 +535,7 @@ export default async function ProductsPage({
                       target={targets.get(p.id)?.target ?? CAFE_TARGET}
                     />
                   ))}
-                  {sizes.length > 0 && targetsOn && (
+                  {sizes.length > 0 && targetsOn && recipesOn && (
                     <TargetMargin
                       productId={p.id}
                       own={targets.get(p.id)?.own ?? null}
@@ -534,7 +561,7 @@ export default async function ProductsPage({
             },
           ]
         : []),
-    ];
+    ].filter((tab) => recipesOn || tab.id !== "recipe");
     return {
       id: p.id,
       name: p.name,
@@ -624,6 +651,7 @@ export default async function ProductsPage({
             canEdit ? (
               <AddProductForm
                 inPanel
+                recipes={recipesOn}
                 items={itemOpts}
                 categories={categories
                   .filter((c) => c.isActive)
@@ -654,6 +682,7 @@ export default async function ProductsPage({
           <DealsManager
             deals={deals}
             sizes={dealSizes}
+            costs={[...dealCosts.values()]}
             categories={categories
               .filter((c) => c.isActive)
               .map((c) => ({ id: c.id, name: c.name }))}

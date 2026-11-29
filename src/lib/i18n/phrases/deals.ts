@@ -137,6 +137,33 @@ const phrases: PhraseBook = {
   "Give the hours as 08:00": { ar: "اكتب الساعات هكذا 08:00", ckb: "کاتژمێرەکان وەک 08:00 بنووسە" },
   "a deal": { ar: "عرضًا", ckb: "ئۆفەرێک" },
   "a price": { ar: "سعرًا", ckb: "نرخێک" },
+  // What a deal being made costs and gives away (plan 13, item 1).
+  "Apart: {amount}": { ar: "منفردة: {amount}", ckb: "بە جیا: {amount}" },
+  "Costs {amount} to make": { ar: "تكلفة تحضيره {amount}", ckb: "دروستکردنی {amount} تێدەچێت" },
+  "Gives away {amount}": { ar: "يتنازل عن {amount}", ckb: "{amount} دەبەخشێت" },
+  "Margin left {percent}": { ar: "الهامش المتبقي {percent}", ckb: "قازانجی ماوە {percent}" },
+  "target {percent}": { ar: "الهدف {percent}", ckb: "ئامانج {percent}" },
+  "Below what it costs to make": {
+    ar: "أقل من تكلفة تحضيره",
+    ckb: "کەمترە لە تێچووی دروستکردنی",
+  },
+  "Dearer than its things bought apart": {
+    ar: "أغلى من شراء أشيائه منفردة",
+    ckb: "گرانترە لە کڕینی شتەکانی بە جیا",
+  },
+  "Something in it has no cost yet": {
+    ar: "شيء فيه ليست له تكلفة بعد",
+    ckb: "شتێکی تێدایە کە هێشتا تێچووی نییە",
+  },
+  "Thing {n} is not sold this way": {
+    ar: "الشيء {n} لا يُباع بهذه الطريقة",
+    ckb: "شتی {n} بەم شێوەیە نافرۆشرێت",
+  },
+  "Suggested: {amount}": { ar: "المقترح: {amount}", ckb: "پێشنیار: {amount}" },
+  "No price below {amount} keeps the target margin": {
+    ar: "لا سعر أقل من {amount} يحافظ على الهامش المستهدف",
+    ckb: "هیچ نرخێکی کەمتر لە {amount} ڕێژەی قازانجی ئامانج ناپارێزێت",
+  },
 };
 
 export default phrases;

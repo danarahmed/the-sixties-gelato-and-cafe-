@@ -170,11 +170,14 @@ export function SizesPanel({
   items,
   decimals,
   canEdit,
+  recipes = true,
 }: {
   product: MenuProduct;
   items: ItemOpt[];
   decimals: number;
   canEdit: boolean;
+  /** The recipes part is on (0124): without it, a new size takes no stock. */
+  recipes?: boolean;
 }) {
   const op = useOperation();
   const { t } = useT();
@@ -232,9 +235,9 @@ export function SizesPanel({
             prices: Object.fromEntries(
               set.inUse.map((c) => [c, (prices[c] ?? "").trim()]).filter(([, p]) => p !== ""),
             ),
-            recipe: how === "own" ? filledLines(lines, set) : [],
-            copyFrom: how === "copy" ? copyFrom || null : null,
-            noStockReason: how === "none" ? noStock : null,
+            recipe: recipes && how === "own" ? filledLines(lines, set) : [],
+            copyFrom: recipes && how === "copy" ? copyFrom || null : null,
+            noStockReason: recipes && how === "none" ? noStock : null,
             renameExisting: namesFirst ? first : null,
           },
           key,
@@ -330,54 +333,58 @@ export function SizesPanel({
               </Field>
             ))}
           </div>
-          <fieldset className="size-recipe">
-            <legend className="muted">{t("What one serving of the size uses")}</legend>
-            <label>
-              <input type="radio" checked={how === "copy"} onChange={() => setHow("copy")} />{" "}
-              {t("The recipe of")}{" "}
-              <select
-                aria-label={t("The recipe of")}
-                value={copyFrom}
-                onChange={(e) => setCopyFrom(e.target.value)}
-                disabled={how !== "copy"}
-              >
-                {onSale.map((v) => (
-                  <option key={v.id} value={v.id}>
-                    {namesFirst && v.name === product.name && first.trim() ? first.trim() : v.name}
-                  </option>
-                ))}
-              </select>{" "}
-              <span className="muted">{t("(change it afterwards, below)")}</span>
-            </label>
-            <label>
-              <input type="radio" checked={how === "own"} onChange={() => setHow("own")} />{" "}
-              {t("Its own recipe")}
-            </label>
-            {how === "own" && (
-              <>
-                <RecipeLinesEditor
-                  items={items}
-                  lines={lines}
-                  onChange={setLines}
-                  decimals={decimals}
-                  channels
+          {recipes && (
+            <fieldset className="size-recipe">
+              <legend className="muted">{t("What one serving of the size uses")}</legend>
+              <label>
+                <input type="radio" checked={how === "copy"} onChange={() => setHow("copy")} />{" "}
+                {t("The recipe of")}{" "}
+                <select
+                  aria-label={t("The recipe of")}
+                  value={copyFrom}
+                  onChange={(e) => setCopyFrom(e.target.value)}
+                  disabled={how !== "copy"}
+                >
+                  {onSale.map((v) => (
+                    <option key={v.id} value={v.id}>
+                      {namesFirst && v.name === product.name && first.trim()
+                        ? first.trim()
+                        : v.name}
+                    </option>
+                  ))}
+                </select>{" "}
+                <span className="muted">{t("(change it afterwards, below)")}</span>
+              </label>
+              <label>
+                <input type="radio" checked={how === "own"} onChange={() => setHow("own")} />{" "}
+                {t("Its own recipe")}
+              </label>
+              {how === "own" && (
+                <>
+                  <RecipeLinesEditor
+                    items={items}
+                    lines={lines}
+                    onChange={setLines}
+                    decimals={decimals}
+                    channels
+                  />
+                  <ServingCost lines={lines} items={items} decimals={decimals} />
+                  <NoCostYet lines={lines} items={items} />
+                </>
+              )}
+              <label>
+                <input type="radio" checked={how === "none"} onChange={() => setHow("none")} />{" "}
+                {t("It uses no stock, because")}{" "}
+                <input
+                  aria-label={t("Why it uses no stock")}
+                  value={noStock}
+                  maxLength={200}
+                  disabled={how !== "none"}
+                  onChange={(e) => setNoStock(e.target.value)}
                 />
-                <ServingCost lines={lines} items={items} decimals={decimals} />
-                <NoCostYet lines={lines} items={items} />
-              </>
-            )}
-            <label>
-              <input type="radio" checked={how === "none"} onChange={() => setHow("none")} />{" "}
-              {t("It uses no stock, because")}{" "}
-              <input
-                aria-label={t("Why it uses no stock")}
-                value={noStock}
-                maxLength={200}
-                disabled={how !== "none"}
-                onChange={(e) => setNoStock(e.target.value)}
-              />
-            </label>
-          </fieldset>
+              </label>
+            </fieldset>
+          )}
           <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
             <button className="btn-primary" onClick={save} disabled={busy} data-testid="size-save">
               {busy ? t("Saving…") : t("Add the size")}

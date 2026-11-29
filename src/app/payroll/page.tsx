@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getT } from "@/lib/i18n/server";
-import { has, requirePermission } from "@/lib/auth/session";
+import { has, requirePart, requirePermission } from "@/lib/auth/session";
 import { getAdvances, getPayrollRuns, getStaff } from "@/lib/db/staff";
 import { getCashOnHand } from "@/lib/db/books";
 import { tillForWrite } from "@/lib/place";
@@ -25,6 +25,7 @@ const BADGE: Record<string, string> = { draft: "badge warn", approved: "badge", 
  */
 export default async function PayrollPage() {
   const profile = await requirePermission("payroll.view");
+  requirePart(profile, "staff");
   const t = await getT();
   const canRun = has(profile, "payroll.run");
   const today = businessToday(profile.timezone);

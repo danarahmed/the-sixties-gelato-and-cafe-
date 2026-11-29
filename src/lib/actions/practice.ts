@@ -39,3 +39,9 @@ export async function stopPracticeAction(): Promise<void> {
   await practiseOn(false);
   redirect("/practice");
 }
+
+/** The screen open while practising (0125): a task only looked at is ticked by it. */
+export async function practiceSeenAction(path: string): Promise<void> {
+  if (!/^\/[a-z0-9/_-]{0,80}$/.test(path)) return;
+  await callRpc("practice_seen", { p_path: path });
+}

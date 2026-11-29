@@ -129,6 +129,7 @@ export function OptionsSheet({
               <button
                 key={v.variantId}
                 className={size?.variantId === v.variantId ? "variant-btn active" : "variant-btn"}
+                data-size={v.variantName}
                 aria-pressed={size?.variantId === v.variantId}
                 onClick={() => pickSize(v)}
               >

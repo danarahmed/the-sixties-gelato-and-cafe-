@@ -32,7 +32,13 @@ select set_business_part('reservations', true, 'We take bookings');
 insert into res select 'grill', jsonb_build_object('id', (save_kitchen_station(null, 'Bar') -> 'stations' -> 0 ->> 'id'));
 select test.throws($$select save_kitchen_station(null, 'bar')$$, 'There is a station called bar already', 'one of each name');
 
--- Courses and seats are kept with the lines.
+-- Courses and seats are kept with the lines only while the part is on (0124).
+select test.as_admin();
+select test.eq((select string_agg(coalesce(course::text, '-') || '/' || coalesce(seat::text, '-'), ',' order by position)
+                  from pos_tab_line where tab_id = pg_temp.tab('A')), '-/-,-/-',
+  'saved while courses were off: no course and no seat is kept');
+select test.act_as('cashier@example.com');
+select save_tab(pg_temp.tab('A'), pg_temp.ver(pg_temp.tab('A')), pg_temp.lines(2, 2, 1));
 select test.as_admin();
 select test.eq((select string_agg(coalesce(course::text, '-') || '/' || coalesce(seat::text, '-'), ',' order by position)
                   from pos_tab_line where tab_id = pg_temp.tab('A')), '2/2,1/-', 'each line keeps its course and seat');

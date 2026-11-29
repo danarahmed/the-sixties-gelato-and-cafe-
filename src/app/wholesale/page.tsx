@@ -2,7 +2,8 @@ import { redirect } from "next/navigation";
 import { PageIntro } from "@/components/PageIntro";
 import { Wholesale } from "@/components/wholesale/Wholesale";
 import { getT } from "@/lib/i18n/server";
-import { requirePart, requirePermission } from "@/lib/auth/session";
+import { has, requirePart, requirePermission } from "@/lib/auth/session";
+import { partOn } from "@/lib/auth/routes";
 import {
   getDeliveryNotes,
   getQuotes,
@@ -48,6 +49,8 @@ export default async function WholesalePage() {
         sizes={choices.sizes}
         items={choices.items}
         today={businessToday(profile.timezone)}
+        priceLists={partOn(profile.permissions, "price_lists")}
+        canSellAsIs={has(profile, "recipe.edit")}
       />
     </div>
   );

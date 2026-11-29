@@ -115,9 +115,11 @@ Plan a short window when the café is closed.
 | The menu on customers' phones (`0118`)                  | ✅ Applied by the owner in the SQL editor by 16 November; checked read-only that day: every table, column and function it makes is there                                                                                                                                                                                                                                                                                                         |
 | Orders sent from phones to the till (`0119`)            | ✅ Applied by the owner in the SQL editor by 16 November; checked read-only that day: every table, column and function it makes is there                                                                                                                                                                                                                                                                                                         |
 | Practice for each type of business (`0120`)             | ✅ Applied by the owner in the SQL editor by 16 November; checked read-only that day: every table, column and function it makes is there                                                                                                                                                                                                                                                                                                         |
-| Use-by, for a database that went on without it (`0121`) | ⏳ Waiting for the owner to apply it in the SQL editor, after `0120`                                                                                                                                                                                                                                                                                                                                                                             |
-| A fixed search_path for every function (`0122`)         | ⏳ Waiting for the owner to apply it in the SQL editor, after `0121`                                                                                                                                                                                                                                                                                                                                                                             |
-| citext out of the public schema (`0123`)                | ⏳ Waiting for the owner to apply it in the SQL editor, after `0122`                                                                                                                                                                                                                                                                                                                                                                             |
+| Use-by, for a database that went on without it (`0121`) | ✅ Applied by the owner in the SQL editor on 16 November; checked read-only: all 998 functions match a database built in order, one for one; the use-by columns, check and trigger are there                                                                                                                                                                                                                                                     |
+| A fixed search_path for every function (`0122`)         | ✅ Applied by the owner in the SQL editor on 16 November; checked read-only: no function is left without a fixed `search_path`, and the advisor's warning is gone                                                                                                                                                                                                                                                                                |
+| citext out of the public schema (`0123`)                | ✅ Applied by the owner in the SQL editor on 16 November; checked read-only: `citext` is in `extensions`, none of its functions is left in `public`, all 8 emails kept, and the advisor's warning is gone                                                                                                                                                                                                                                        |
+| Products and prices in every plan (`0124`)              | ⏳ To be applied by the owner in the SQL editor, after `0123`                                                                                                                                                                                                                                                                                                                                                                                    |
+| The practice café for the tutorials (`0125`)            | ⏳ To be applied by the owner in the SQL editor, after `0124`                                                                                                                                                                                                                                                                                                                                                                                    |
 
 ## 0. Before you start
 
@@ -4729,6 +4731,41 @@ of it, paste it into Supabase's **SQL Editor** → **New query**, **Run**.
 
 If it answers "must be owner of extension citext", nothing was changed: say so,
 and Supabase's support moves it (it is their add-on to move).
+
+## After `0124`
+
+Migration `0124` does three things the owner approved on 29 November (plan
+13, item 3, [`docs/TUTORIALS.md`](../TUTORIALS.md)):
+
+1. **Products and prices come with the till.** A café on the Starter plan
+   changes its own prices and adds its own products; they take no stock
+   ("Recipes are not in this plan"). Recipe lines, batch recipes and target
+   margins still need the recipes part (Complete and Business).
+2. **Courses and seats** are kept on a bill only while the courses part is on.
+3. **Practice follows what is on**: a person is given a tutorial only when
+   their role can do it, every part it needs is on, and its own switch is on
+   (loyalty, packing, deals, phone orders, the till lock …). The "change a
+   price" task asks for recipe editing, which changing a price needs.
+
+Nothing recorded changes. Rehearsed with `tests/sql/menu_for_every_plan.test.sql`
+and the whole SQL suite. Applied after `0123`: open
+`supabase/migrations/0124_menu_for_every_plan.sql` on GitHub, **Raw**, copy all
+of it, paste it into Supabase's **SQL Editor** → **New query**, **Run**.
+
+## After `0125`
+
+Migration `0125` gives the practice café what the tutorials practise with
+(plan 13): a customer on account (a hotel), a dollar rate a manager used, and
+a meal deal (an espresso and a croissant). It adds ten tasks for the till: a
+split payment, paid in dollars, a customer's points, a tip, a meal deal, the
+kitchen's screen, courses and seats, bills joined, a pre-order, and the
+customer's screen. Each is shown only where the café uses it, as `0124` says.
+A screen that is only looked at is ticked when it is opened while practising.
+
+Nothing recorded changes; a practice café made before gets these when it is
+made fresh (Practice → Start again). Applied after `0124`: open
+`supabase/migrations/0125_practice_tutorials.sql` on GitHub, **Raw**, copy all
+of it, paste it into Supabase's **SQL Editor** → **New query**, **Run**.
 
 ## Clearing the test records
 

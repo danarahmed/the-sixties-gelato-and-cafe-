@@ -2054,6 +2054,43 @@ enough to apply in one call). No table changes, and nothing recorded changes.
   hour of it: an hourly rate as it is, a day's over its hours, a month's over
   30 days of them).
 
+### The practice café for the tutorials (`0125`)
+
+- `practice_seed` (the earlier one kept as `practice_seed_0124`) adds to a new
+  practice café a customer on account (`Hotel Lana (practice)`), a USD
+  `fx_rate` of 1,500, and a deal (`Coffee and croissant`: an espresso and a
+  croissant, 3,500 on both ways of selling).
+- `practice_screen_seen (app_user_id, path, seen_at)`: a screen opened while
+  practising, written by `practice_seen(path)` (the app shell calls it on
+  each screen while practising); RLS on, no policy: only the function writes.
+- `practice_task_list` gains `split_pay`, `dollars`, `loyalty`,
+  `service_tip`, `deal_sale`, `kitchen_screen`, `courses`, `join_bills`,
+  `preorder`, `customer_screen`; `practice_task_met` (the earlier one kept as
+  `practice_task_met_0124`) ticks each from what the practice café holds
+  (two tenders on a sale, a tender in USD, a loyalty entry, a tip, a deal's
+  line, a ticket done, a line with a course, a bill moved, a pre-order, the
+  customer's screen seen).
+
+### Products and prices in every plan (`0124`)
+
+- `permission_part('recipe.edit')` is `menu`, a part of no plan of its own:
+  `part_on(b, 'menu')` is `part_on(b, 'till') or part_on(b, 'recipes')`, and
+  `part_label` names it ("Products and prices"). `production.record` stays
+  with `recipes`.
+- What only recipes do calls `require_part(b, 'recipes')` first, each the
+  earlier function kept as `…_0123`: `new_recipe_version`,
+  `change_product_recipe__run`, `cancel_scheduled_recipe__run`,
+  `set_modifier_recipe__run`, `save_batch_recipe__run`, `set_target_margin`.
+  Without recipes, `create_product__run` and `add_variant__run` refuse recipe
+  lines and give the size the reason "Recipes are not in this plan";
+  `save_modifier__run` refuses recipe lines.
+- `save_tab__run` drops a line's `course` and `seat` while `courses` is off.
+- Practice: `practice_task_parts(task)` (the parts a tutorial needs, besides
+  its permission's), `practice_task_switch_on(business, task)` (its own
+  switch), and `practice_task_shown(user, task, permission)` (the role, the
+  parts, the switch; the permission `owner` is the owner's alone), used by
+  `practice_tasks` and `practice_team`. `price` asks for `recipe.edit`.
+
 ### citext out of the public schema (`0123`)
 
 - The `citext` add-on (the type of `app_user.email`, its only use) moves from
