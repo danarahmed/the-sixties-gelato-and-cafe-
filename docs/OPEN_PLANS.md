@@ -1002,9 +1002,19 @@ owner. Made-up screens are never shown as the system.
 
 **In the order to do them:**
 
-1. **The brand's decision (the owner).** `docs/SELLING_PLAN.md`, question 3,
-   still open: a neutral product name with each café's own logo, or sold under
-   the owner's brand. Nothing below starts until the system has a name.
+1. **The brand's decision (the owner).** **Decided, 29 November 2026: OVIRA**,
+   the company's name: **O**perations **V**isible, **I**ntelligent **R**outines
+   **A**utomated. A company that automates the work businesses have always done
+   by hand; the café system is its first product ("OVIRA for Cafés", then for
+   bakeries, restaurants, suppliers), each café's own logo on its receipts as
+   now.
+   - **Domains, free that day (not yet bought, the owner's to buy):**
+     **ovira.app**, the main address ($9.99 the first year, then $15), and
+     **ovirahq.com** for email ($6.99, then $12.03); **getovira.com** free too.
+     ovira.com and ovira.io are taken.
+   - **Before it is fixed:** a lawyer's trademark search (a women's health
+     product called Ovira is believed to exist, in another trade), and the
+     Instagram handle.
 2. **The name and the message (Claude; free).** Names to choose from, checked
    that the domain is free; one sentence of what it is; what it does for each
    kind of business (café, bakery, restaurant, supplier) and for each role; in

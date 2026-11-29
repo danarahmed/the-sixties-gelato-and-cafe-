@@ -46,6 +46,10 @@ Whose name is on the app.
   - a neutral product name with each café's own logo (the receipt already
     prints each café's logo);
   - or keep your brand and sell it as yours.
+- **Decided (the owner, 29 November 2026):** the company is **OVIRA**
+  (Operations Visible, Intelligent Routines Automated), at ovira.app; the
+  system is sold under it, with each café's own logo on its receipts. See
+  `docs/OPEN_PLANS.md`, plan 14.
 
 ### 4. How you charge
 
