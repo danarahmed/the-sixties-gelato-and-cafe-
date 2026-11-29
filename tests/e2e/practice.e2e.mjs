@@ -18,8 +18,8 @@ console.log("▸ a cashier practises");
   await page.getByTestId("account-practice").getByRole("link").click();
   await page.waitForURL((u) => u.pathname === "/practice", { timeout: 10000 });
   check(
-    (await page.getByTestId("practice-task").count()) === 6,
-    "the Practice page lists a cashier's six tasks",
+    (await page.getByTestId("practice-task").count()) === 13,
+    "the Practice page lists a cashier's thirteen tasks (0125: the till's tutorials, each where the café uses it)",
   );
   await page.getByTestId("practice-start").click();
   await page.waitForURL((u) => u.pathname === "/pos", { timeout: 15000 });
@@ -68,7 +68,7 @@ console.log("▸ the owner sees who is ready");
   await open(page, "/practice");
   const name = last(`select full_name from app_user where email = 'cashier@example.com'`);
   const row = page.locator(`[data-testid="practice-member"][data-name="${name}"]`);
-  check(/1 of 6/.test((await row.textContent()) ?? ""), "the cashier: one of six done");
+  check(/1 of 13/.test((await row.textContent()) ?? ""), "the cashier: one of thirteen done");
   await ctx.close();
 }
 
