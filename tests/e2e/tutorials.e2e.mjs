@@ -372,11 +372,11 @@ async function addSize(page, name) {
     await tap(page, add.first());
 }
 /** The practice drawer opened, as counting it would find (prep, not filmed). */
-function openDrawer(who) {
+function openDrawer(who, counted = holds(who)) {
   const { branch } = cafe(who);
   practising(
     who,
-    `select open_cash_session(${holds(who)}, null, null, '${branch}', gen_random_uuid())`,
+    `select open_cash_session(${counted}, null, null, '${branch}', gen_random_uuid())`,
   );
 }
 
@@ -1081,7 +1081,7 @@ await record(
     await tap(page, page.locator(".pay-confirm"));
     await recorded(page);
   },
-  async () => openDrawer("cashier"),
+  async () => openDrawer("cashier", 50000),
 );
 
 await record("loyalty", "cashier", "/pos", async (page) => {
