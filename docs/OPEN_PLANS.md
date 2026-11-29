@@ -1112,6 +1112,53 @@ and Odoo reach Talabat this way.
    (docs/TUTORIALS.md), in the three languages; and the settings card, the
    owner's: the keys, the stores, on or off.
 
+**The questions for UrbanPiper (the owner emails them, 30 November).** Their
+answers decide whether, and how, steps 2 to 5 are done.
+
+A. **Coverage and price**
+
+1. Is Talabat Iraq live through UrbanPiper today, in Sulaymaniyah (and Erbil,
+   Baghdad)? Which other apps in Iraq do you connect (Toters, Lezzoo, Careem)?
+2. What does one café pay: setup, monthly per branch, contract length, a trial?
+3. Who pays: each café on its own, or us as the till maker for all our cafés?
+
+B. **Our till as a new connection (we make the till system)** 4. How does a new till system become certified: the steps, the time, any fee? 5. Staging (test) keys and a test Talabat store: how are they asked for? 6. One connection for all our cafés: each café with its own UrbanPiper
+account and keys, or one partner key for all? How is a café linked, and
+unlinked when it leaves? 7. Limits on calls (rate limits), and the formal API documentation and its
+versions.
+
+C. **Orders coming in** 8. The order message's fields: the store's id, UrbanPiper's order id, and
+**Talabat's own order number as printed on Talabat's statement**. 9. How each message is signed or authenticated, so we can refuse a forged one. 10. Resending: how often and for how long; can the same order come twice
+(and with which id to recognise it)? 11. How long the till has to accept an order before Talabat cancels it; can it
+be accepted automatically? 12. What comes with each order: item discounts and order discounts; **who
+paid each (the café or Talabat)**; whether it is a **Talabat Pro** order and
+the Pro discount's share; the delivery fee; packaging or other charges;
+tax; paid online or cash on delivery; the customer's note.
+
+D. **The order's status** 13. Which statuses Talabat takes from a till through you (accepted, refused,
+ready, picked up, delivered, cancelled), and the refusal reasons allowed. 14. Talabat's rider: do we receive when the rider is assigned, arrives and
+picks up? For the café's own riders, how it works. 15. A cancellation by Talabat or the customer after acceptance: is it sent to
+us, with its reason, and whether the café is still paid?
+
+E. **The money** 16. Does the order message, or any later message, give **the commission**, the
+payment fee, and the **payout** expected for the order? 17. **Refunds and adjustments made after delivery** (missing item, complaint):
+are they sent to us, with the order number and the amount charged to the
+café? 18. **Disputes:** do you show them, or are they only in Talabat's partner
+portal? 19. Is there a payouts or settlement report through your API, by order, that
+matches Talabat's statement?
+
+F. **The menu** 20. Talabat's limits on the menu sent through you: add-on groups (minimum and
+maximum choices), sizes, images (size, format), names in Arabic and
+Kurdish, descriptions. 21. A price for Talabat different from the café's: supported? 22. How long a menu change takes to show on Talabat; does Talabat approve it
+first? 23. Item and add-on availability (sold out, back), and hours for a section
+(breakfast): supported, and how fast?
+
+G. **The store** 24. Open, closed, busy (longer preparation time), holidays: can the till set
+them?
+
+H. **Reliability and support** 25. If our system does not answer, do orders still reach the Talabat tablet,
+or the café's UrbanPiper dashboard? Can the tablet stay as a fallback? 26. Your uptime, and support hours in Iraq's time zone, by email or WhatsApp? 27. Where order data is kept, and for how long.
+
 **The owner's concerns (29 November), and how each is met:**
 
 1. **Several cafés on the one database: never mixing their orders.**
