@@ -25,5 +25,15 @@ export const VIDEOS: Record<string, { seconds: number }> = {
   reports: { seconds: 14 },
 };
 
-export const videoSrc = (task: string) => `/help/videos/${task}.webm`;
+/**
+ * The languages each task is recorded in besides English, the app itself in
+ * that language (plan 13, item 2): <task>.<locale>.webm. A language not
+ * recorded yet plays the English recording, with captions in the person's.
+ */
+export const RECORDED_IN: Record<string, string[]> = {};
+
+export const videoSrc = (task: string, locale = "en") =>
+  locale !== "en" && RECORDED_IN[task]?.includes(locale)
+    ? `/help/videos/${task}.${locale}.webm`
+    : `/help/videos/${task}.webm`;
 export const captionsSrc = (task: string, locale: string) => `/api/captions/${task}/${locale}`;
