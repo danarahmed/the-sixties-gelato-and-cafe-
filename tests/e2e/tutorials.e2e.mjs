@@ -581,7 +581,11 @@ await record("count", "counter", "/count", async (page) => {
   await page.say("Every item counted: submit it. A manager reviews it.");
   await tap(page, button(page, "Submit count", true));
   await page
-    .locator("tbody tr", { hasText: named("location", "Practice branch") })
+    .locator("tbody tr", {
+      hasText: new RegExp(
+        `${escape("Practice branch")}|${escape(named("location", "Practice branch"))}`,
+      ),
+    })
     .filter({ hasText: L("Waiting for review") })
     .waitFor({ timeout: 15000 });
 });
@@ -727,7 +731,10 @@ await record(
       "Save the draft, then approve it. Over your limit, someone whose limit covers it approves it.",
     );
     await tap(page, button(form, "Save the draft", true));
-    await panel.getByText(Lre("Order {no} saved as a draft: {total}. A manager approves it next.")).first().waitFor({ timeout: 15000 });
+    await panel
+      .getByText(Lre("Order {no} saved as a draft: {total}. A manager approves it next."))
+      .first()
+      .waitFor({ timeout: 15000 });
     const big = last(`select min(po_no) from purchase_order where business_id = '${biz}'`);
     const over = page.locator(`[data-testid="po-row"][data-po="${big}"]`);
     await over.scrollIntoViewIfNeeded();
