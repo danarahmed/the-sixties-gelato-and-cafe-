@@ -1391,6 +1391,24 @@ is.
      - **AI (Claude) is kept as an option only**, for a café that wants a
        photo read even when it is poor: about 2 to 3 US cents a bill. The same
        checks apply to it.
+     - **Built so AI can be added later without rebuilding (the owner, 29
+       November).**
+       - The reading is one part with a fixed job: a photo in; out comes the
+         bill's fields, each with how sure it is:
+         - the Order Id;
+         - the lines (name, number, price);
+         - the subtotal, the fees, the discount, the total;
+         - cash or card.
+       - The till, the checks, the menu matching, the saving and the monthly
+         file use only those fields, and never ask which reader made them.
+       - So a reader is chosen in each café's settings: the on-till reader (the
+         first and the default), the printer box, or AI. Adding AI later is one
+         more reader behind the same door, under the same checks. Nothing else
+         changes.
+       - The AI's key would be the café's own, kept in its settings, never in
+         the code.
+       - The same door serves other papers later, read the same way: a
+         supplier's invoice, a delivery note, a card terminal's day slip.
    - **Nothing is lost if a step is missed.** The month's file (steps 1 and 2)
      puts right a missing or wrong discount, and lists any Talabat order the
      till has no sale for, for the manager to add.
