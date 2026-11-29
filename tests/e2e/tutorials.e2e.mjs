@@ -990,10 +990,10 @@ function hotelInvoice() {
     `select id from customer where business_id = '${biz}' and full_name = 'Hotel Lana (practice)'`,
   );
   const lines = JSON.stringify([{ variant_id: variant(biz, "Croissant", "Each"), qty: 20 }]);
-  const q = practising("manager", `select save_quote(null, '${cust}', '${lines}') ->> 'quote_id'`);
+  const q = practising("manager", `select save_quote(null, '${cust}', '${lines}') ->> 'id'`);
   practising(
     "manager",
-    `select set_quote_status('${q}', 'accepted'); select quote_to_invoice('${q}')`,
+    `select set_quote_status('${q}', 'accepted'); select quote_to_invoice('${q}', gen_random_uuid())`,
   );
 }
 
