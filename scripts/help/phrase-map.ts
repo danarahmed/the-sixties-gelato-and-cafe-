@@ -1,12 +1,14 @@
 /**
- * The screens' words, from English to Arabic and Kurdish, for the recorder of
- * the practice videos (tests/e2e/videos.e2e.mjs): it finds a button by its
- * English words and presses it in the language being recorded.
+ * For the tutorial recorder (tests/e2e/tutorials.e2e.mjs): the screens' words
+ * from English to Arabic and Kurdish, so it finds a button by its English
+ * words and presses it in the language being recorded; and each tutorial's
+ * captions, which it says as the screen reaches them.
  *
  *   npx vite-node -c vitest.config.ts scripts/help/phrase-map.ts > out.json
  */
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { phrasesIn } from "@/lib/i18n/phrases";
+import { TUTORIAL_CUES } from "@/lib/help/tutorials";
 
 const map: Record<string, Record<string, string>> = {};
 const en = getDictionary("en") as Record<string, string>;
@@ -18,4 +20,4 @@ for (const locale of ["ar", "ckb"]) {
     if (dict[key] && words[text] === undefined) words[text] = dict[key];
   map[locale] = words;
 }
-process.stdout.write(JSON.stringify(map));
+process.stdout.write(JSON.stringify({ words: map, cues: TUTORIAL_CUES }));

@@ -140,6 +140,7 @@ export function CountSheet({ countId, lines }: { countId: string; lines: SheetLi
               <td className="right">
                 <input
                   style={{ ...inputStyle, width: 130, textAlign: "right" }}
+                  data-item={l.itemId}
                   value={values[l.itemId] ?? ""}
                   onChange={(e) => {
                     setValues({ ...values, [l.itemId]: e.target.value });
