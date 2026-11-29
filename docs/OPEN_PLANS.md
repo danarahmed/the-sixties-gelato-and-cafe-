@@ -1112,6 +1112,70 @@ and Odoo reach Talabat this way.
    (docs/TUTORIALS.md), in the three languages; and the settings card, the
    owner's: the keys, the stores, on or off.
 
+**The owner's concerns (29 November), and how each is met:**
+
+1. **Several cafés on the one database: never mixing their orders.**
+   - Every record belongs to one café (`business_id`), and the database refuses
+     any person or call another café's rows (row-level security). This is how it
+     already sells to more than one café.
+   - Each café has its own UrbanPiper account and its own store numbers. An
+     incoming order is matched to its café only by the store number it carries
+     (`platform_store_map`, one store to one branch of one café, never two),
+     and only if it is signed with that café's own key, kept in that café's
+     settings.
+   - An order whose store is not known, or whose signature does not match, is
+     refused and recorded for the system's administrator. It is never put into
+     a café by guessing.
+   - Each café's menu items are matched to its own sizes
+     (`platform_product_map`). An item no café maps is held for the cashier.
+   - A test, before it goes live: two cafés, the same Talabat order number in
+     each, each landing in its own café only.
+2. **Talabat's kinds of money on one order.** Each part is kept apart on the
+   order (`platform_order`, designed in `0005`, its columns waiting since):
+   - the menu price;
+   - the item and order discounts;
+   - who paid for a discount, the café or Talabat (`merchant_funded_discount`,
+     `platform_funded_discount`, and `promotion.sponsor`);
+   - the delivery and service fees;
+   - the commission and the card fee;
+   - refunds, adjustments, and what Talabat should pay against what it paid.
+
+   **Talabat Pro** (its members' free delivery and discounts) is one of these
+   discounts, with Talabat as its payer or shared. A Pro order costs the café
+   only its own share, and the books show it as such: the sale at its menu
+   price, the café's share of the discount as a discount, Talabat's share as
+   money Talabat owes.
+
+3. **What UrbanPiper gives, and what it does not.**
+   - **Gives:** the order and its lines, the discounts and charges shown on the
+     order, how it was paid, and the cancellations.
+   - **Is not known to give, and is asked in step 1:** the commission, the
+     Talabat Pro share, and the refunds Talabat makes days later.
+   - **Not expected from it:** disputes. These are raised in Talabat's own
+     partner portal, between the café and Talabat. They stay there.
+   - So **the money is closed by Talabat's own statement**, as now; UrbanPiper
+     only makes sure every order is there, with its number and its discounts.
+4. **The statement audited, order by order (built with this plan).**
+   - The statement is read and matched to each order, as now.
+   - Each line is checked against what the order should pay. What the order
+     should pay is worked out, not typed: the price, less the café's discounts,
+     the commission at the agreed rate, and the fees.
+   - The agreed commission rate is kept for each café and each platform, with
+     the date it changed.
+   - Every difference becomes an issue (`reconciliation_issue`), with its amount:
+     - an order paid less than it should be;
+     - a commission above the agreed rate;
+     - a Pro discount charged to the café that Talabat should have paid;
+     - a refund on the statement with no cancelled order;
+     - an order missing from the statement;
+     - a line with no order.
+   - The manager marks each issue as disputed, with the case number Talabat
+     gives, or as accepted with a reason. A dispute won shows on a later
+     statement as an adjustment and closes its issue.
+   - A report gives, for each platform and each month: what was sold, what was
+     given away and who paid for it, the commission and fees, what was received,
+     and what is still in dispute.
+
 **The payout:** unchanged. Talabat's statement is still matched on Delivery
 platforms; with the orders arriving by themselves, every one has its number,
 so the matching only gets better. Talabat's commission is the same either way.
