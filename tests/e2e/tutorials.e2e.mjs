@@ -727,7 +727,7 @@ await record(
       "Save the draft, then approve it. Over your limit, someone whose limit covers it approves it.",
     );
     await tap(page, button(form, "Save the draft", true));
-    await panel.getByText(Lre("Order {no} saved as a draft")).first().waitFor({ timeout: 15000 });
+    await panel.getByText(Lre("Order {no} saved as a draft: {total}. A manager approves it next.")).first().waitFor({ timeout: 15000 });
     const big = last(`select min(po_no) from purchase_order where business_id = '${biz}'`);
     const over = page.locator(`[data-testid="po-row"][data-po="${big}"]`);
     await over.scrollIntoViewIfNeeded();
