@@ -664,7 +664,7 @@ await record("approve_count", "manager", "/count", async (page) => {
   await tap(page, page.getByRole("link", { name: L("Review") }).first());
   await page
     .getByTestId("count-review")
-    .or(page.getByText(Lre("Review — count")))
+    .or(page.getByText(Lre("Review — count of {when} by {who}")))
     .first()
     .waitFor({ timeout: 15000 });
   await wait(page, 800);
