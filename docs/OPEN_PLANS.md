@@ -22,6 +22,7 @@ Checked so far: plan 7, plan 1 (7 November), plan 11, plan 3, plan 8 (8 November
 **Plan 13** (what the owner finds while checking) is open: things are added as the owner says them, and none is started until the owner says "start".
 **Plan 14** (marketing and the brand, 17 November) is new and not yet checked: given when the owner asks for "the marketing plan".
 **Plan 15** (Talabat through UrbanPiper, 29 November) is kept for later: not started until the owner says so, and its first step is the owner's question to UrbanPiper.
+**Plan 16** (Talabat's monthly statements read in full, 29 November) is kept for later: not started until the owner says so. It needs nothing from UrbanPiper.
 
 The steps across the plans, in the order they are done (the owner, 8 November:
 the technical side and the system's logic first; what is not technical is kept
@@ -1249,6 +1250,124 @@ so the matching only gets better. Talabat's commission is the same either way.
 - Deliverect, which sits between apps and tills the same way.
 - Talabat's own connection for tills: Talabat approves till makers, which is
   harder for a single café's system.
+
+## 16. Talabat's monthly statements read in full (29 November 2026)
+
+**Kept for later, at the owner's word (29 November): not started until the owner
+says so. Needs nothing from UrbanPiper:** it works from the files Talabat sends
+each month.
+
+**What Talabat sends each month (October 2026, read on 29 November):**
+
+- the **Detailed report** (Excel): one line for each order, 53 columns;
+- the **balance summary** (PDF): earnings, expenses, what Talabat owes;
+- the **statement of account** (PDF): the month's debits and credits;
+- an **invoice** for each paid service (for example TBGH-00174709, premium
+  listing).
+
+**What October's showed (129 orders, from 21 to 31 October):**
+
+- **The menu value, 2,322,500, left the café 871,995 before the month's
+  charges (37.5%), and 471,263 after them.**
+- **Discounts paid by the café: 1,053,200, 45% of the menu value.** 103 orders
+  had a 50% voucher. The café paid it all on 117 orders, and Talabat paid only
+  35,938. This is the largest cost, larger than the commission.
+- **Commission:** 336,908, 26% on every order, of the value after the café's
+  discount.
+- **Talabat Pro:** 40,000 (27 orders, 400 to 2,000 each); the customer paid no
+  delivery fee.
+- **Cash handling:** 6,397 (0.5% of cash orders; cards none).
+- **The month's charges: 402,457.**
+  - registration: 100,000;
+  - tablet: 200,000;
+  - premium listing: 84,607;
+  - sponsored deals: 17,850.
+- **The documents disagree.**
+  - Commission: 336,908 against 332,228.
+  - What is owed: 471,263 against 475,943 against 675,943.
+  - The statement's first page leaves out the 200,000 tablet fee that its own
+    lines include.
+  - The 4,680 between them is one charged-cancelled order (4689139816): its
+    commission was charged and nothing was paid.
+  - One order (4681499187) was given a 115% discount, a total of −2,750, and was
+    still charged handling.
+  - A few cash orders were charged a handling fee other than 0.5%.
+
+**Today the system:**
+
+- records a Talabat sale at Talabat's menu price, typed with its order number;
+- matches a pasted statement by order number, payout, commission and fees.
+
+The voucher is not entered. **The sales and profit reports therefore show
+Talabat at full price: about 1,053,200 more than was earned in October.** The
+Detailed report, two tables side by side and 53 columns, cannot be read as it
+is.
+
+**To build, in the order to do them:**
+
+1. **Read Talabat's Detailed report as it comes.**
+   - Its order table is found by its headings, beside the summary table.
+   - Each column goes to its place on the order (`platform_order`, its columns
+     designed in `0005`):
+     - the subtotal;
+     - the delivery and service fees, which are the customer's, collected by
+       Talabat;
+     - the café's and Talabat's share of each voucher;
+     - Pro's share and Pro's charge;
+     - the partial refunds and their reason;
+     - the commissionable value;
+     - the commission;
+     - the handling fee;
+     - the net payment for the order.
+   - A file not from this café (another branch id) is refused.
+   - Reading the same file twice changes nothing.
+2. **Each Talabat sale put right from it.**
+   - The café's share of the voucher becomes the sale's discount, so the
+     sales, the margin and the reports are what was earned.
+   - Talabat's share of the voucher becomes money Talabat owes.
+   - The commission, the handling fee and the Pro charge each go to their own
+     expense account.
+   - A sale with no line in the file, or a line with no sale, is listed.
+   - **The till's order number must be Talabat's own order id** (ten digits,
+     4669855420): to confirm with the owner that the tablet shows the same.
+3. **The month's charges booked from Talabat's invoices.**
+   - Each charge to its own account, with the invoice number:
+     - registration and tablet as one-time costs;
+     - premium listing and sponsored deals as advertising.
+   - The statement of account is reconciled as one balance with Talabat: what
+     Talabat owes, less its charges, against what it transferred.
+4. **Every order checked, its differences listed to dispute (as plan 15, 4):**
+   - the commission not at the agreed rate (26%, kept with its date);
+   - the handling fee not 0.5% of a cash order;
+   - a Pro charge on an order that is not Pro;
+   - a charged-cancelled order;
+   - a negative total;
+   - a partial refund owed by the café;
+   - totals that differ between the Detailed report, the balance summary and
+     the statement of account.
+5. **The real profit of each Talabat order.**
+   - From each order: the menu value; less the cost to make each item, from its
+     recipe; less its packaging; less the café's discount; less the commission,
+     handling and Pro.
+   - **What a campaign leaves:** for the 50% voucher, the orders and sales it
+     brought against what it cost.
+   - **An order made at a loss is shown as one.**
+6. **What the orders show:**
+   - the hours and days they come (October: 19:00 to 23:00, Thursday most);
+   - the areas they come from (Rizgari, Darwaza City, Sarchnar, Bakrajo);
+   - the average order, and what the customer paid.
+
+   For the staff schedule, the menu and Talabat's advertising.
+
+7. **The tutorial:** "Talabat's month: the statement read and checked", in the
+   three languages (docs/TUTORIALS.md).
+
+**What it is worth:**
+
+- October's Talabat profit was overstated by about 1,053,200.
+- The 50% campaign cost the café more than the commission did.
+- The 4,680 charged on a cancelled order is recoverable.
+- The documents' differences go back to Talabat with figures, not guesses.
 
 **Beyond the plans:** `docs/LIMITATIONS.md` lists many small "what it does
 not do" points for each part (most minor; the large ones are in plans 6, 7 and
