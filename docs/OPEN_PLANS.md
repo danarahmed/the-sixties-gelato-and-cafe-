@@ -1343,41 +1343,54 @@ is.
      - The items are chosen on Talabat's own menu, with Talabat's prices.
      - The till shows the bill's total beside its own. If they differ, the
        cashier sees it before saving.
-   - **The bill read from a photo (recommended, 29 November).**
-     - The cashier photographs the tablet's printed bill with the till's
-       camera (or a phone). The system reads it with Claude, Anthropic's AI,
-       and fills in the sale:
-       - the Order Id;
-       - the items and their prices;
-       - the subtotal, the fees and the discount;
-       - the total, and cash or card.
-     - The cashier checks it and saves: one photo and one tap, instead of
-       typing.
-     - **What is read is checked before it is shown:**
+   - **The bill read from a photo, without AI (the owner's choice, 29
+     November: accurate, not only done).**
+     - **Read on the till itself:**
+       - Text recognition runs in the browser (open-source OCR, Tesseract).
+       - Nothing is sent anywhere, so no running cost.
+       - It works offline.
+     - The photo is taken inside a frame drawn on the camera. A blurred, dark
+       or tilted photo is refused at once, with "take it again".
+     - **The bill's fixed layout is read by rules, not guessed:**
+       - Talabat's number (#510);
+       - the date and time;
+       - the ten-digit Order Id under it;
+       - cash or card;
+       - each line: its price, its name, and its "× n";
+       - the subtotal;
+       - the delivery fee and the service fee;
+       - the discount;
+       - the total.
+       - The Kurdish and Arabic labels are known words in fixed places.
+     - **Item names are matched only against the café's own Talabat menu**, a
+       short list, never free text. A name read with a letter wrong is still
+       matched, because only one menu item is close to it. When two items are
+       equally close, the cashier chooses.
+     - **Nothing is saved unless every check passes:**
+       - the Order Id is ten digits and not used before;
+       - the date is today's;
+       - each line's price is that item's Talabat price, times its number;
        - the lines add up to the subtotal;
-       - the subtotal, plus the fees, less the discount, is the total;
-       - the Order Id is ten digits and not used before.
-       - If anything does not add up, the cashier is shown what and fixes it.
-     - **Talabat's item names are matched to the menu once.** The first time an
-       item is seen, the cashier chooses which product and size it is; after
-       that it is matched by itself.
-     - **The photo is not kept.** The customer's name on it is not stored;
-       only the order is.
-     - **Needs:**
-       - an Anthropic API key, the owner's, in the system's settings, never in
-         the code;
-       - a camera on the till's device;
-       - the internet (offline, the cashier types as before).
-     - **Cost:** about 2 to 3 US cents a bill with Claude Opus 5.5, the model
-       Anthropic recommends, at low effort. At October's pace (about 13 orders
-       a day), about $8 to $10 a month. A smaller model (Claude Haiku 5.5) costs
-       a fraction of a cent a bill, if the owner chooses it after trying both
-       on real bills.
-     - **Not chosen:**
-       - Catching what the tablet sends to its printer: it depends on how each
-         tablet is set up, and breaks when Talabat changes it.
-       - Reading Talabat's partner portal by a robot: against Talabat's terms.
-       - Talabat's own API: only for the till makers it approves.
+       - the subtotal, plus the fees, less the discount, is the total.
+
+       What fails is shown to the cashier, marked, to fix. The system never
+       guesses a number to make the sums agree.
+
+     - **Accuracy is measured before it is used.**
+       - The owner gives 30 to 50 photos of real bills.
+       - It is used only if every bill that passes the checks is right, with
+         no exception, and most bills pass with nothing to fix.
+       - Every bill corrected by a cashier afterwards is counted, so its
+         accuracy is known month by month.
+     - **The most exact way, where the tablet prints over Wi-Fi:** a small box
+       on the café's network takes the place of the printer's address. It
+       reads the bill's exact text, with no camera and no recognition, passes
+       it on to the printer, and sends the order to the till. It depends on how
+       each café's tablet prints, so it is offered where that is so, after
+       testing.
+     - **AI (Claude) is kept as an option only**, for a café that wants a
+       photo read even when it is poor: about 2 to 3 US cents a bill. The same
+       checks apply to it.
    - **Nothing is lost if a step is missed.** The month's file (steps 1 and 2)
      puts right a missing or wrong discount, and lists any Talabat order the
      till has no sale for, for the manager to add.
