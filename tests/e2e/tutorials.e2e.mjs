@@ -1266,7 +1266,8 @@ await record("preorder", "cashier", "/pos", async (page) => {
     page.getByTestId("preorder-name"),
     T({ en: "Shilan", ar: "شيلان", ckb: "شیلان" }),
   );
-  await type(page, page.getByTestId("preorder-time"), "1730");
+  await page.getByTestId("preorder-day").hover().catch(() => {});
+  await wait(page, 1200);
   await page.say("Take the deposit: the rest is paid when they collect it.");
   await type(page, page.getByTestId("preorder-deposit"), "2000");
   await tap(page, page.getByTestId("preorder-take"));
