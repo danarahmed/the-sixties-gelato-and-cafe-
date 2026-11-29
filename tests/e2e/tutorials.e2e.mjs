@@ -1201,12 +1201,13 @@ await record(
     await tap(page, page.locator(".table-tile", { hasText: "Table 1" }));
     await tap(page, tile(page, "Croissant"));
     await tap(page, tile(page, "Espresso"));
-    const courses = page.getByLabel(L("Course"));
-    await choose(page, courses.nth(0), "1");
-    await choose(page, courses.nth(1), "2");
-    const seats = page.getByLabel(L("Seat"));
-    await choose(page, seats.nth(0), "1");
-    await choose(page, seats.nth(1), "1");
+    // Each line's note opens its course and seat.
+    for (const [i, course] of [[0, "1"], [1, "2"]]) {
+      await tap(page, page.getByRole("button", { name: L("Add a note") }).nth(i));
+      await choose(page, page.getByLabel(L("Course")).first(), course);
+      await choose(page, page.getByLabel(L("Seat")).first(), "1");
+      await tap(page, button(page, "OK", true));
+    }
     await page.say("Send course 1: only the starters go to the kitchen.");
     await tap(page, page.getByRole("button", { name: Lre("Send course {n}") }).first());
     await wait(page, 1500);
