@@ -1076,7 +1076,7 @@ and Odoo reach Talabat this way.
      their connector lists Talabat Iraq; this is not confirmed by UrbanPiper.
    - Their price for one café, and for more branches later.
    - Whether they take a new till system (ours) for certification, and how
-     long it takes. Their contact for tills: pos.support@urbanpiper.com.
+     long it takes. Their support email: support@urbanpiper.com (their help centre); pos.support@urbanpiper.com, for till makers, is not confirmed.
    - That the café's Talabat account can be linked to UrbanPiper.
 2. **Access for the build.** UrbanPiper's test (staging) keys, and their
    developer pages (api-docs.urbanpiper.com) reachable from Claude's working
