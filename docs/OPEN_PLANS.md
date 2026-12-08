@@ -1048,6 +1048,29 @@ owner. Made-up screens are never shown as the system.
      (no company or page found under any of them); **Ivreya** (free, but close
      to Ivrea, an Italian town). Names built on "Ovir-" (Ovirena, Ovirao) are
      free too but kept away from: too close to the existing Ovira.
+   - **Names whose letters say what the system does** (the owner asked for
+     a meaning, as OVIRA had; each .com free on 8 December, nothing found
+     under the name):
+     - **ORVISKA**: Operations, Records, Venues, Inventory, Sales, Kitchen,
+       Accounts (recommended);
+     - **ORVEYRA**: Operations, Records, Venues, Efficiency, Yield, Reports,
+       Automation;
+     - **ORVIREA**: Operations, Records, Venues, Inventory, Reports, Expenses,
+       Automation;
+     - **ORVESKA**: Operations, Records, Venues, Expenses, Stock, Kitchen,
+       Accounts;
+     - **SORVISA**: Sales, Orders, Records, Venues, Inventory, Staff, Accounts;
+     - **VORSIKA**: Venues, Orders, Records, Sales, Inventory, Kitchen,
+       Accounts;
+     - **KOVIRSA**: Kitchen, Orders, Venues, Inventory, Records, Sales,
+       Accounts;
+     - **ORVEYLA**: Operations, Records, Venues, Expenses, Yield, Ledger,
+       Accounts;
+     - **OLVEYRA**: Orders, Ledger, Venues, Expenses, Yield, Reports, Accounts;
+     - **SORVEKA**: Sales, Orders, Records, Venues, Expenses, Kitchen,
+       Accounts.
+     Left out: Okriva and Sokriva (close to Slavic words for blaming and
+     hiding).
    - **Before it is fixed:** a trademark search on the chosen name, and the
      Instagram handle.
    - The company's name is still the café system's maker; the system is its
