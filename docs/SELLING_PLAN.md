@@ -59,6 +59,50 @@ Whose name is on the app.
   - a free trial, for example 30 days.
 - **Then the system needs** to know each café's plan and payment, and to
   limit a café whose payment has stopped.
+  - **Built (0108, 0109):** each café's plan on the administrators' page
+    (Settings → Businesses and plans), and its "paid until" day; 7 days'
+    grace after it, then read-only, then closed. Any period is a "paid until"
+    date, so monthly, three months, six months or a year needs nothing new.
+
+#### The prices (proposed 8 December 2026; the owner to change)
+
+**Not decided.** A starting point, to be tried with the first cafés and
+looked at again after six months.
+
+**Others in Iraq (their own sites, December 2026):**
+
+- Enab (Sulaymaniyah): a menu with ordering, 25,000 IQD a month; with a till
+  and sales reports, 50,000 IQD a month.
+- Mabiaati: a till program, 350,000 IQD once, no monthly fee.
+- Foodics (the region's large system): about $53–70 a month and up, about
+  80,000–105,000 IQD.
+
+These are mostly tills or menus. OVIRA is a till with stock, recipes, buying,
+staff, payroll and the books, so it is priced above a simple till and close
+enough to the local prices that cafés here say yes.
+
+**What it costs to run:** Supabase Pro and Vercel Pro, about $45 a month
+(about 68,000 IQD), the same for one café or ten. One café on Complete covers
+it.
+
+**In dinars, the way cafés here pay:**
+
+| Plan | What it has | Monthly | 3 months (5% off) | 6 months (10% off) | A year (2 months free) |
+|---|---|---|---|---|---|
+| **Starter** | The till, products and prices, the menu on phones; one branch | 50,000 | 140,000 | 270,000 | 500,000 |
+| **Complete** | Starter, and stock, recipes, buying, staff, payroll, the books, reports; one branch | 100,000 | 285,000 | 540,000 | 1,000,000 |
+| **Business** | Everything: branches, a central kitchen, the restaurant and supplier parts | 175,000 | 500,000 | 945,000 | 1,750,000 |
+| Each branch more | On the Business plan | 75,000 | 215,000 | 405,000 | 750,000 |
+
+- **Setting up and training, once:** about 150,000 IQD, for the first visit
+  (the café's details, staff, menu, stock, the first shift with them). Not
+  charged to the first friendly cafés.
+- **Three months, six months and a year are paid at the start;** that is why
+  they cost less.
+- **The first one or two cafés:** a free first month, for honest feedback and
+  the right to name them to other cafés.
+- **Paid outside the system** (cash or transfer); the administrator then sets
+  the "paid until" day.
 
 ### 5. Support and responsibility
 
