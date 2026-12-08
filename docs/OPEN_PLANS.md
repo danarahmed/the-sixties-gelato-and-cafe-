@@ -987,23 +987,43 @@ worked on together. Given back when the owner asks for "the checking plan".
      Today's tasks are one short video of the usual way each (8 to 21
      seconds). Drawn up role by role, so that each person sees their own.
 
-4. **Each delivery platform as its own account in the books** (8 December;
-   not started).
+4. **Each delivery platform kept like a supplier or a customer on account**
+   (8 December; the owner chose this way over an account per platform; not
+   started).
    - **Today:** Delivery platforms already shows what each platform owes (its
      orders, the oldest, the amount), but the books keep one account for all of
-     them, 1100 Platform receivable. The balance sheet and the trial balance
-     show one total.
-   - **To do:** each platform its own account under 1100 (for example 1101
-     Talabat, 1102 Lezzoo), made by itself when a platform is added. A sale, a
-     payout, a commission and a refund go to that platform's account.
-   - **Shown:** the balance sheet and the trial balance list each platform
-     under Platform receivable, with 1100 as their total; an account's ledger
-     shows one platform's money only.
-   - **The check "Do the books tie?"** compares each platform's orders waiting
-     with its own account, and names the platform when they differ.
-   - **What is already recorded** is moved to each platform's account once,
-     by its orders, with a journal that says why; nothing is lost and the
-     total stays the same.
+     them, 1100 Platform receivable, with no statement for each platform.
+   - **The rule:** a platform collects the customers' money and owes it to the
+     café, so it is a receivable, not a supplier. It also charges the café
+     (commission, fees, advertising, the tablet) and takes those charges out of
+     what it pays; its contract allows this, so both sides are kept in one
+     balance for the platform: "Talabat owes us X".
+   - **How:** 1100 stays the one control account in the books. Each platform
+     is a party with its own ledger under it, as each supplier and each
+     customer on account already has. The chart of accounts does not grow with
+     each platform, and the balance sheet shows one line, opened to each
+     platform.
+   - **Each platform's statement of account:**
+     - owed to the café: each order at its menu price, and the platform's share
+       of the discounts it pays for (Talabat Pro, its own vouchers);
+     - taken off: commission, the handling fee, refunds, advertising and
+       premium listing, the tablet and registration;
+     - paid: each payout;
+     - the balance after every line.
+   - **Ageing:** what each platform owes by 0–30, 31–60, 61–90 and over 90
+     days, and a warning when a platform pays late.
+   - **The books:** the sale at its full price; the commission and fees as a
+     selling expense, not taken off the sales; the café's own discounts as
+     discounts; the platform's share as money it owes. No platform is also kept
+     as a supplier: its bills go on its own statement, so nothing is counted
+     twice.
+   - **"Do the books tie?"** compares the platforms' ledgers with 1100, and
+     each platform's orders waiting with its own balance, naming the platform
+     when they differ.
+   - **What is already recorded** is put on each platform's ledger once, by its
+     orders and payouts; the total in 1100 stays the same.
+   - **With plan 16:** each month the platform's own statement is matched to
+     this statement line by line, and each difference becomes a dispute.
 
 ## 14. Marketing and the brand (17 November 2026)
 
