@@ -46,10 +46,10 @@ Whose name is on the app.
   - a neutral product name with each café's own logo (the receipt already
     prints each café's logo);
   - or keep your brand and sell it as yours.
-- **Decided (the owner, 29 November 2026):** the company is **OVIRA**
-  (Operations Visible, Intelligent Routines Automated), at ovira.app; the
-  system is sold under it, with each café's own logo on its receipts. See
-  `docs/OPEN_PLANS.md`, plan 14.
+- **Decided (the owner, 29 November 2026):** the system is sold under the
+  company's own name, with each café's own logo on its receipts. The name
+  OVIRA was **dropped on 8 December** (its .com taken, other companies under
+  it); a new name is being chosen. See `docs/OPEN_PLANS.md`, plan 14.
 
 ### 4. How you charge
 
@@ -77,7 +77,7 @@ looked at again after six months.
 - Foodics (the region's large system): about $53–70 a month and up, about
   80,000–105,000 IQD.
 
-These are mostly tills or menus. OVIRA is a till with stock, recipes, buying,
+These are mostly tills or menus. The system is a till with stock, recipes, buying,
 staff, payroll and the books, so it is priced above a simple till and close
 enough to the local prices that cafés here say yes.
 

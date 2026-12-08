@@ -1038,19 +1038,20 @@ owner. Made-up screens are never shown as the system.
 
 **In the order to do them:**
 
-1. **The brand's decision (the owner).** **Decided, 29 November 2026: OVIRA**,
-   the company's name: **O**perations **V**isible, **I**ntelligent **R**outines
-   **A**utomated. A company that automates the work businesses have always done
-   by hand; the café system is its first product ("OVIRA for Cafés", then for
-   bakeries, restaurants, suppliers), each café's own logo on its receipts as
-   now.
-   - **Domains, free that day (not yet bought, the owner's to buy):**
-     **ovira.app**, the main address ($9.99 the first year, then $15), and
-     **ovirahq.com** for email ($6.99, then $12.03); **getovira.com** free too.
-     ovira.com and ovira.io are taken.
-   - **Before it is fixed:** a lawyer's trademark search (a women's health
-     product called Ovira is believed to exist, in another trade), and the
+1. **The brand's decision (the owner).** OVIRA was chosen on 29 November and
+   **dropped on 8 December 2026**: ovira.com is taken and other companies use
+   the name. **A new name is being chosen**: one that looks like OVIRA, made
+   up, with its .com free and no company found under it.
+   - **Names found free on 8 December** (the .com about $11.90 a year; none
+     bought, the owner's to buy; free that day, which can change):
+     **Orveyra**, **Orvirea**, **Olveyra**, **Orvenna**, **Orveyla**
+     (no company or page found under any of them); **Ivreya** (free, but close
+     to Ivrea, an Italian town). Names built on "Ovir-" (Ovirena, Ovirao) are
+     free too but kept away from: too close to the existing Ovira.
+   - **Before it is fixed:** a trademark search on the chosen name, and the
      Instagram handle.
+   - The company's name is still the café system's maker; the system is its
+     first product, each café's own logo on its receipts as now.
 2. **The name and the message (Claude; free).** Names to choose from, checked
    that the domain is free; one sentence of what it is; what it does for each
    kind of business (café, bakery, restaurant, supplier) and for each role; in
