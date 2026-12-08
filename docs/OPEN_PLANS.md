@@ -21,8 +21,8 @@ Checked so far: plan 7, plan 1 (7 November), plan 11, plan 3, plan 8 (8 November
 **Plan 12** (running it every day, 17 November) is new and not yet checked: given when the owner asks for "the running plan".
 **Plan 13** (what the owner finds while checking) is open: things are added as the owner says them, and none is started until the owner says "start".
 **Plan 14** (marketing and the brand, 17 November) is new and not yet checked: given when the owner asks for "the marketing plan".
-**Plan 15** (Talabat through UrbanPiper, 29 November) is kept for later: not started until the owner says so, and its first step is the owner's question to UrbanPiper.
-**Plan 16** (Talabat's monthly statements read in full, 29 November) is kept for later: not started until the owner says so. It needs nothing from UrbanPiper, and it is how a café that does not use UrbanPiper works with Talabat.
+**Plan 15** (Talabat through UrbanPiper) was **dropped on 8 December 2026**: the owner does not work with UrbanPiper. Its number is not reused.
+**Plan 16** (Talabat's monthly statements read in full, 29 November) is kept for later: not started until the owner says so. It needs no other company: it is how the cafés work with Talabat.
 
 The steps across the plans, in the order they are done (the owner, 8 November:
 the technical side and the system's logic first; what is not technical is kept
@@ -1050,212 +1050,11 @@ owner. Made-up screens are never shown as the system.
 of Higgsfield when wanted ($39), and the designer's fee. The rest is Claude's
 work and the owner's time.
 
-## 15. Talabat orders straight into the till, through UrbanPiper (29 November 2026)
-
-**Kept for later, at the owner's word (29 November): not started until the owner
-says so.**
-
-**Today:**
-
-- Talabat is a delivery platform in the system: its own prices, packaging,
-  button on the till, order numbers and statements.
-- An order still arrives on Talabat's tablet. The cashier types it into the
-  till with its Talabat number, and the payout is matched to the sale by that
-  number (Delivery platforms).
-- So the books are right, but each order is typed twice, and a slip is possible.
-
-**UrbanPiper** sits between delivery apps (Talabat among them) and a till: it
-passes each order into the till, the order's status back to Talabat, and keeps
-Talabat's menu, prices and what is sold out the same as the till's. Foodics
-and Odoo reach Talabat this way.
-
-**In the order to do them:**
-
-1. **The owner asks UrbanPiper (before anything is paid or built).**
-   - Whether they serve Talabat in Iraq, in Sulaymaniyah. A third party says
-     their connector lists Talabat Iraq; this is not confirmed by UrbanPiper.
-   - Their price for one café, and for more branches later.
-   - Whether they take a new till system (ours) for certification, and how
-     long it takes. Their support email: support@urbanpiper.com (their help centre); pos.support@urbanpiper.com, for till makers, is not confirmed.
-   - That the café's Talabat account can be linked to UrbanPiper.
-2. **Access for the build.** UrbanPiper's test (staging) keys, and their
-   developer pages (api-docs.urbanpiper.com) reachable from Claude's working
-   environment (the network setting; it could not be read on 29 November).
-3. **Built (Claude), each part tested before the next:**
-   1. **The places and the menu sent to UrbanPiper:**
-      - each branch as an UrbanPiper store;
-      - categories, products, sizes, add-ons with their groups;
-      - Talabat's own prices, already kept apart in the system.
-      - Sent again when the menu or a price changes, and on demand.
-   2. **Orders received:**
-      - A web address for UrbanPiper's order message, checked to be
-        UrbanPiper's (its signature or key), never trusted otherwise.
-      - Each order becomes a Talabat sale: its Talabat number, its lines and
-        add-ons, Talabat's packaging, paid through the platform, as typed today.
-      - Kept once only: the same order sent twice is the same sale (the keyed
-        writes already do this).
-      - An order for something not on the menu is held for the cashier, not
-        guessed.
-   3. **The order's status sent back:** accepted (or refused, with the
-      reason), ready, out; a cancellation from Talabat voids the sale with
-      its reason. The till shows a new Talabat order the way it shows orders
-      from phones (`0119`): accept or decline, with a sound.
-   4. **Sold out:** an item or a size marked off in the system goes off on
-      Talabat, and on again; the store paused when the café is closed.
-   5. **When it fails:**
-      - UrbanPiper sends an order again when the till did not answer.
-      - The till asks for missed orders (their "retry" request).
-      - A manager is warned of an order not handled in a few minutes.
-      - The Talabat tablet stays at hand as the fallback.
-4. **Certification (UrbanPiper's).** Their test orders, menu and status checks
-   on staging, then the switch to the live keys.
-5. **Tutorials.** "A Talabat order on the till" added to the list
-   (docs/TUTORIALS.md), in the three languages; and the settings card, the
-   owner's: the keys, the stores, on or off.
-
-**The questions for UrbanPiper (the owner emails them, 30 November).** Their
-answers decide whether, and how, steps 2 to 5 are done.
-
-A. **Coverage and price**
-
-1. Is Talabat Iraq live through UrbanPiper today, in Sulaymaniyah (and Erbil,
-   Baghdad)? Which other apps in Iraq do you connect (Toters, Lezzoo, Careem)?
-2. What does one café pay: setup, monthly per branch, contract length, a trial?
-3. Who pays: each café on its own, or us as the till maker for all our cafés?
-
-B. **Our till as a new connection (we make the till system)** 4. How does a new till system become certified: the steps, the time, any fee? 5. Staging (test) keys and a test Talabat store: how are they asked for? 6. One connection for all our cafés: each café with its own UrbanPiper
-account and keys, or one partner key for all? How is a café linked, and
-unlinked when it leaves? 7. Limits on calls (rate limits), and the formal API documentation and its
-versions.
-
-C. **Orders coming in** 8. The order message's fields: the store's id, UrbanPiper's order id, and
-**Talabat's own order number as printed on Talabat's statement**. 9. How each message is signed or authenticated, so we can refuse a forged one. 10. Resending: how often and for how long; can the same order come twice
-(and with which id to recognise it)? 11. How long the till has to accept an order before Talabat cancels it; can it
-be accepted automatically? 12. What comes with each order: item discounts and order discounts; **who
-paid each (the café or Talabat)**; whether it is a **Talabat Pro** order and
-the Pro discount's share; the delivery fee; packaging or other charges;
-tax; paid online or cash on delivery; the customer's note.
-
-D. **The order's status** 13. Which statuses Talabat takes from a till through you (accepted, refused,
-ready, picked up, delivered, cancelled), and the refusal reasons allowed. 14. Talabat's rider: do we receive when the rider is assigned, arrives and
-picks up? For the café's own riders, how it works. 15. A cancellation by Talabat or the customer after acceptance: is it sent to
-us, with its reason, and whether the café is still paid?
-
-E. **The money** 16. Does the order message, or any later message, give **the commission**, the
-payment fee, and the **payout** expected for the order? 17. **Refunds and adjustments made after delivery** (missing item, complaint):
-are they sent to us, with the order number and the amount charged to the
-café? 18. **Disputes:** do you show them, or are they only in Talabat's partner
-portal? 19. Is there a payouts or settlement report through your API, by order, that
-matches Talabat's statement?
-
-F. **The menu** 20. Talabat's limits on the menu sent through you: add-on groups (minimum and
-maximum choices), sizes, images (size, format), names in Arabic and
-Kurdish, descriptions. 21. A price for Talabat different from the café's: supported? 22. How long a menu change takes to show on Talabat; does Talabat approve it
-first? 23. Item and add-on availability (sold out, back), and hours for a section
-(breakfast): supported, and how fast?
-
-G. **The store** 24. Open, closed, busy (longer preparation time), holidays: can the till set
-them?
-
-H. **Reliability and support** 25. If our system does not answer, do orders still reach the Talabat tablet,
-or the café's UrbanPiper dashboard? Can the tablet stay as a fallback? 26. Your uptime, and support hours in Iraq's time zone, by email or WhatsApp? 27. Where order data is kept, and for how long.
-
-**The owner's concerns (29 November), and how each is met:**
-
-1. **Several cafés on the one database: never mixing their orders.**
-   - Every record belongs to one café (`business_id`), and the database refuses
-     any person or call another café's rows (row-level security). This is how it
-     already sells to more than one café.
-   - Each café has its own UrbanPiper account and its own store numbers. An
-     incoming order is matched to its café only by the store number it carries
-     (`platform_store_map`, one store to one branch of one café, never two),
-     and only if it is signed with that café's own key, kept in that café's
-     settings.
-   - An order whose store is not known, or whose signature does not match, is
-     refused and recorded for the system's administrator. It is never put into
-     a café by guessing.
-   - Each café's menu items are matched to its own sizes
-     (`platform_product_map`). An item no café maps is held for the cashier.
-   - A test, before it goes live: two cafés, the same Talabat order number in
-     each, each landing in its own café only.
-2. **Talabat's kinds of money on one order.** Each part is kept apart on the
-   order (`platform_order`, designed in `0005`, its columns waiting since):
-   - the menu price;
-   - the item and order discounts;
-   - who paid for a discount, the café or Talabat (`merchant_funded_discount`,
-     `platform_funded_discount`, and `promotion.sponsor`);
-   - the delivery and service fees;
-   - the commission and the card fee;
-   - refunds, adjustments, and what Talabat should pay against what it paid.
-
-   **Talabat Pro** (its members' free delivery and discounts) is one of these
-   discounts, with Talabat as its payer or shared. A Pro order costs the café
-   only its own share, and the books show it as such: the sale at its menu
-   price, the café's share of the discount as a discount, Talabat's share as
-   money Talabat owes.
-
-3. **What UrbanPiper gives, and what it does not.**
-   - **Gives:** the order and its lines, the discounts and charges shown on the
-     order, how it was paid, and the cancellations.
-   - **Is not known to give, and is asked in step 1:** the commission, the
-     Talabat Pro share, and the refunds Talabat makes days later.
-   - **Not expected from it:** disputes. These are raised in Talabat's own
-     partner portal, between the café and Talabat. They stay there.
-   - So **the money is closed by Talabat's own statement**, as now; UrbanPiper
-     only makes sure every order is there, with its number and its discounts.
-4. **The statement audited, order by order (built with this plan).**
-   - The statement is read and matched to each order, as now.
-   - Each line is checked against what the order should pay. What the order
-     should pay is worked out, not typed: the price, less the café's discounts,
-     the commission at the agreed rate, and the fees.
-   - The agreed commission rate is kept for each café and each platform, with
-     the date it changed.
-   - Every difference becomes an issue (`reconciliation_issue`), with its amount:
-     - an order paid less than it should be;
-     - a commission above the agreed rate;
-     - a Pro discount charged to the café that Talabat should have paid;
-     - a refund on the statement with no cancelled order;
-     - an order missing from the statement;
-     - a line with no order.
-   - The manager marks each issue as disputed, with the case number Talabat
-     gives, or as accepted with a reason. A dispute won shows on a later
-     statement as an adjustment and closes its issue.
-   - A report gives, for each platform and each month: what was sold, what was
-     given away and who paid for it, the commission and fees, what was received,
-     and what is still in dispute.
-
-**The payout:** unchanged. Talabat's statement is still matched on Delivery
-platforms; with the orders arriving by themselves, every one has its number,
-so the matching only gets better. Talabat's commission is the same either way.
-
-**What it costs, as far as known:**
-
-- UrbanPiper's subscription: not known; asked in step 1.
-- Claude's work: a few days for step 3, then UrbanPiper's certification time.
-
-**Good:**
-
-- No order typed twice, so no slip.
-- Accepted faster.
-- Talabat's menu, prices and what is sold out always the same as the till's.
-
-**Against:**
-
-- A monthly cost.
-- One more company to depend on.
-- UrbanPiper's time to approve.
-
-**Other ways, if UrbanPiper says no or costs too much:**
-
-- Deliverect, which sits between apps and tills the same way.
-- Talabat's own connection for tills: Talabat approves till makers, which is
-  harder for a single café's system.
-
 ## 16. Talabat's monthly statements read in full (29 November 2026)
 
 **Kept for later, at the owner's word (29 November): not started until the owner
-says so. Needs nothing from UrbanPiper:** it works from the files Talabat sends
-each month.
+says so. Needs no other company:** it works from the files Talabat sends each
+month, and from the till.
 
 **What Talabat sends each month (October 2026, read on 29 November):**
 
@@ -1330,11 +1129,8 @@ is.
      the order really brings, from the day it is made, not only at the month's
      end.
    - The delivery and service fees are not the café's, and are not entered.
-   - **For every café that does not use UrbanPiper, this is how its Talabat
-     orders come in, for good** (the owner, 29 November: a café may not want
-     UrbanPiper, and works by itself). Each café chooses, in its settings, by
-     hand or through UrbanPiper (plan 15). A café through UrbanPiper has
-     nothing to type; the rest of this plan is the same for both.
+   - **This is how Talabat orders come in, for good** (the owner, 8 December:
+     no UrbanPiper).
    - **Typing kept short:**
      - The Order Id is checked as it is typed: ten digits, not a number
        already used.
@@ -1443,7 +1239,7 @@ is.
      - premium listing and sponsored deals as advertising.
    - The statement of account is reconciled as one balance with Talabat: what
      Talabat owes, less its charges, against what it transferred.
-4. **Every order checked, its differences listed to dispute (as plan 15, 4):**
+4. **Every order checked, its differences listed to dispute:**
    - the commission not at the agreed rate (26%, kept with its date);
    - the handling fee not 0.5% of a cash order;
    - a Pro charge on an order that is not Pro;
@@ -1452,6 +1248,12 @@ is.
    - a partial refund owed by the café;
    - totals that differ between the Detailed report, the balance summary and
      the statement of account.
+
+   Each difference becomes an issue (`reconciliation_issue`) with its amount.
+   The manager marks it disputed, with the case number Talabat gives, or
+   accepted, with a reason. A dispute won shows on a later statement as an
+   adjustment and closes its issue. Each café's files are matched to that café
+   only, by its Talabat store numbers.
 5. **The real profit of each Talabat order.**
    - From each order: the menu value; less the cost to make each item, from its
      recipe; less its packaging; less the café's discount; less the commission,
