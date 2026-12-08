@@ -987,6 +987,24 @@ worked on together. Given back when the owner asks for "the checking plan".
      Today's tasks are one short video of the usual way each (8 to 21
      seconds). Drawn up role by role, so that each person sees their own.
 
+4. **Each delivery platform as its own account in the books** (8 December;
+   not started).
+   - **Today:** Delivery platforms already shows what each platform owes (its
+     orders, the oldest, the amount), but the books keep one account for all of
+     them, 1100 Platform receivable. The balance sheet and the trial balance
+     show one total.
+   - **To do:** each platform its own account under 1100 (for example 1101
+     Talabat, 1102 Lezzoo), made by itself when a platform is added. A sale, a
+     payout, a commission and a refund go to that platform's account.
+   - **Shown:** the balance sheet and the trial balance list each platform
+     under Platform receivable, with 1100 as their total; an account's ledger
+     shows one platform's money only.
+   - **The check "Do the books tie?"** compares each platform's orders waiting
+     with its own account, and names the platform when they differ.
+   - **What is already recorded** is moved to each platform's account once,
+     by its orders, with a journal that says why; nothing is lost and the
+     total stays the same.
+
 ## 14. Marketing and the brand (17 November 2026)
 
 How the system is named, shown and offered to other cafés. **Not started, and
